@@ -24,6 +24,19 @@ namespace Player
             _rb = GetComponent<Rigidbody>();
             _rb.constraints = RigidbodyConstraints.FreezeRotation;
         }
+
+        private void FixedUpdate()
+        {
+            float x = Input.GetAxis("Horizontal");
+            float y = Input.GetAxis("Vertical");
+            float speed = _walkSpeed;
+            
+            Vector2 input = new Vector2(x, y);
+            
+            Vector3 targetVelocity = new Vector3(input.x, 0f, input.y) * speed;
+            _rb.linearVelocity = Vector3.MoveTowards(_rb.linearVelocity, targetVelocity, _acceleration * Time.fixedDeltaTime);
+        }
+        
         
     }
 }
