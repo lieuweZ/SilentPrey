@@ -33,6 +33,12 @@ namespace Player
             
             Vector2 input = new Vector2(x, y);
             
+            bool isRunning = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);       //Voorkeur?
+            bool isSneaking = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);  //Voorkeur?
+            
+            if (isRunning) speed *= _runMultiplier;
+            if (isSneaking) speed *= _sneakMultiplier; 
+            
             Vector3 targetVelocity = new Vector3(input.x, 0f, input.y) * speed;
             _rb.linearVelocity = Vector3.MoveTowards(_rb.linearVelocity, targetVelocity, _acceleration * Time.fixedDeltaTime);
         }
