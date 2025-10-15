@@ -4,7 +4,6 @@ using UnityEngine;
 namespace Player
 {
     [RequireComponent(typeof(Rigidbody))]
-    [RequireComponent(typeof(CapsuleCollider))]
     public class Movement : MonoBehaviour
     {
         [SerializeField] 
