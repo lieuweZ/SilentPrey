@@ -1,24 +1,27 @@
-.idea/
-.vscode/
-Library/
-Temp/
-Logs/
+# Unity generated folders (never commit)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild*/
+[Ll]ogs/
 UserSettings/
-Obj/
-obj/
-Build*/
-Bundles/
-MemoryCaptures/
-Recordings/
-.DS_Store
-*.user
-*.sln.dotSettings.user
-# Rider/Unity project files (gegenereerd)
+
+# IDE / tooling (never commit)
+.idea/
+.vs/
+.vscode/
+.gradle/
+
+# Generated solution/project (Unity regenerates these)
 *.sln
 *.csproj
 *.unityproj
 *.pidb
 *.user
-*.suo
-*.tmp
-*.booproj
+*.userprefs
+
+# OS / artifacts
+.DS_Store
+*.apk
+*.aab
+*.unitypackage
