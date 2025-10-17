@@ -18,69 +18,36 @@ namespace BossFight.Player
         [SerializeField]
         private float _acceleration = 20f;
         
-        [SerializeField]
-        private Transform _playerModel;
-        
-        [SerializeField]
-        private float _crouchScaleY = 0.5f;
-        
-        [SerializeField]
-        private float _scaleLerpSpeed = 10f;
-        
         private Rigidbody _rigidbody;
         private PlayerInputParser _input;
-        
-        private Vector2 _moveInput;
-        private bool _isSprinting;
-        private bool _isCrouching;
-        private float _defaultScaleY = 1f;
         
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
-            
             _input = GetComponent<PlayerInputParser>();
-            
-            if (_playerModel != null)
-                _defaultScaleY = _playerModel.localScale.y;
-        }
-
-        private void OnEnable() //subscribe
-        {
-           _input.OnMove += OnMove;
-           _input.OnSprint += OnSprint;
-           _input.OnCrouch += OnCrouch;
-        }
-
-        private void OnDisable() //unsubscribe 
-        { 
-            _input.OnMove -= OnMove;
-            _input.OnSprint -= OnSprint;
-            _input.OnCrouch -= OnCrouch;
         }
         
-        private void OnMove(Vector2 dir) => _moveInput = dir;
-        private void OnSprint(bool isSprinting) => _isSprinting = isSprinting;
-        private void OnCrouch(bool isCrouching) => _isCrouching = isCrouching;
-
         private void FixedUpdate()
         {
+            Vector2 move = _input.MoveDirection; //parser input
+            
             float speed = _walkSpeed;
+            if (_input.IsSprinting)
+                speed *= _sprintMultiplier;
+            if (_input.IsCrouching)
+                speed *= _crouchMultiplier;
             
-            if (_isSprinting) speed *= _sprintMultiplier;
-            if (_isCrouching) speed *= _crouchMultiplier; 
+            Vector3 desiredXZ = new Vector3(move.x, 0, move.y) * speed;
             
-            Vector3 targetVelocity = new Vector3(_moveInput.x, 0f, _moveInput.y) * speed;
-            _rigidbody.linearVelocity = Vector3.MoveTowards(_rigidbody.linearVelocity, targetVelocity, _acceleration * Time.fixedDeltaTime);
-
-            if (_playerModel != null)
-            {
-                float targetY = _isCrouching ? _crouchScaleY : _defaultScaleY;
-                Vector3 scale = _playerModel.localScale;
-                scale.y = Mathf.Lerp(scale.y, targetY, _scaleLerpSpeed * Time.fixedDeltaTime);
-                _playerModel.localScale = scale;
-            }
+            //Velocity waardes
+            Vector3 currentVelocity = _rigidbody.linearVelocity;
+            Vector2 currentHorizonalVelocity = new Vector2(currentVelocity.x, currentVelocity.z);
+            Vector2 targetVerticalVelocity = new Vector2(desiredXZ.x, desiredXZ.z);
+            
+            Vector2 nextHorizonalVelocity = Vector2.MoveTowards(currentHorizonalVelocity, targetVerticalVelocity, _acceleration * Time.fixedDeltaTime);
+            
+            _rigidbody.linearVelocity = new Vector3(nextHorizonalVelocity.x, currentVelocity.y, nextHorizonalVelocity.y);
         }
     }
 }
