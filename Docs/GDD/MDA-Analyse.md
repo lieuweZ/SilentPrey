@@ -45,3 +45,7 @@ Dit is hoe diegene die het spel speelt verschillende gevoelens opvangt of krijgt
 - **Immersie:** Elke voetstap, ademhaling en geluid zorgt ervoor dat je helemaal in de game getrokken wordt.
 - **Strategisch**: De speler moet de boss te slim af zijn en moet zo strategisch spelen en speloverzicht te bewaren.
 
+## Bronnen:
+
+**Deze bronnen zijn gebruikt:**
+- [Linktekst](https://tkdev.dss.cloud/gamedesign/toolkit/mda-framework/)
