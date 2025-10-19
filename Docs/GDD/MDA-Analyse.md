@@ -25,3 +25,15 @@ Er zijn meerdere mechanics in dit Sneaky Goblins horror spel.
 - *Fase 2:* Rent achter speler aan, groter hoorbereik.
 - *Fase 3:* Plaatst traps om de speler in te sluiten + vervolgt nog agressiever.
 - De boss kan op random momenten achterom kijken waardoor verrassingen van de speler beperkt of gecounterd worden.
+
+## Dynamics:
+De interactie van de mechanica, wat leidt tot de uiteindelijke spelervaring.
+
+- Door gebruik te maken van items (zoals een shaar)om touwtraps doorknippen.
+Dit zorgt voor zorgvuldigheid (tactisch gebruik en brengt risico's met zich mee).
+- De speler kan sprinten, wanneer de stamina bar leeg raakt gaat het automatisch over in crouch state.
+- De boss reageert op geluid en zicht, waardoor de speler de speler moet anticiperen op zijn bewegingen.
+- De speler leert patronen van de boss te herkennen om zo te overleven.
+- Door het gooien van blikjes, door de speler raakt de boss tijdelijk afgeleid.
+
+
