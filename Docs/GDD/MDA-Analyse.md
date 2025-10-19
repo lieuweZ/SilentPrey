@@ -36,4 +36,12 @@ Dit zorgt voor zorgvuldigheid (tactisch gebruik en brengt risico's met zich mee)
 - De speler leert patronen van de boss te herkennen om zo te overleven.
 - Door het gooien van blikjes, door de speler raakt de boss tijdelijk afgeleid.
 
+## Aesthetics:
+Dit is hoe diegene die het spel speelt verschillende gevoelens opvangt of krijgt bij het spel te spelen:
+- **De spanning:** extreem belangrijk, het beperkte zicht sluit en de geluiden speler hier een grote rol. Dit zorgt voor verassingen en voor het onbekende, wat veel spanning opwekt.
+- **Angst:** Wetende dat je elk moment gepakt kan worden zorgt voor
+- **Nieuwsgierigheid:** De speler wil de wereld blijven verkennen ondanks de omstandigheden.
+- **Opluchting/ blijdschap:** Wanneer de speler is ontsnapt van de boss of juist schade toegebracht heeft zonder gezien te worden of gepakt te worden ervaart het in korte tijd dit effect.
+- **Immersie:** Elke voetstap, ademhaling en geluid zorgt ervoor dat je helemaal in de game getrokken wordt.
+- **Strategisch**: De speler moet de boss te slim af zijn en moet zo strategisch spelen en speloverzicht te bewaren.
 
