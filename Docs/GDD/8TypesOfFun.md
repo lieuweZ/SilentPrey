@@ -27,3 +27,12 @@ De speler belandt in een wereld vol duisternis. Na een korte introductie wordt e
 
 ### Submission:
 Voor de spelende speler kan de game een ontspannen moment zijn om je te verliezen van de realiteit en zich te bevinden in een andere onwerkelijke wereld ondanks de spanning die het met zich mee brengt.
+
+## Bronnen:
+
+**Deze bronnen zijn gebruikt:**
+- [Linktekst](https://gnomestew.com/the-eight-types-of-fun/)
+- [linktekst](https://www.maitreyiplaysgames.com/blog/8-types-of-fun)
+- [linktekst](https://tkdev.dss.cloud/gamedesign/)
+
+Dit document is een basis van het *8 kinds of fun* model, eventueel moeten we het in verbinding brengen met onze TMC-cyclus. Zo kunnen we nog het narrative aspect eraan toevoegen en eventuele feedback vragen.
