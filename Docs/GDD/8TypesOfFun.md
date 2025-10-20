@@ -20,3 +20,7 @@ De game speelt zich af in een fantasierijke, duister wereld met horrorachtige ka
 
 ### Discovery:
 Spelers ontdekken nieuwe strategieën, om het spel te winnen. Bovendien door beperkt zicht is de speler nieuwsgierig naar wat komen gaat.
+
+### Narrative:
+De speler belandt in een wereld vol duisternis. Na een korte introductie wordt er verteld om de boss te verslaan.
+<!-- Dit moet nog aangevuld worden/ kan ook weg eventueel -->
