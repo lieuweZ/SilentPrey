@@ -14,3 +14,9 @@ De speler is hierdoor behoedzaam en bedachtzaam wat zijn volgende acties zullen 
 
 ### Challange:
 Elke optie/ keuze telt. Je moet goed nadenken en anticiperen op de tegenstander/ boss en wat je volgende keuze gaat zijn. Elke game is anders iedereen speelt anders of heeft een andere strategie, dus blijft het een uitdaging. Daarbij is het beperkt zicht en de spanning/ angst die ontstaat ook weten te overwinnen wat al een uitdaging opzich is.
+
+### Fantasy:
+De game speelt zich af in een fantasierijke, duister wereld met horrorachtige karkaters/ vijanden, elk met een eigen rol en stijl.
+
+### Discovery:
+Spelers ontdekken nieuwe strategieën, om het spel te winnen. Bovendien door beperkt zicht is de speler nieuwsgierig naar wat komen gaat.
