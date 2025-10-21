@@ -27,27 +27,34 @@ namespace BossFight.Player
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _input = GetComponent<PlayerInputParser>();
         }
-        
+
         private void FixedUpdate()
         {
-            Vector2 move = _input.MoveDirection; //parser input
-            
+            ApplyMovement();
+        }
+
+        private float GetSpeed()
+        {
             float speed = _walkSpeed;
-            if (_input.IsSprinting)
-                speed *= _sprintMultiplier;
-            if (_input.IsCrouching)
-                speed *= _crouchMultiplier;
+            if (_input.IsSprinting) speed *= _sprintMultiplier;
+            if (_input.IsCrouching) speed *= _crouchMultiplier;
+            return speed;
+        }
+
+        private void ApplyMovement()
+        {
+            Vector2 move = _input.MoveDirection;
+            float speed = GetSpeed();
             
-            Vector3 desiredXZ = new Vector3(move.x, 0, move.y) * speed;
+            Vector3 current = _rigidbody.linearVelocity;
+            Vector2 currentHorizontal = new Vector2(current.x, current.z);
             
-            //Velocity waardes
-            Vector3 currentVelocity = _rigidbody.linearVelocity;
-            Vector2 currentHorizonalVelocity = new Vector2(currentVelocity.x, currentVelocity.z);
-            Vector2 targetVerticalVelocity = new Vector2(desiredXZ.x, desiredXZ.z);
+            Vector2 targetHorizontal = move * speed;
             
-            Vector2 nextHorizonalVelocity = Vector2.MoveTowards(currentHorizonalVelocity, targetVerticalVelocity, _acceleration * Time.fixedDeltaTime);
+            float step = _acceleration * Time.fixedDeltaTime;
+            Vector2 nextHorizontal = Vector2.MoveTowards(currentHorizontal, targetHorizontal, step);
             
-            _rigidbody.linearVelocity = new Vector3(nextHorizonalVelocity.x, currentVelocity.y, nextHorizonalVelocity.y);
+            _rigidbody.linearVelocity = new Vector3(nextHorizontal.x, current.y, nextHorizontal.y);
         }
     }
 }

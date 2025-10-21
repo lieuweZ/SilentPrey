@@ -7,7 +7,7 @@ namespace BossFight.Player
     public class PlayerCrouchScaler : MonoBehaviour
     {
         [SerializeField]
-        Transform _playerModel;
+        private Transform _playerModel;
         
         [SerializeField]
         private float _crouchY = 0.5f;
@@ -18,15 +18,14 @@ namespace BossFight.Player
         private PlayerInputParser _input;
         float defaultY = 1f;
 
-        void Awake()
+        private void Awake()
         {
             _input = GetComponent<PlayerInputParser>();
             defaultY = _playerModel.localScale.y;
         }
 
-        void Update()
+        private void Update()
         {
-            if (!_playerModel || _input == null) return;
             float target = _input.IsCrouching ? _crouchY : defaultY;
             var scale = _playerModel.localScale; 
             scale.y = Mathf.Lerp(scale.y, target, _lerpSpeed * Time.deltaTime);
