@@ -13,11 +13,11 @@ Speciale effecten en beperkt zicht zorgen ervoor dat je iemand echt in de game m
 Sprinten (rennen) zorgt voor hard voetstapgeluid wat de boss eenvoudig binnen een bepaalde range kan horen en naar jouw toe beweegt.
 De speler is hierdoor behoedzaam en bedachtzaam wat zijn volgende acties zullen zijn, daarbij wekt dit enige spanning en angst op bij de speler.
 
-### Challange:
+### Challenge:
 Elke optie/ keuze telt. Je moet goed nadenken en anticiperen op de tegenstander/ boss en wat je volgende keuze gaat zijn. Elke game is anders iedereen speelt anders of heeft een andere strategie, dus blijft het een uitdaging. Daarbij is het beperkt zicht en de spanning/ angst die ontstaat ook weten te overwinnen wat al een uitdaging opzich is.
 
 ### Fantasy:
-De game speelt zich af in een fantasierijke, duister wereld met horrorachtige karkaters/ vijanden, elk met een eigen rol en stijl.
+De game speelt zich af in een fantasierijke, duistere wereld met horrorachtige karakters/ vijanden, elk met een eigen rol en stijl.
 
 ### Discovery:
 Spelers ontdekken nieuwe strategieën, om het spel te winnen. Bovendien door beperkt zicht is de speler nieuwsgierig naar wat komen gaat.
