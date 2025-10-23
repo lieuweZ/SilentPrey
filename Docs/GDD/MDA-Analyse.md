@@ -29,7 +29,7 @@ Er zijn meerdere mechanics in dit Sneaky Goblins horror spel.
 ## Dynamics:
 De interactie van de mechanica, wat leidt tot de uiteindelijke spelervaring.
 
-- Door gebruik te maken van items (zoals een shaar)om touwtraps doorknippen.
+- Door gebruik te maken van items (zoals een schaar)om touwtraps doorknippen.
 Dit zorgt voor zorgvuldigheid (tactisch gebruik en brengt risico's met zich mee).
 - De speler kan sprinten, wanneer de stamina bar leeg raakt gaat het automatisch over in crouch state.
 - De boss reageert op geluid en zicht, waardoor de speler de speler moet anticiperen op zijn bewegingen.
@@ -38,7 +38,7 @@ Dit zorgt voor zorgvuldigheid (tactisch gebruik en brengt risico's met zich mee)
 
 ## Aesthetics:
 Dit is hoe diegene die het spel speelt verschillende gevoelens opvangt of krijgt bij het spel te spelen:
-- **De spanning:** extreem belangrijk, het beperkte zicht sluit en de geluiden speler hier een grote rol. Dit zorgt voor verassingen en voor het onbekende, wat veel spanning opwekt.
+- **De spanning:** extreem belangrijk, het beperkte zicht sluit en de geluiden speler hier een grote rol. Dit zorgt voor verrassingen en voor het onbekende, wat veel spanning opwekt.
 - **Angst:** Wetende dat je elk moment gepakt kan worden zorgt voor
 - **Nieuwsgierigheid:** De speler wil de wereld blijven verkennen ondanks de omstandigheden.
 - **Opluchting/ blijdschap:** Wanneer de speler is ontsnapt van de boss of juist schade toegebracht heeft zonder gezien te worden of gepakt te worden ervaart het in korte tijd dit effect.
