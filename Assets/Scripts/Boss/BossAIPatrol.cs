@@ -34,4 +34,23 @@ public class BossAIPatrol : MonoBehaviour
     {
 
     }
+
+        void Patroling()
+    {
+        // If there is no walk point, search for one
+        if (!walkPointSet)
+        {
+            SearchWalkPoint();
+        }
+        // If there is a walk point, go to it
+        if (walkPointSet)
+        {
+            agent.SetDestination(walkPoint);
+        }
+        // Distance to walk point
+        if (Vector3.Distance(transform.position, walkPoint) < 10f)
+        {
+            walkPointSet = false;
+        }
+    }
 }
