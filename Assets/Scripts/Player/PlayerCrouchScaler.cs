@@ -9,6 +9,9 @@ namespace BossFight.Player
     {
         [SerializeField]
         private Transform _playerModel;
+
+        [SerializeField]
+        private Transform _pivot;
         
         [SerializeField]
         private float _crouchY = 0.5f;
@@ -51,9 +54,9 @@ namespace BossFight.Player
 
         private void ApplyCrouch()
         {
-            Vector3 scale = _playerModel.localScale;
+            Vector3 scale = _pivot.localScale;
             scale.y = Mathf.Lerp(scale.y, _targetY, _lerpSpeed * Time.deltaTime);
-            _playerModel.localScale = scale;
+            _pivot.localScale = scale;
         }
     }
 }
