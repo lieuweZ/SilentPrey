@@ -16,6 +16,7 @@
   * Lopen
   * Rennen
     * Vluchten
+  * Stamina
 * Aanvallen
   * Wapen gebruiken
   * Monster evolueert
