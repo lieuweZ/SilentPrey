@@ -5,8 +5,24 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class BossAIPatrol : MonoBehaviour
 {
+    [Header("Player Detection")]
+    private GameObject player;
+
+    [Header("Detection Spheres")]
+    [SerializeField] private LayerMask whatIsGround, whatIsPlayer;
+
+    [Header("Patroling")]
+
+    [Tooltip("Point the boss is walking to")]
+    [SerializeField] private Vector3 walkPoint;
+
+    [Tooltip("Is a walk point set for the boss to walk to")]
+    [SerializeField] private bool walkPointSet;
+
+    [Tooltip("Range in which the boss will pick a random point to walk to")]
+    [SerializeField] private float walkPointRange;
     public NavMeshAgent agent;
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
