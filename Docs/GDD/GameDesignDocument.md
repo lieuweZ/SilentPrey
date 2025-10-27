@@ -4,7 +4,33 @@
 
 ## Moodboard
 
-## Core mechanics
+## Mechanics
+
+* Stealth
+  * Sluipen
+  * Geluid & zichtlijn systeem
+  * Afleiden
+  * Verstoppen
+* Bewegen
+  * Sluipen
+  * Lopen
+  * Rennen
+    * Vluchten
+* Aanvallen
+  * Wapen gebruiken
+  * Monster evolueert
+    * Verandering in gedragspatroon
+      * Omkijken
+      * Vallen plaatsen
+* Omgevingsinteractie
+  * Verzamelen
+    * Wapens
+    * Blikjes
+    * Stenen
+  * Vallen
+    * Touw val
+    * Beren val
+  * Vallen uitschakelen
 
 ## Feedback loops
 
