@@ -29,7 +29,7 @@ Het doel van de game is om de boss 3 keer in de rug aan te vallen zonder gepakt 
 - De Speler heeft beperkte stamina zodat hij niet kan blijven rennen.
 - Als de speler wordt gepakt is de game voorbij.
 ### Conflict
-De spanning in de game ontstaat door de combinatie van het risico en verzichtigheid. Snelle bewegingen & interacties veroorzaken geluid waardoor de boss naar jouw locatie toe komt. De boss is slim, onverspelbaar en veranderd per fase. 
+De spanning in de game ontstaat door de combinatie van het risico en voorzichtigheid. Snelle bewegingen & interacties veroorzaken geluid waardoor de boss naar jouw locatie toe komt. De boss is slim, onvoorspelbaar en verandert per fase. 
 ### Resources
 - Stamina (beperkt)
 - Items (blikjes, schaar)
@@ -41,12 +41,22 @@ De game speelt zich af in een afgesloten 3D ruimte. Map is opgesteld door gangen
 
 ## Dramatic elements
 ### Challenge
+De speler moet tactisch en geduldig zijn. Elk geluid kan de boss triggeren. De moeilijkheid groeit met elke fase van de boss wat zorgt voor een constante spanningsboog.
 ### Play
+Binnen de regels en boundaries is de speler vrij om zijn eigen strategie te gebruiken. Sluipen, rennen, vluchten, afleiden. Alles is mogelijk. 
 ### Character
+De speler is een klein slim wezen die speelt tegen een sterkere vijand (boss). De boss is het centrale karakter: dreigend, slim & onvoorspelbaar.
 ### Premise
+Jij als speler bevindt je in een duistere wereld samen met een krachtige boss. Je enige kans is om stil te blijven en toe te slaan op het juiste moment.
 ### Story
+Na een korte introductie merkt de speler dat de boss een wezen is dat elk geluid hoort. De speler moet een weg naar de boss vinden zonder gezien te worden om hem te verslaan.
 ### World Building
+De wereld bestaat uit een gangenstelsel met weinig licht. Je hoort je eigen voetstappen en die van de boss. Hierdoor wordt een duistere/horror toon gezet voor de game.
 ### Dramatic Arc
+- Introductie: De speler leert de basis en ontdekt het gevaar.
+- Rising tension: De boss wordt actiever en de spanning stijgt.
+- Climax: Boss wordt in de laatste fase heel actief waardoor de speler alles op alles moet zetten.
+- Resolution: De boss is verslagen / de speler is gepakt. Einde van de spanning.
 
 ## Design pillars
 
