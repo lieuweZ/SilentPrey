@@ -36,8 +36,12 @@ namespace BossFight.Player
         private float GetSpeed()
         {
             float speed = _walkSpeed;
-            if (_input.IsSprinting) speed *= _sprintMultiplier;
-            if (_input.IsCrouching) speed *= _crouchMultiplier;
+            
+            if (_input.IsCrouching) 
+                speed *= _crouchMultiplier;
+            else if (_input.IsSprinting) 
+                speed *= _sprintMultiplier;
+            
             return speed;
         }
 
