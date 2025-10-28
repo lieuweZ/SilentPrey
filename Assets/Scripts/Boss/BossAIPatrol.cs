@@ -40,7 +40,11 @@ namespace Boss
         // Update is called once per frame
         private void Update()
         {
-            Patroling();
+            // Check for sight range
+            _playerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
+
+            if (!_playerInSightRange) Patroling();
+            if (_playerInSightRange) Chase();
         }
         private void Patroling()
         {
@@ -60,7 +64,7 @@ namespace Boss
                 _walkPointSet = false;
             }
         }
-          private void Chase()
+        private void Chase()
         {
             // Chase the player
             agent.SetDestination(_player.transform.position);
