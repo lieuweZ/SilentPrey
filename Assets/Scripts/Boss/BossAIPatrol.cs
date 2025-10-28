@@ -60,6 +60,11 @@ namespace Boss
                 _walkPointSet = false;
             }
         }
+          private void Chase()
+        {
+            // Chase the player
+            agent.SetDestination(_player.transform.position);
+        }
         private void SearchWalkPoint()
         {
             // Calculate random point in range
