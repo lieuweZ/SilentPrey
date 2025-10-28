@@ -39,7 +39,6 @@ namespace BossFight.Player
         private void OnDisable()
         {
             _input.OnCrouch -= HandleCrouch;
-            
         }
 
         private void Update()

@@ -278,5 +278,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerModel: {fileID: 2300283999336520088}
   _pivot: {fileID: 6484976101832546841}
-  _crouchY: 0.2
+  _crouchY: 0.3
   _lerpSpeed: 5
