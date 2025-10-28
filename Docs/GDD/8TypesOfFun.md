@@ -1,5 +1,5 @@
 
-# Intro - SneakyGoblins
+# Intro
 
 We maken gebruik van het 8 kinds of fun model,
 hierbij kijken we naar welke van deze 8 aspecten invloed hebben op onze game
@@ -32,8 +32,8 @@ Voor de spelende speler kan de game een ontspannen moment zijn om je te verlieze
 ## Bronnen:
 
 **Deze bronnen zijn gebruikt:**
-- [Linktekst](https://gnomestew.com/the-eight-types-of-fun/)
-- [linktekst](https://www.maitreyiplaysgames.com/blog/8-types-of-fun)
-- [linktekst](https://tkdev.dss.cloud/gamedesign/)
+- [Link naar voorbeelden van 8 types of fun](https://gnomestew.com/the-eight-types-of-fun/)
+- [Link naar wat 8 types of fun zijn](https://www.maitreyiplaysgames.com/blog/8-types-of-fun)
+- [Link naar HVA gamedesign info over 8 types of fun](https://tkdev.dss.cloud/gamedesign/)
 
 Dit document is een basis van het *8 kinds of fun* model, eventueel moeten we het in verbinding brengen met onze TMC-cyclus. Zo kunnen we nog het narrative aspect eraan toevoegen en eventuele feedback vragen.
