@@ -120,6 +120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3425875679846730956}
   - component: {fileID: 3164300230938804043}
+  - component: {fileID: 2191127264938695088}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -165,3 +166,24 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2191127264938695088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7908db3266d18e4db74abc1a5fd13a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  _whatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 0
+  _walkPointSet: 0
+  _walkPointRange: 20
+  agent: {fileID: 3164300230938804043}

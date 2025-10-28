@@ -17,19 +17,24 @@ namespace Boss
         [Header("Patroling")]
 
         [Tooltip("Point the boss is walking to")]
-        [SerializeField] private Vector3 _walkPoint;
+        private Vector3 _walkPoint;
 
         [Tooltip("Is a walk point set for the boss to walk to")]
-        [SerializeField] private bool _walkPointSet;
+        private bool _walkPointSet;
 
         [Tooltip("Range in which the boss will pick a random point to walk to")]
         [SerializeField] private float _walkPointRange;
+
+        [Header("Chasing")]
+        [SerializeField] private float _sightRange;
+        private bool _playerInSightRange;
         public NavMeshAgent agent;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         private void Start()
         {
             agent = GetComponent<NavMeshAgent>();
+            _player = GameObject.Find("Player");
         }
 
         // Update is called once per frame
@@ -37,7 +42,6 @@ namespace Boss
         {
             Patroling();
         }
-
         private void Patroling()
         {
             // If there is no walk point, search for one
@@ -51,7 +55,7 @@ namespace Boss
                 agent.SetDestination(_walkPoint);
             }
             // Distance to walk point
-            if (Vector3.Distance(transform.position, _walkPoint) < 10f)
+            if (Vector3.Distance(transform.position, _walkPoint) < 1f)
             {
                 _walkPointSet = false;
             }
