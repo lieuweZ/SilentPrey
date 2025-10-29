@@ -16,13 +16,13 @@
 
 ## Design pillars
 
-## MDA analyse
+#### MDA analyse
 
 ## Intro
 We passen in dit document het MDA Framework toe op ons eigen gameproject: een 3D horror bossfight game, ontdek de gangen en hoop niet gehoord te worden. Versla de baas door zo goed mogelijk gebruik te maken van je omgeving en sluip/ ren mechanics. Dit Framework gaat ons helpen om meer inzicht te krijgen in hoe de game mechanisch is opgebouwd, hoe deze Mechanics samenspelen, hoe dit samenspelen in actie komt en hoe de spelers het spel ervaren.
 Hier laten we zien wat voor connectie het MDA Framework in ons project heeft. Je zou dit ook kunnen verbinden aan de TMC-cyclus.
 
-## Mechanics:
+### Mechanics:
 De regels, systemen en acties die de speler kan uitvoeren zijn de mechanics in één spel.
 Er zijn meerdere mechanics in dit Sneaky Goblins horror spel.
 
@@ -44,7 +44,7 @@ Er zijn meerdere mechanics in dit Sneaky Goblins horror spel.
 - *Fase 3:* Plaatst traps om de speler in te sluiten + vervolgt nog agressiever.
 - De boss kan op random momenten achterom kijken waardoor verrassingen van de speler beperkt of gecounterd worden.
 
-## Dynamics:
+### Dynamics:
 De interactie van de mechanica, wat leidt tot de uiteindelijke spelervaring.
 
 - Door gebruik te maken van items (zoals een schaar)om touwtraps doorknippen.
@@ -54,7 +54,7 @@ Dit zorgt voor zorgvuldigheid (tactisch gebruik en brengt risico's met zich mee)
 - De speler leert patronen van de boss te herkennen om zo te overleven.
 - Door het gooien van blikjes, door de speler raakt de boss tijdelijk afgeleid.
 
-## Aesthetics:
+### Aesthetics:
 Dit is hoe diegene die het spel speelt verschillende gevoelens opvangt of krijgt bij het spel te spelen:
 - **De spanning:** extreem belangrijk, het beperkte zicht sluit en de geluiden speler hier een grote rol. Dit zorgt voor verrassingen en voor het onbekende, wat veel spanning opwekt.
 - **Angst:** Wetende dat je elk moment gepakt kan worden zorgt voor
