@@ -1,8 +1,7 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Boss
+namespace Bossfight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
     [RequireComponent(typeof(NavMeshAgent))]
@@ -12,9 +11,10 @@ namespace Boss
         private GameObject _player;
 
         [Header("Detection Spheres")]
-        [SerializeField] private LayerMask _whatIsGround, _whatIsPlayer;
+        [SerializeField]
+        private LayerMask _whatIsGround, _whatIsPlayer;
 
-        [Header("Patroling")]
+        [Header("Patrolling")]
 
         [Tooltip("Point the boss is walking to")]
         private Vector3 _walkPoint;
@@ -23,15 +23,17 @@ namespace Boss
         private bool _walkPointSet;
 
         [Tooltip("Range in which the boss will pick a random point to walk to")]
-        [SerializeField] private float _walkPointRange;
+        [SerializeField]
+        private float _walkPointRange;
 
         [Header("Chasing")]
-        [SerializeField] private float _sightRange;
+        [SerializeField]
+        private float _sightRange;
         private bool _playerInSightRange;
-        public NavMeshAgent agent;
+        public navMeshAgent agent;
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        private void Start()
+        // Awake is called when the script instance is being loaded
+        private void Awake()
         {
             agent = GetComponent<NavMeshAgent>();
             _player = GameObject.Find("Player");
@@ -43,10 +45,10 @@ namespace Boss
             // Check for sight range
             _playerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
-            if (!_playerInSightRange) Patroling();
+            if (!_playerInSightRange) Patrolling();
             if (_playerInSightRange) Chase();
         }
-        private void Patroling()
+        private void Patrolling()
         {
             // If there is no walk point, search for one
             if (!_walkPointSet)
