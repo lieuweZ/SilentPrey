@@ -15,15 +15,20 @@ namespace BossFight.Player
         [SerializeField] 
         private float _regenPerSecond = 5f;
         
+        [SerializeField]
+        private float _regenDelaySeconds = 3f;
+        
         public float Current {  get; private set; }
         public bool CanSprint => Current > 0f;
 
         private PlayerInputParser _input;
+        private float _regenBlockedUntil;
         
         private void Awake()
         {
             _input = GetComponent<PlayerInputParser>();
             Current = _maxStamina;
+            _regenBlockedUntil = 0f;
         }
 
         private void Update()
@@ -33,9 +38,14 @@ namespace BossFight.Player
 
         private void ApplyStamina()
         {
-            if (_input.IsSprinting)
+            float before = Current;
+            
+            if (_input.IsSprinting && Current > 0f && !_input.IsCrouching)
                 Current = Mathf.Max(0f, Current - _drainPerSecond * Time.deltaTime);
-            else 
+            if (Current < before)
+                _regenBlockedUntil  = Time.time + _regenDelaySeconds;
+            
+            else if (Time.time >= _regenBlockedUntil && Current < _maxStamina) 
                 Current = Mathf.Min(_maxStamina, Current + _regenPerSecond * Time.deltaTime);
             
             Debug.Log(Current);
