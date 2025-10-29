@@ -1,7 +1,7 @@
 using BossFight.InputParser;
 using UnityEngine;
 
-namespace Player.Stamina
+namespace BossFight.Player
 {
     [RequireComponent(typeof(PlayerInputParser))]
     public class PlayerStamina : MonoBehaviour
@@ -16,7 +16,7 @@ namespace Player.Stamina
         private float _regenPerSecond = 5f;
         
         public float Current {  get; private set; }
-        
+        public bool CanSprint => Current > 0f;
 
         private PlayerInputParser _input;
         
@@ -37,6 +37,8 @@ namespace Player.Stamina
                 Current = Mathf.Max(0f, Current - _drainPerSecond * Time.deltaTime);
             else 
                 Current = Mathf.Min(_maxStamina, Current + _regenPerSecond * Time.deltaTime);
+            
+            Debug.Log(Current);
         }
     }
 }
