@@ -40,6 +40,12 @@ namespace BossFight.StateMachine
                 return;
             }
 
+            if(CurrentState != null && CurrentState.GetType() == state)
+            {
+                Debug.LogWarning($"StateMachine: Cannot unregister the currently active state of type {state}.");
+                return;
+            }
+
             _states.Remove(state);
         }
 
@@ -51,15 +57,15 @@ namespace BossFight.StateMachine
 
         public void GoToState(Type state)
         {
-            if(IsInTransition)
-            {
-                Debug.LogWarning("StateMachine: Cannot transition to a new state while already in transition.");
-                return;
-            }
-
             if(CurrentState != null && CurrentState.GetType() == state)
             {
                 Debug.LogWarning($"StateMachine: State of type {state} is already active.");
+                return;
+            }
+
+            if(IsInTransition)
+            {
+                Debug.LogWarning("StateMachine: Cannot transition to a new state while already in transition.");
                 return;
             }
 
