@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BossFight.StateMachine
 {
-    public abstract class StateMachine : MonoBehaviour
+    public class StateMachine : MonoBehaviour
     {
         public BaseState CurrentState { get; private set; }
 
@@ -22,6 +22,13 @@ namespace BossFight.StateMachine
             {
                 Debug.LogWarning($"StateMachine: State of type {type} was already registered.");
                 return;
+            }
+
+            state.enabled = false;
+
+            if(isDefault && TargetState == null)
+            {
+                StartCoroutine(TransitionToState(state));
             }
 
             _states.Add(type, state);
@@ -87,9 +94,12 @@ namespace BossFight.StateMachine
             if(CurrentState != null)
             {
                 yield return CurrentState.OnStateExit();
+                CurrentState.enabled = false;
             }
 
             CurrentState = TargetState;
+
+            CurrentState.enabled = true;
 
             yield return CurrentState.OnStateEnter();
 

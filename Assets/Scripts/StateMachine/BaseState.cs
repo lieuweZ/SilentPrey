@@ -8,15 +8,21 @@ namespace BossFight.StateMachine
     {
         private protected StateMachine p_stateMachine;
 
-        private void Awake()
+        private protected virtual void Awake()
         {
             p_stateMachine = GetComponent<StateMachine>();
             RegisterState();
         }
 
-        public abstract IEnumerator OnStateEnter();
+        public virtual IEnumerator OnStateEnter()
+        {
+            yield return null;
+        }
 
-        public abstract IEnumerator OnStateExit();
+        public virtual IEnumerator OnStateExit()
+        {
+            yield return null;
+        }
 
         public virtual void RegisterState()
         {
