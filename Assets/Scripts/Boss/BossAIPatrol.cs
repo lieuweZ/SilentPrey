@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Bossfight.Boss
+namespace Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
     [RequireComponent(typeof(NavMeshAgent))]
@@ -11,31 +11,32 @@ namespace Bossfight.Boss
         private GameObject _player;
 
         [Header("Detection Spheres")]
+        [Tooltip("Layers that represent the ground and the player")]
         [SerializeField]
         private LayerMask _whatIsGround, _whatIsPlayer;
 
-        [Header("Patrolling")]
-
-        [Tooltip("Point the boss is walking to")]
+        //Point the boss is walking to"
         private Vector3 _walkPoint;
 
-        [Tooltip("Is a walk point set for the boss to walk to")]
-        private bool _walkPointSet;
+        //Is a walk point set for the boss to walk to.
+        private bool _isWalkPointSet;
 
+        [Header("Patrolling")]
         [Tooltip("Range in which the boss will pick a random point to walk to")]
         [SerializeField]
         private float _walkPointRange;
 
         [Header("Chasing")]
+        [Tooltip("Range in which te boss will notice the player and start chasing")]
         [SerializeField]
         private float _sightRange;
-        private bool _playerInSightRange;
-        public navMeshAgent agent;
+        private bool _isPlayerInSightRange;
+        private NavMeshAgent _agent;
 
         // Awake is called when the script instance is being loaded
         private void Awake()
         {
-            agent = GetComponent<NavMeshAgent>();
+            _agent = GetComponent<NavMeshAgent>();
             _player = GameObject.Find("Player");
         }
 
@@ -43,34 +44,37 @@ namespace Bossfight.Boss
         private void Update()
         {
             // Check for sight range
-            _playerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
+            _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
-            if (!_playerInSightRange) Patrolling();
-            if (_playerInSightRange) Chase();
+            if (!_isPlayerInSightRange) Patrolling();
+            if (_isPlayerInSightRange) Chase();
         }
+
         private void Patrolling()
         {
             // If there is no walk point, search for one
-            if (!_walkPointSet)
+            if (!_isWalkPointSet)
             {
                 SearchWalkPoint();
             }
             // If there is a walk point, go to it
-            if (_walkPointSet)
+            if (_isWalkPointSet)
             {
-                agent.SetDestination(_walkPoint);
+                _agent.SetDestination(_walkPoint);
             }
             // Distance to walk point
             if (Vector3.Distance(transform.position, _walkPoint) < 1f)
             {
-                _walkPointSet = false;
+                _isWalkPointSet = false;
             }
         }
+
         private void Chase()
         {
             // Chase the player
-            agent.SetDestination(_player.transform.position);
+            _agent.SetDestination(_player.transform.position);
         }
+
         private void SearchWalkPoint()
         {
             // Calculate random point in range
@@ -83,7 +87,7 @@ namespace Bossfight.Boss
             // Check if walk point is on the ground
             if (Physics.Raycast(_walkPoint, Vector3.down, _whatIsGround))
             {
-                _walkPointSet = true;
+                _isWalkPointSet = true;
             }
         }
     }
