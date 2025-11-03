@@ -18,8 +18,8 @@ namespace BossFight.Player
         [SerializeField]
         private float _regenDelaySeconds = 3f;
         
-        public float Current {  get; private set; }
-        public bool CanSprint => Current > 0f;
+        public float CurrentStamina {  get; private set; }
+        public bool CanSprint => CurrentStamina > 0f;
 
         private PlayerInputParser _input;
         private float _regenBlockedUntil;
@@ -27,7 +27,7 @@ namespace BossFight.Player
         private void Awake()
         {
             _input = GetComponent<PlayerInputParser>();
-            Current = _maxStamina;
+            CurrentStamina = _maxStamina;
             _regenBlockedUntil = 0f;
         }
 
@@ -38,17 +38,18 @@ namespace BossFight.Player
 
         private void ApplyStamina()
         {
-            float before = Current;
+            float lastCurrentStamina = CurrentStamina;
             
-            if (_input.IsSprinting && Current > 0f && !_input.IsCrouching)
-                Current = Mathf.Max(0f, Current - _drainPerSecond * Time.deltaTime);
-            if (Current < before)
+            if (_input.IsSprinting && CurrentStamina > 0f && !_input.IsCrouching)
+                CurrentStamina = Mathf.Max(0f, CurrentStamina - _drainPerSecond * Time.deltaTime);
+            
+            if (CurrentStamina < lastCurrentStamina)
                 _regenBlockedUntil  = Time.time + _regenDelaySeconds;
             
-            else if (Time.time >= _regenBlockedUntil && Current < _maxStamina) 
-                Current = Mathf.Min(_maxStamina, Current + _regenPerSecond * Time.deltaTime);
+            else if (Time.time >= _regenBlockedUntil && CurrentStamina < _maxStamina) 
+                CurrentStamina = Mathf.Min(_maxStamina, CurrentStamina + _regenPerSecond * Time.deltaTime);
             
-            Debug.Log(Current);
+            Debug.Log(CurrentStamina);
         }
     }
 }
