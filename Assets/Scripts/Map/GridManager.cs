@@ -6,9 +6,9 @@ namespace MapSystem
     public class GridManager : MonoBehaviour
     {
         [SerializeField]
-        private int _gridWidth = 20;
+        private int _gridWidth = 40;
         [SerializeField]
-        private int _gridHeight = 20;
+        private int _gridHeight = 40;
         [SerializeField]
         private GameObject _floorPrefab;
         [SerializeField]
@@ -26,30 +26,31 @@ namespace MapSystem
         private List<WallCluster> _wallClusters = new List<WallCluster>
         {
             // Left side clusters
-            new WallCluster(2, 3, 2, 3),
-            new WallCluster(2, 8, 2, 3),
-            new WallCluster(2, 14, 2, 2),
-            
+            new WallCluster(4, 6, 4, 6),
+            new WallCluster(4, 16, 4, 6),
+            new WallCluster(4, 28, 4, 4),
+
             // Center-left clusters
-            new WallCluster(6, 2, 2, 2),
-            new WallCluster(6, 7, 3, 2),
-            new WallCluster(6, 12, 2, 3),
-            
+            new WallCluster(12, 4, 4, 4),
+            new WallCluster(12, 14, 6, 4),
+            new WallCluster(12, 24, 4, 6),
+
             // Center clusters
-            new WallCluster(10, 4, 2, 3),
-            new WallCluster(10, 10, 2, 2),
-            new WallCluster(10, 15, 2, 2),
-            
+            new WallCluster(20, 8, 4, 6),
+            new WallCluster(20, 20, 4, 4),
+            new WallCluster(20, 30, 4, 4),
+
             // Center-right clusters
-            new WallCluster(14, 2, 2, 2),
-            new WallCluster(14, 6, 3, 3),
-            new WallCluster(14, 13, 2, 2),
-            
+            new WallCluster(28, 4, 4, 4),
+            new WallCluster(28, 12, 6, 6),
+            new WallCluster(28, 26, 4, 4),
+
             // Right side clusters
-            new WallCluster(18, 3, 1, 3),
-            new WallCluster(18, 9, 1, 2),
-            new WallCluster(18, 14, 1, 3)
+            new WallCluster(36, 6, 2, 6),
+            new WallCluster(36, 18, 2, 4),
+            new WallCluster(36, 28, 2, 6)
         };
+
 
         private void Start()
         {
