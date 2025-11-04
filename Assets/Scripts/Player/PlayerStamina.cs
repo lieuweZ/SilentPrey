@@ -10,13 +10,13 @@ namespace BossFight.Player
         private float _maxStamina = 100f;
         
         [SerializeField]
-        private float _drainPerSecond = 10f;
+        private float _drainagePerSecond = 10f;
 
         [SerializeField] 
-        private float _regenPerSecond = 5f;
+        private float _regeneratePerSecond = 5f;
         
         [SerializeField]
-        private float _regenDelaySeconds = 3f;
+        private float _regenerateDelaySeconds = 3f;
         
         public float CurrentStamina {  get; private set; }
         public bool CanSprint => CurrentStamina > 0f;
@@ -41,13 +41,13 @@ namespace BossFight.Player
             float lastCurrentStamina = CurrentStamina;
             
             if (_input.IsSprinting && CurrentStamina > 0f && !_input.IsCrouching)
-                CurrentStamina = Mathf.Max(0f, CurrentStamina - _drainPerSecond * Time.deltaTime);
+                CurrentStamina = Mathf.Max(0f, CurrentStamina - _drainagePerSecond * Time.deltaTime);
             
             if (CurrentStamina < lastCurrentStamina)
-                _regenBlockedUntil  = Time.time + _regenDelaySeconds;
+                _regenBlockedUntil  = Time.time + _regenerateDelaySeconds;
             
             else if (Time.time >= _regenBlockedUntil && CurrentStamina < _maxStamina) 
-                CurrentStamina = Mathf.Min(_maxStamina, CurrentStamina + _regenPerSecond * Time.deltaTime);
+                CurrentStamina = Mathf.Min(_maxStamina, CurrentStamina + _regeneratePerSecond * Time.deltaTime);
             
             Debug.Log(CurrentStamina);
         }
