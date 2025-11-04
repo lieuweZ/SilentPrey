@@ -32,6 +32,11 @@ namespace BossFight.Boss
             {
                 p_stateMachine.GoToState<ChaseState>();
             }
+
+            if(Keyboard.current.enterKey.wasPressedThisFrame)
+            {
+                p_stateMachine.GoToState<StunnedState>();
+            }
         }
     }
 }
