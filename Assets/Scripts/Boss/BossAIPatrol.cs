@@ -31,6 +31,11 @@ namespace Boss
         [SerializeField]
         private float _sightRange;
         private bool _isPlayerInSightRange;
+
+        [Header("Attacking")]
+        private float _attackTriggerRange = 5f;
+        private float _stopDistanceToAttack = 1f;
+        private bool _isPlayerInAttackRange;
         private NavMeshAgent _agent;
 
         // Awake is called when the script instance is being loaded
@@ -46,8 +51,24 @@ namespace Boss
             // Check for sight range
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
-            if (!_isPlayerInSightRange) Patrolling();
-            if (_isPlayerInSightRange) Chase();
+            if (!_isPlayerInSightRange && !_isPlayerInSightRange) Patrolling();
+            if (_isPlayerInSightRange && !_isPlayerInAttackRange) ChasePlayer();
+        }
+
+        private void SearchWalkPoint()
+        {
+            // Calculate random point in range
+            float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
+            float randomX = Random.Range(-_walkPointRange, _walkPointRange);
+
+            // Set walk point to random point
+            _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+
+            // Check if walk point is on the ground
+            if (Physics.Raycast(_walkPoint, Vector3.down, _whatIsGround))
+            {
+                _isWalkPointSet = true;
+            }
         }
 
         private void Patrolling()
@@ -69,26 +90,10 @@ namespace Boss
             }
         }
 
-        private void Chase()
+        private void ChasePlayer()
         {
             // Chase the player
             _agent.SetDestination(_player.transform.position);
-        }
-
-        private void SearchWalkPoint()
-        {
-            // Calculate random point in range
-            float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
-            float randomX = Random.Range(-_walkPointRange, _walkPointRange);
-
-            // Set walk point to random point
-            _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-
-            // Check if walk point is on the ground
-            if (Physics.Raycast(_walkPoint, Vector3.down, _whatIsGround))
-            {
-                _isWalkPointSet = true;
-            }
         }
     }
 }
