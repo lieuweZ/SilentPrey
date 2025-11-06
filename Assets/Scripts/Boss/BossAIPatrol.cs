@@ -57,7 +57,7 @@ namespace Boss
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
             _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackTriggerRange, _whatIsPlayer);
 
-            if (!_isPlayerInSightRange && !_isPlayerInSightRange) Patrolling();
+            if (!_isPlayerInSightRange && !_isPlayerInAttackRange) Patrolling();
             if (_isPlayerInSightRange && !_isPlayerInAttackRange) ChasePlayer();
             if (_isPlayerInAttackRange) AttackPlayer();
         }
@@ -89,6 +89,7 @@ namespace Boss
             if (_isWalkPointSet)
             {
                 _agent.SetDestination(_walkPoint);
+
             }
             // Distance to walk point
             if (Vector3.Distance(transform.position, _walkPoint) < 1f)
@@ -101,6 +102,7 @@ namespace Boss
         {
             // Chase the player
             _agent.SetDestination(_player.transform.position);
+
         }
 
         private void AttackPlayer()
@@ -108,7 +110,7 @@ namespace Boss
             // Check if in attack range
             if (Vector3.Distance(transform.position, _player.transform.position) <= _stopDistanceToAttack)
             {
-                // Stop moveing and LookAt Player
+                // Stop moving and LookAt Player
                 _agent.SetDestination(transform.position);
                 transform.LookAt(_player.transform);
 
