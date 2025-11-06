@@ -19,7 +19,7 @@ public class HealthScript : MonoBehaviour
     public UnityEvent OnDeath;
     public UnityEvent OnDamage;
 
-     // Awake is called before everything else.
+    // Awake is called before everything else.
     private void Awake()
     {
         CurrentHP = _maxHP;
@@ -32,8 +32,14 @@ public class HealthScript : MonoBehaviour
         Debug.Log("GameObject gets damage:");
 
         if (CurrentHP <= 0)
-        {
-            // Die();
-        }
+            Die();
+    }
+    private void Die()
+    {
+        if (_isDeath) return;
+
+        _isDeath = true;
+        OnDeath?.Invoke();
+        Destroy(gameObject, 0.5f);
     }
 }
