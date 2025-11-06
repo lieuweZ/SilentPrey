@@ -18,4 +18,22 @@ public class HealthScript : MonoBehaviour
 
     public UnityEvent OnDeath;
     public UnityEvent OnDamage;
+
+     // Awake is called before everything else.
+    private void Awake()
+    {
+        CurrentHP = _maxHP;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        // Mathf.Clamp uses (value , min, max)
+        CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, 10);
+        Debug.Log("GameObject gets damage:");
+
+        if (CurrentHP <= 0)
+        {
+            // Die();
+        }
+    }
 }
