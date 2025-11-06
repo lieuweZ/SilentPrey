@@ -95,5 +95,24 @@ namespace Boss
             // Chase the player
             _agent.SetDestination(_player.transform.position);
         }
+
+        private void AttackPlayer()
+        {
+            // Check if in attack range
+            if (Vector3.Distance(transform.position, _player.transform.position) <= _stopDistanceToAttack)
+            {
+                // Stop moveing and LookAt Player
+                _agent.SetDestination(transform.position);
+                transform.LookAt(_player.transform);
+
+                // Attack player, because your are in range (Do damage).
+            }
+            else
+            {
+                // Start moving to player again
+                _agent.SetDestination(_player.transform.position);
+            }
+        }
+
     }
 }
