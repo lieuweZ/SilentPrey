@@ -15,24 +15,29 @@ namespace Boss
         [SerializeField]
         private LayerMask _whatIsGround, _whatIsPlayer;
 
-        //Point the boss is walking to"
+        //Point the boss is walking to
         private Vector3 _walkPoint;
 
         //Is a walk point set for the boss to walk to.
         private bool _isWalkPointSet;
 
         [Header("Patrolling")]
+
         [Tooltip("Range in which the boss will pick a random point to walk to")]
         [SerializeField]
         private float _walkPointRange;
 
         [Header("Chasing")]
+
         [Tooltip("Range in which te boss will notice the player and start chasing")]
         [SerializeField]
         private float _sightRange;
         private bool _isPlayerInSightRange;
 
         [Header("Attacking")]
+        [Tooltip("AttackRange in which te boss will notice the player and start Attacking")]
+
+        [SerializeField]
         private float _attackTriggerRange = 5f;
         private float _stopDistanceToAttack = 1f;
         private bool _isPlayerInAttackRange;
@@ -48,11 +53,13 @@ namespace Boss
         // Update is called once per frame
         private void Update()
         {
-            // Check for sight range
+            // Check for sight - and AttackRange
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
+            _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackTriggerRange, _whatIsPlayer);
 
             if (!_isPlayerInSightRange && !_isPlayerInSightRange) Patrolling();
             if (_isPlayerInSightRange && !_isPlayerInAttackRange) ChasePlayer();
+            if (_isPlayerInAttackRange) AttackPlayer();
         }
 
         private void SearchWalkPoint()
