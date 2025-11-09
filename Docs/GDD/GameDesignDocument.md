@@ -87,7 +87,8 @@ Er zijn meerdere mechanics in dit Sneaky Goblins horror spel.
 **Bewegen:**
 - De speler kan bewegen met WASD door de gangen/ map.
 - De speler kan sprinten.
-- De speler kan gebruik maken van crouch en heeft gelimiteerde stamina.
+- De speler kan gebruik maken van crouchen.
+- Bij sprinten gebruikt de speler stamina en krijgt terug als die crouched of trager loopt.
 
 **Interacties:**
 - De speler kan Items oppakken en gebruiken.
