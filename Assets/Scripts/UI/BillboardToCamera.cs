@@ -4,12 +4,11 @@ namespace BossFight.UI
 {
     public class BillboardToCamera : MonoBehaviour
     {
-        [SerializeField] 
-        private Camera _camera;
+        private UnityEngine.Camera _camera;
 
         private void Awake()
         {
-            _camera = Camera.main;
+            _camera = UnityEngine.Camera.main;
         }
 
         private void LateUpdate()
