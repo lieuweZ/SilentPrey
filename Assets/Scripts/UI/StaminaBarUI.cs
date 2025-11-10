@@ -37,7 +37,7 @@ namespace BossFight.UI
         {
             float normalized = Mathf.Clamp01(_stamina.CurrentStamina / _maxStamina);
             
-            if (!Mathf.Approximately(normalized, _lastShownValue))
+            if (normalized != _lastShownValue)
             {
                 _fillImage.fillAmount = normalized;
                 _lastShownValue = normalized;
