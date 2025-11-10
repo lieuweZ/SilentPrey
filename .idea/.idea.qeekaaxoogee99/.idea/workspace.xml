@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66b68382-0eb5-4dde-8c4f-483583b8adf8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.qeekaaxoogee99/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.qeekaaxoogee99/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Docs/GDD/GameDesignDocument.md" beforeDir="false" afterPath="$PROJECT_DIR$/Docs/GDD/GameDesignDocument.md" afterDir="false" />
-    </list>
+    <list default="true" id="fd3c54dd-0079-425a-8221-4b23a4427b25" name="Changes" comment="Hotfix: override naar de player prefab" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,14 +20,14 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Game.unity" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/julius/SneakBossFightSem3/qeekaaxoogee99/Assets/Scenes/Game.unity" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/julius/SneakBossFightSem3/qeekaaxoogee99/Assets/Scripts/Player/PlayerCrouchScaler.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player.meta" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/PlayerStamina.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
-  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 8
+  &quot;associatedIndex&quot;: 0
 }</component>
-  <component name="ProjectId" id="349LZFHUfpAG4PpWNbPPjMvTjhc" />
+  <component name="ProjectId" id="34h0zP4eiVrwPUcBCHAMHBcwADG" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -41,16 +38,14 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;docs/formal-dramatic-elements&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
+  <component name="RunManager" selected="Standalone Player.Start Unity">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.0.58f2/Unity.app/Contents/MacOS/Unity" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
@@ -108,97 +103,54 @@
     </configuration>
   </component>
   <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="66b68382-0eb5-4dde-8c4f-483583b8adf8" name="Changes" comment="" />
-      <created>1760620895455</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1760620895455</updated>
-      <workItem from="1760620896883" duration="20837000" />
-      <workItem from="1760691321884" duration="2617000" />
-      <workItem from="1760693960183" duration="9922000" />
-      <workItem from="1761090648732" duration="15149000" />
-      <workItem from="1761560869989" duration="7431000" />
-    </task>
-    <task id="LOCAL-00001" summary="feat(player): modified movement to fit inputparcer.">
+    <task id="LOCAL-00001" summary="feat(player): tweaked crouchScaler based on feedback. Still need to fix pivot point">
       <option name="closed" value="true" />
-      <created>1760625092660</created>
+      <created>1761599763896</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1760625092660</updated>
+      <updated>1761599763896</updated>
     </task>
-    <task id="LOCAL-00002" summary="feat(player): crouch fixed. inspector visual hing niet aan de player object.">
+    <task id="LOCAL-00002" summary="feat(player): added testfloor for debugging the crouchScale and pivot">
       <option name="closed" value="true" />
-      <created>1760626073993</created>
+      <created>1761600753079</created>
       <option name="number" value="00002" />
       <option name="presentableId" value="LOCAL-00002" />
       <option name="project" value="LOCAL" />
-      <updated>1760626073993</updated>
+      <updated>1761600753079</updated>
     </task>
-    <task id="LOCAL-00003" summary="feat(player): code aanpassingen op basis van feedback uit mergerequest">
+    <task id="LOCAL-00003" summary="feat(player): Added pivotPoint as parent for the crouchScaler">
       <option name="closed" value="true" />
-      <created>1760644466254</created>
+      <created>1761608606357</created>
       <option name="number" value="00003" />
       <option name="presentableId" value="LOCAL-00003" />
       <option name="project" value="LOCAL" />
-      <updated>1760644466254</updated>
+      <updated>1761608606357</updated>
     </task>
-    <task id="LOCAL-00004" summary="feat(player): Changed movement script to use the inputparser getters instead of events. Removed squash(crouch) effect to make it its own script">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9506f644-951d-4858-a32e-ab9bbb24511f" name="Changes" comment="" />
+      <created>1761650759487</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1761650759487</updated>
+      <workItem from="1761650761029" duration="3606000" />
+      <workItem from="1761664746649" duration="1204000" />
+    </task>
+    <task id="LOCAL-00004" summary="feat(player): Extra if statement zodat je niet kan sprinten en crouchen tegelijk.">
       <option name="closed" value="true" />
-      <created>1760689699006</created>
+      <created>1761652156048</created>
       <option name="number" value="00004" />
       <option name="presentableId" value="LOCAL-00004" />
       <option name="project" value="LOCAL" />
-      <updated>1760689699006</updated>
+      <updated>1761652156048</updated>
     </task>
-    <task id="LOCAL-00005" summary="feat(player) moved crouch logic to its own script thats reading from the imputParser.">
-      <option name="closed" value="true" />
-      <created>1760691813244</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1760691813244</updated>
-    </task>
-    <task id="LOCAL-00006" summary="Originele gitignore teruggeplaatst uit Develop, om verwarring te verkomen.">
-      <option name="closed" value="true" />
-      <created>1760693129312</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1760693129312</updated>
-    </task>
-    <task id="LOCAL-00007" summary="feat(player): made changes based on feedback, ApplyMovement &amp; getSpeed los van FixedUpdate.">
-      <option name="closed" value="true" />
-      <created>1761090746805</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1761090746805</updated>
-    </task>
-    <task id="LOCAL-00008" summary="minor changes">
-      <option name="closed" value="true" />
-      <created>1761560746551</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1761560746551</updated>
-    </task>
-    <task id="LOCAL-00009" summary="docs: Formal elements added in gdd.md file">
-      <option name="closed" value="true" />
-      <created>1761566301051</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1761566301051</updated>
-    </task>
-    <option name="localTasksCounter" value="10" />
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="false" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
   <component name="UnityProjectDiscoverer">
     <option name="hasUnityReference" value="true" />
@@ -219,16 +171,11 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(player): modified movement to fit inputparcer." />
-    <MESSAGE value="feat(player): crouch fixed. inspector visual hing niet aan de player object." />
-    <MESSAGE value="feat(player): code aanpassingen op basis van feedback uit mergerequest" />
-    <MESSAGE value="feat(player): Changed movement script to use the inputparser getters instead of events. Removed squash(crouch) effect to make it its own script" />
-    <MESSAGE value="feat(player) moved crouch logic to its own script thats reading from the imputParser." />
-    <MESSAGE value="Originele gitignore teruggeplaatst uit Develop, om verwarring te verkomen." />
-    <MESSAGE value="feat(player): made changes based on feedback, ApplyMovement &amp; getSpeed los van FixedUpdate." />
-    <MESSAGE value="minor changes" />
-    <MESSAGE value="docs: Formal elements added in gdd.md file" />
-    <option name="LAST_COMMIT_MESSAGE" value="docs: Formal elements added in gdd.md file" />
+    <MESSAGE value="feat(player): tweaked crouchScaler based on feedback. Still need to fix pivot point" />
+    <MESSAGE value="feat(player): added testfloor for debugging the crouchScale and pivot" />
+    <MESSAGE value="feat(player): Added pivotPoint as parent for the crouchScaler" />
+    <MESSAGE value="feat(player): Extra if statement zodat je niet kan sprinten en crouchen tegelijk." />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(player): Extra if statement zodat je niet kan sprinten en crouchen tegelijk." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
