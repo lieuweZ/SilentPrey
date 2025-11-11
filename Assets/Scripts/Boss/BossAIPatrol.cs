@@ -47,7 +47,10 @@ namespace BossFight.Boss
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
             if (_isPlayerInSightRange)
+            {
+                Debug.Log("speler in zicht.");
                 Chase();
+            }
 
             else
                 Patrolling();
