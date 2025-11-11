@@ -37,7 +37,6 @@ namespace BossFight.Boss
         private void Awake()
         {
             _agent = GetComponent<NavMeshAgent>();
-            _player = GameObject.Find("Player");
         }
 
         // Update is called once per frame
@@ -46,8 +45,11 @@ namespace BossFight.Boss
             // Check for sight range
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
-            if (!_isPlayerInSightRange) Patrolling();
-            if (_isPlayerInSightRange) Chase();
+            if (_isPlayerInSightRange)
+            Chase();
+
+            else
+                Patrolling();
         }
 
         private void Patrolling()
