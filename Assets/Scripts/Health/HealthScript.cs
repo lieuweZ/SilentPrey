@@ -7,9 +7,7 @@ public class HealthScript : MonoBehaviour
     private int _maxHP;
     public int MaxHP { get; private set; }
     public int CurrentHP { get; private set; }
-
     private bool _isDeath;
-
     public UnityEvent OnDeath;
     public UnityEvent OnDamage;
 
@@ -24,6 +22,7 @@ public class HealthScript : MonoBehaviour
         // Mathf.Clamp uses (value , min, max)
         CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, 10);
         Debug.Log("GameObject gets damage:");
+        OnDamage?.Invoke();
 
         if (CurrentHP <= 0)
             Die();
