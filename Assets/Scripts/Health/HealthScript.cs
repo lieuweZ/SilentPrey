@@ -1,38 +1,41 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class HealthScript : MonoBehaviour
+namespace BossFight.Health
 {
-    [SerializeField]
-    private int _maxHP;
-    public int MaxHP { get; private set; }
-    public int CurrentHP { get; private set; }
-    private bool _isDeath;
-    public UnityEvent OnDeath;
-    public UnityEvent OnDamage;
-
-    // Awake is called before everything else.
-    private void Awake()
+    public class HealthScript : MonoBehaviour
     {
-        CurrentHP = _maxHP;
-    }
+        [SerializeField]
+        private int _maxHP;
+        public int MaxHP { get; private set; }
+        public int CurrentHP { get; private set; }
+        private bool _isDeath;
+        public UnityEvent OnDeath;
+        public UnityEvent OnDamage;
 
-    public void TakeDamage(int amount)
-    {
-        // Mathf.Clamp uses (value , min, max)
-        CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, 10);
-        Debug.Log("GameObject gets damage:");
-        OnDamage?.Invoke();
+        // Awake is called before everything else.
+        private void Awake()
+        {
+            CurrentHP = _maxHP;
+        }
 
-        if (CurrentHP <= 0)
-            Die();
-    }
-    private void Die()
-    {
-        if (_isDeath) return;
+        public void TakeDamage(int amount)
+        {
+            // Mathf.Clamp uses (value , min, max)
+            CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, 10);
+            Debug.Log("GameObject gets damage:");
+            OnDamage?.Invoke();
 
-        _isDeath = true;
-        OnDeath?.Invoke();
-        Destroy(gameObject, 0.5f);
+            if (CurrentHP <= 0)
+                Die();
+        }
+        private void Die()
+        {
+            if (_isDeath) return;
+
+            _isDeath = true;
+            OnDeath?.Invoke();
+            Destroy(gameObject, 0.5f);
+        }
     }
 }

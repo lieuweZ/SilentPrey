@@ -1,10 +1,13 @@
+using BossFight.InputParser;
+using BossFight.Health;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 namespace BossFight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
-    [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInputParser), typeof(HealthScript))]
     public class BossAIPatrol : MonoBehaviour
     {
         [Header("Player Detection")]
@@ -17,6 +20,8 @@ namespace BossFight.Boss
 
         //Point the boss is walking to
         private Vector3 _walkPoint;
+
+         private PlayerInputParser _input;
 
         //Is a walk point set for the boss to walk to.
         private bool _isWalkPointSet;
