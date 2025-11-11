@@ -35,7 +35,7 @@
 
 **Core en secundaire mechanics van de speler:**
 
-![Core en secundaire mechanics image](./Images/Mechanics.png)
+![Core en secundaire mechanics image](./Images/PlayerMechanics.png)
 
 ## Feedback loops
 
