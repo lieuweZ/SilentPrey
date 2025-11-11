@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Boss
+namespace BossFight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
     [RequireComponent(typeof(NavMeshAgent))]
