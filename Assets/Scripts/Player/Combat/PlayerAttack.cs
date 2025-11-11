@@ -44,6 +44,6 @@ namespace BossFight.Player.Combat
             GameObject weaponObject = Instantiate(weaponPrefab, _weaponHolder);
             _currentWeapon = weaponObject.GetComponent<MeleeWeapon>();
         }
-        public bool hasWeapon => _currentWeapon  != null;
+        public bool HasWeapon => _currentWeapon  != null;
     }
 }
