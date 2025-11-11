@@ -8,6 +8,7 @@ namespace BossFight.Boss
     public class BossAIPatrol : MonoBehaviour
     {
         [Header("Player Detection")]
+        [SerializeField]
         private GameObject _player;
 
         [Header("Detection Spheres")]
@@ -46,7 +47,7 @@ namespace BossFight.Boss
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
 
             if (_isPlayerInSightRange)
-            Chase();
+                Chase();
 
             else
                 Patrolling();
