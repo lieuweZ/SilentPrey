@@ -36,9 +36,14 @@ namespace BossFight.Player.Combat
                 _currentWeapon.Attack();
         }
 
-        //public void EquipWeapon(GameObject weaponPrefab)
-        //{
-        //    
-        //}
+        public void EquipWeapon(GameObject weaponPrefab)
+        {
+            if (_currentWeapon != null)
+                Destroy(_currentWeapon.gameObject);
+
+            GameObject weaponObject = Instantiate(weaponPrefab, _weaponHolder);
+            _currentWeapon = weaponObject.GetComponent<MeleeWeapon>();
+        }
+        public bool hasWeapon => _currentWeapon  != null;
     }
 }
