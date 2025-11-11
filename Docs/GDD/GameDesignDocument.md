@@ -33,6 +33,10 @@
     * Beren val
   * Vallen uitschakelen
 
+**Core en secundaire mechanics van de speler:**
+
+![Core en secundaire mechanics image](./Images/Mechanics.png)
+
 ## Feedback loops
 
 ## Flow theory
