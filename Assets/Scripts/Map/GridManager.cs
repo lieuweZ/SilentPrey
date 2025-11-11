@@ -6,58 +6,76 @@ namespace MapSystem
     public class GridManager : MonoBehaviour
     {
         [SerializeField]
-        private int _gridWidth = 40;
+        private int _gridWidth = 30;
+
         [SerializeField]
         private int _gridHeight = 40;
+
         [SerializeField]
         private GameObject _floorPrefab;
+
         [SerializeField]
         private GameObject _wallPrefab;
+
 
         private TileType[,] _grid;
 
         public enum TileType
         {
             Floor,
-            Wall
+            Wall,
         }
 
-        // Wall cluster positions
-        private List<WallCluster> _wallClusters = new List<WallCluster>
+        // Text-based map representation (30x40 Chase & Hide Arena)
+        // '#' = Wall, '.' = Floor
+        private readonly string[] _mapLayout = new string[]
         {
-            // Left side clusters
-            new WallCluster(4, 6, 4, 6),
-            new WallCluster(4, 16, 4, 6),
-            new WallCluster(4, 28, 4, 4),
-
-            // Center-left clusters
-            new WallCluster(12, 4, 4, 4),
-            new WallCluster(12, 14, 6, 4),
-            new WallCluster(12, 24, 4, 6),
-
-            // Center clusters
-            new WallCluster(20, 8, 4, 6),
-            new WallCluster(20, 20, 4, 4),
-            new WallCluster(20, 30, 4, 4),
-
-            // Center-right clusters
-            new WallCluster(28, 4, 4, 4),
-            new WallCluster(28, 12, 6, 6),
-            new WallCluster(28, 26, 4, 4),
-
-            // Right side clusters
-            new WallCluster(36, 6, 2, 6),
-            new WallCluster(36, 18, 2, 4),
-            new WallCluster(36, 28, 2, 6)
+            "##############################",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#..........#",
+            "#.....#.....#.....#..........#",
+            "#.....#.....#.....#.....#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#...........#....#",
+            "#.....#.....#...........#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#......#####.#####.###....##.#",
+            "#.....#.....#.....#..........#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#.....#.....#....#",
+            "#.....#.....#...........#....#",
+            "#.####.#####.#####.#####.###.#",
+            "#.....#.....#.....#..........#",
+            "#.....#.....#.....#..........#",
+            "#.....#.....#.....#.....#....#",
+            "##############################"
         };
-
 
         private void Start()
         {
             InitializeGrid();
-            CreateFloor();
-            CreateBorderWalls();
-            ApplyWallClusters();
+            LoadMapFromText();
             GenerateMap();
         }
 
@@ -66,56 +84,56 @@ namespace MapSystem
             _grid = new TileType[_gridWidth, _gridHeight];
         }
 
-        private void CreateFloor()
+        private void LoadMapFromText()
         {
-            for (int x = 0; x < _gridWidth; x++)
+            // Ensure map dimensions match grid dimensions
+            if (_mapLayout.Length != _gridHeight)
             {
-                for (int z = 0; z < _gridHeight; z++)
-                {
-                    SetTile(x, z, TileType.Floor);
-                }
+                Debug.LogWarning($"Map height ({_mapLayout.Length}) doesn't match grid height ({_gridHeight})");
+                return;
             }
-        }
 
-        private void CreateBorderWalls()
-        {
-            for (int x = 0; x < _gridWidth; x++)
+            // Load each row from the text map
+            for (int z = 0; z < _gridHeight && z < _mapLayout.Length; z++)
             {
-                for (int z = 0; z < _gridHeight; z++)
+                string row = _mapLayout[z];
+
+                if (row.Length != _gridWidth)
                 {
-                    if (x == 0 || z == 0 || x == _gridWidth - 1 || z == _gridHeight - 1)
+                    Debug.LogWarning($"Map row {z} width ({row.Length}) doesn't match grid width ({_gridWidth})");
+                }
+
+                for (int x = 0; x < _gridWidth && x < row.Length; x++)
+                {
+                    // Flip z because text is read top-to-bottom but Unity z-axis goes bottom-to-top
+                    int flippedZ = _gridHeight - 1 - z;
+
+                    if (row[x] == '#')
                     {
-                        SetTile(x, z, TileType.Wall);
+                        SetTile(x, flippedZ, TileType.Wall);
+                    }
+                    else
+                    {
+                        SetTile(x, flippedZ, TileType.Floor);
                     }
                 }
             }
-        }
 
-        // Apply wall clusters instead of repeating pattern
-        private void ApplyWallClusters()
-        {
-            foreach (WallCluster cluster in _wallClusters)
-            {
-                for (int x = cluster.x; x < cluster.x + cluster.width; x++)
-                {
-                    for (int z = cluster.z; z < cluster.z + cluster.height; z++)
-                    {
-                        SetTile(x, z, TileType.Wall);
-                    }
-                }
-            }
+            Debug.Log($"Map loaded: {_gridWidth}x{_gridHeight} arena");
         }
 
         private void GenerateMap()
         {
+            // Instantiate all floor and wall tiles
             for (int x = 0; x < _gridWidth; x++)
             {
                 for (int z = 0; z < _gridHeight; z++)
                 {
+                    // Always spawn floor prefab
                     Vector3 position = new Vector3(x, 0, z);
-
                     Instantiate(_floorPrefab, position, Quaternion.identity, transform);
 
+                    // Spawn wall if grid cell is wall
                     if (_grid[x, z] == TileType.Wall)
                     {
                         Vector3 wallPosition = new Vector3(x, 1, z);
@@ -123,14 +141,25 @@ namespace MapSystem
                     }
                 }
             }
+
         }
 
+ 
         public void SetTile(int x, int z, TileType tileType)
         {
             if (x >= 0 && x < _gridWidth && z >= 0 && z < _gridHeight)
             {
                 _grid[x, z] = tileType;
             }
+        }
+
+        public TileType GetTile(int x, int z)
+        {
+            if (x >= 0 && x < _gridWidth && z >= 0 && z < _gridHeight)
+            {
+                return _grid[x, z];
+            }
+            return TileType.Wall;
         }
     }
 }
