@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Boss
+namespace BossFight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
     [RequireComponent(typeof(NavMeshAgent))]
@@ -57,9 +57,13 @@ namespace Boss
             _isPlayerInSightRange = Physics.CheckSphere(transform.position, _sightRange, _whatIsPlayer);
             _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackTriggerRange, _whatIsPlayer);
 
-            if (!_isPlayerInSightRange && !_isPlayerInAttackRange) Patrolling();
-            if (_isPlayerInSightRange && !_isPlayerInAttackRange) ChasePlayer();
-            if (_isPlayerInAttackRange) AttackPlayer();
+            if (!_isPlayerInSightRange && !_isPlayerInAttackRange)
+                Patrolling();
+
+            else if (_isPlayerInSightRange && !_isPlayerInAttackRange)
+                ChasePlayer();
+
+            else AttackPlayer();
         }
 
         private void SearchWalkPoint()
