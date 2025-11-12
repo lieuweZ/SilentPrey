@@ -184,6 +184,6 @@ MonoBehaviour:
     m_Bits: 64
   _whatIsPlayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 128
   _walkPointRange: 20
   _sightRange: 20
