@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5642840053515628252}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: StaminaBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6484976101832546841}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerPivotPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 5316023423650771896}
   - component: {fileID: 8511905420017947651}
   - component: {fileID: 5953944850660888916}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 3569851900302213491}
   - component: {fileID: 5245270060865156954}
   - component: {fileID: 8194031303436154653}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -288,7 +288,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 940151594771836183}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Look Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -322,7 +322,7 @@ GameObject:
   - component: {fileID: 8735045653861278526}
   - component: {fileID: 7941879512873798372}
   - component: {fileID: 6796994588816937922}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: StaminaBarFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -421,7 +421,7 @@ GameObject:
   - component: {fileID: 6476320061388977864}
   - component: {fileID: 5911891353110908604}
   - component: {fileID: 5321438497307043725}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -610,7 +610,7 @@ GameObject:
   - component: {fileID: 5519202343075762498}
   - component: {fileID: 8267156004046386085}
   - component: {fileID: 1644939749643337381}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: StaminaBarBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -688,7 +688,7 @@ GameObject:
   - component: {fileID: 1812242352964571387}
   - component: {fileID: 2036627263325974399}
   - component: {fileID: 3486195178081776180}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FreeLook Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
