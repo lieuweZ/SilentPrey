@@ -1051,10 +1051,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10502892e848e4255854849cadf6757f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _attackRange: 1.5
+  _attackRange: 2.5
   _bossLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   _attackPoint: {fileID: 2742766352477021928}
 --- !u!4 &6215475631656548112 stripped
 Transform:

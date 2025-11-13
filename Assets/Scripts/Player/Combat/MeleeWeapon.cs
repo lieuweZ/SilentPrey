@@ -5,7 +5,7 @@ namespace BossFight.Player.Combat
     public class MeleeWeapon : MonoBehaviour
     {
         [SerializeField]
-        private float _attackRange = 2f;
+        private float _attackRange = 2.5f;
         
         [SerializeField]
         private LayerMask _bossLayer;
@@ -19,29 +19,19 @@ namespace BossFight.Player.Combat
         {
             if (_isUsed)
                 return;
-            
-            Debug.Log("Attack");       //temp
-            
+    
             Collider[] hits = Physics.OverlapSphere(
                 _attackPoint.position, 
                 _attackRange, 
                 _bossLayer
             );
-            
+    
             if (hits.Length > 0)
             {
-                foreach (Collider hit in hits)
-                {
-                //health needed, notyet in develop
-                        
-                    _isUsed = true;
-                    DestroyWeapon();
-                    return;
-                }
-            }
-            else
-            {
-                Debug.Log("Miss");      //temp
+                //health script 
+        
+                _isUsed = true;
+                DestroyWeapon();
             }
         }
         
