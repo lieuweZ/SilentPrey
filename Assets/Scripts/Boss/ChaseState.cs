@@ -1,4 +1,5 @@
 using BossFight.StateMachine;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,6 +21,13 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+        }
+
+        public override IEnumerator OnStateExit()
+        {
+            _navMeshAgent.ResetPath();
+
+            return base.OnStateExit();
         }
 
         private void Update()

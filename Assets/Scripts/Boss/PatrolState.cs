@@ -68,7 +68,6 @@ namespace BossFight.Boss
             if(!_playerInSightDetector.IsPlayerInSight())
                 return;
 
-            Debug.Log("speler in zicht.");
             p_stateMachine.GoToState<ChaseState>();
         }
 
