@@ -48,8 +48,6 @@ namespace BossFight.Player
             
             else if (Time.time >= _regenBlockedUntil && CurrentStamina < _maxStamina) 
                 CurrentStamina = Mathf.Min(_maxStamina, CurrentStamina + _regeneratePerSecond * Time.deltaTime);
-            
-            Debug.Log(CurrentStamina);
         }
     }
 }
