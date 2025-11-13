@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5661620002345660927}
   - component: {fileID: 6832662088741029688}
   - component: {fileID: 2528583028782602634}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   - component: {fileID: 3425875679846730956}
   - component: {fileID: 3164300230938804043}
   - component: {fileID: 2191127264938695088}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7908db3266d18e4db74abc1a5fd13a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  _player: {fileID: 0}
   _whatIsGround:
     serializedVersion: 2
     m_Bits: 64

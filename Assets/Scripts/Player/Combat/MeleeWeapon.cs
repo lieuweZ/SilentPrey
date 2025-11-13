@@ -5,10 +5,7 @@ namespace BossFight.Player.Combat
     public class MeleeWeapon : MonoBehaviour
     {
         [SerializeField]
-        private float _attackRange = 5f;
-        
-        [SerializeField]
-        private float _backStabAngle = 90f;
+        private float _attackRange = 2f;
         
         [SerializeField]
         private LayerMask _bossLayer;
@@ -16,23 +13,51 @@ namespace BossFight.Player.Combat
         [SerializeField]
         private Transform _attackPoint;
 
-        private bool _attackIsUsed;
+        private bool _isUsed;
         
-        private void Attack()
+        public void Attack()
         {
-            if (_attackIsUsed)
+            if (_isUsed)
                 return;
-            //
-
-        }
-        private bool IsBackStab()
-        {
             
+            Debug.Log("Attack");       //temp
+            
+            Collider[] hits = Physics.OverlapSphere(
+                _attackPoint.position, 
+                _attackRange, 
+                _bossLayer
+            );
+            
+            if (hits.Length > 0)
+            {
+                foreach (Collider hit in hits)
+                {
+                //health needed, notyet in develop
+                        
+                    _isUsed = true;
+                    DestroyWeapon();
+                    return;
+                }
+            }
+            else
+            {
+                Debug.Log("Miss");      //temp
+            }
         }
         
         private void DestroyWeapon()
         {
-            Destroy(gameObject);
+            Debug.Log("Weapon destroyed");
+            Destroy(gameObject);        //temp
+        }
+        
+        private void OnDrawGizmosSelected()
+        {
+            if (_attackPoint == null)
+                return;
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(_attackPoint.position, _attackRange);
         }
     }
 }
