@@ -1,4 +1,5 @@
 using BossFight.StateMachine;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,10 +18,20 @@ namespace BossFight.Boss
         [SerializeField]
         private LayerMask _groundLayer;
 
+        [Header("Turn around interval settings")]
+
+        [SerializeField]
+        private float _minTurnAroundInterval = 15f;
+
+        [SerializeField]
+        private float _maxTurnAroundInterval = 30f;
+
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
         private Vector3 _walkPoint;
         private bool _isWalkPointSet;
+        private float _nextTurnAroundInterval;
+        private float _turnAroundIntervalTime;
 
         private protected override void Awake()
         {
@@ -28,6 +39,8 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+
+            CalculateNewTurnAroundInterval();
         }
 
         public override void RegisterState()
@@ -35,10 +48,19 @@ namespace BossFight.Boss
             p_stateMachine.RegisterState(this, true);
         }
 
+        public override IEnumerator OnStateExit()
+        {
+            _navMeshAgent.ResetPath();
+            _isWalkPointSet = false;
+
+            return base.OnStateExit();
+        }
+
         private void Update()
         {
             CheckStateTransitions();
             Patrolling();
+            CheckTurnAround();
         }
 
         private void CheckStateTransitions()
@@ -83,6 +105,24 @@ namespace BossFight.Boss
             {
                 _isWalkPointSet = true;
             }
+        }
+
+        private void CheckTurnAround()
+        {
+            _turnAroundIntervalTime += Time.deltaTime;
+
+            if(_turnAroundIntervalTime < _nextTurnAroundInterval)
+                return;
+
+            p_stateMachine.GoToState<TurnAroundState>();
+
+            CalculateNewTurnAroundInterval();
+        }
+
+        private void CalculateNewTurnAroundInterval()
+        {
+            _nextTurnAroundInterval = Random.Range(_minTurnAroundInterval, _maxTurnAroundInterval);
+            _turnAroundIntervalTime = 0f;
         }
     }
 }
