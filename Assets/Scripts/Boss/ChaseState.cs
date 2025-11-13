@@ -1,32 +1,44 @@
 using BossFight.StateMachine;
-using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.AI;
 
 namespace BossFight.Boss
 {
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector))]
     public class ChaseState : BaseState
     {
-        public override IEnumerator OnStateEnter()
+        [Header("Player Detection")]
+        [SerializeField]
+        private GameObject _player;
+
+        private NavMeshAgent _navMeshAgent;
+        private PlayerInSightDetector _playerInSightDetector;
+
+        private protected override void Awake()
         {
-            yield return base.OnStateEnter();
+            base.Awake();
 
-            Debug.Log("Entering Chase State");
-        }
-
-        public override IEnumerator OnStateExit()
-        {
-            yield return base.OnStateExit();
-
-            Debug.Log("Exiting Chase State");
+            _navMeshAgent = GetComponent<NavMeshAgent>();
+            _playerInSightDetector = GetComponent<PlayerInSightDetector>();
         }
 
         private void Update()
         {
-            if(Keyboard.current.pKey.wasPressedThisFrame)
-            {
-                p_stateMachine.GoToState<PatrolState>();
-            }
+            CheckStateTransitions();
+            Chase();
+        }
+
+        private void CheckStateTransitions()
+        {
+            if(_playerInSightDetector.IsPlayerInSight())
+                return;
+
+            p_stateMachine.GoToState<PatrolState>();
+        }
+
+        private void Chase()
+        {
+            _navMeshAgent.SetDestination(_player.transform.position);
         }
     }
 }

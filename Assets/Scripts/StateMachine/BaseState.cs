@@ -16,12 +16,12 @@ namespace BossFight.StateMachine
 
         public virtual IEnumerator OnStateEnter()
         {
-            yield return null;
+            yield break;
         }
 
         public virtual IEnumerator OnStateExit()
         {
-            yield return null;
+            yield break;
         }
 
         public virtual void RegisterState()

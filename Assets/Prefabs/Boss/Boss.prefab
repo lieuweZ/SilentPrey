@@ -120,7 +120,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3425875679846730956}
   - component: {fileID: 3164300230938804043}
-  - component: {fileID: 2191127264938695088}
+  - component: {fileID: 6611792477739560606}
+  - component: {fileID: 1695855257083723094}
+  - component: {fileID: 6418072487167031182}
+  - component: {fileID: 7246001820508448521}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
@@ -166,7 +169,7 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &2191127264938695088
+--- !u!114 &6611792477739560606
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -175,15 +178,51 @@ MonoBehaviour:
   m_GameObject: {fileID: 3113008560630528639}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7908db3266d18e4db74abc1a5fd13a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 06ee5fdbf37c45345afaa746b06642e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
-  _whatIsGround:
-    serializedVersion: 2
-    m_Bits: 64
-  _whatIsPlayer:
+  _sightRange: 20
+  _playerLayer:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &1695855257083723094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5405ba2d8ac33424e96bc18fd5ebf4d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6418072487167031182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c40f9f37c3797a468986727dd085f1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   _walkPointRange: 20
-  _sightRange: 20
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &7246001820508448521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fe71cee16bb7294da70680b385d8b0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _player: {fileID: 0}
