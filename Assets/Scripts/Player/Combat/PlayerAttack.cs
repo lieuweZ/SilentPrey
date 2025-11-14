@@ -11,9 +11,6 @@ namespace BossFight.Player.Combat
         
         [SerializeField]
         private GameObject _weaponPrefab;
-        
-        [SerializeField]
-        private GameObject _startingWeaponPrefab; // temp
 
         private PlayerInputParser _input;
         private MeleeWeapon _currentWeapon;
@@ -21,13 +18,6 @@ namespace BossFight.Player.Combat
         private void Awake()
         {
             _input = GetComponent<PlayerInputParser>();
-            
-            // Temp spawn met knife voor testen
-            if (_startingWeaponPrefab != null)
-            {
-                Debug.Log("Spawning starting weapon");
-                EquipWeapon(_startingWeaponPrefab);
-            }
         }
         
         private void OnEnable()

@@ -49,5 +49,6 @@ namespace BossFight.Player.Combat
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(_attackPoint.position, _attackRange);
         }
+        
     }
 }
