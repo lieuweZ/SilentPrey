@@ -18,6 +18,7 @@ namespace BossFight.Player
         [SerializeField]
         private float _acceleration = 20f;
         
+        private UnityEngine.Camera _camera;
         private Rigidbody _rigidbody;
         private PlayerInputParser _input;
         private PlayerStamina _playerStamina;
@@ -33,6 +34,18 @@ namespace BossFight.Player
         private void FixedUpdate()
         {
             ApplyMovement();
+            RotateWithCamera();
+        }
+        
+        private void RotateWithCamera()
+        {
+            Vector3 cameraForward = UnityEngine.Camera.main.transform.forward;
+            cameraForward.y = 0;
+            if (cameraForward.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(cameraForward);
+                transform.rotation = targetRotation;
+            }
         }
 
         private float GetSpeed()
