@@ -410,6 +410,7 @@ MonoBehaviour:
   _gridHeight: 30
   _floorPrefab: {fileID: 939894320403492838, guid: dd55a3b33869bb34c91e0c7f494edcf5, type: 3}
   _wallPrefab: {fileID: 4469734780557849839, guid: 60d125f08a0bd1244b4255b3020aaddf, type: 3}
+  _tablePrefab: {fileID: 2771024806118248993, guid: aae27e377b37ff042a44a1fc46fba111, type: 3}
 --- !u!4 &1098990621
 Transform:
   m_ObjectHideFlags: 0
