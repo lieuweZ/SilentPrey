@@ -93,15 +93,15 @@ namespace BossFight.StateMachine
 
             if(CurrentState != null)
             {
-                yield return CurrentState.OnStateExit();
                 CurrentState.enabled = false;
+                yield return CurrentState.OnStateExit();
             }
 
             CurrentState = TargetState;
 
-            CurrentState.enabled = true;
-
             yield return CurrentState.OnStateEnter();
+
+            CurrentState.enabled = true;
 
             IsInTransition = false;
         }
