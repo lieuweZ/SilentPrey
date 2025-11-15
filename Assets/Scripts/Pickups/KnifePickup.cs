@@ -8,7 +8,8 @@ namespace BossFight.Pickups
         [SerializeField]
         private GameObject _knifePrefab;
 
-        [SerializeField] private Transform _visualKnife;
+        [SerializeField]
+        private Transform _visualKnife;
         
         [SerializeField]
         private float _rotationSpeed = 70f;
