@@ -234,6 +234,9 @@ GameObject:
   - component: {fileID: 6418072487167031182}
   - component: {fileID: 7246001820508448521}
   - component: {fileID: 168215116482633961}
+  - component: {fileID: 5979707820552759849}
+  - component: {fileID: 6182893544913934116}
+  - component: {fileID: 535200156271375890}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
@@ -352,3 +355,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _turnDuration: 1
   _turnAroundAnimationTime: 1
+--- !u!114 &5979707820552759849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHP: 3
+--- !u!114 &6182893544913934116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3688c9b03129b34e889cc3b4964f517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 0
+--- !u!114 &535200156271375890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183e3a4a1bb88be4aa2bc853ed5cb458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _player: {fileID: 0}
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _bossLayer:
+    serializedVersion: 2
+    m_Bits: 0

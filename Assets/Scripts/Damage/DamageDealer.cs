@@ -1,15 +1,17 @@
 using BossFight.Health;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class DamageDealer : MonoBehaviour
 {
-    [SerializeField]
-    private HealthScript healthScript;
+    private HealthScript _health;
     public int damage;
 
-    public void OnCollisionEnter(Collision collision)
+    public void DoDamage(GameObject _targetGameObject, LayerMask layer, int amount)
     {
+        if (_targetGameObject == null) return;
         
+        _health = _targetGameObject.GetComponent<HealthScript>();
+        if (_health != null)
+            _health.TakeDamage(amount);
     }
 }
