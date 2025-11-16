@@ -20,7 +20,7 @@ namespace BossFight.Boss
         [Tooltip("AttackRange when te boss will notice the player and start Attacking")]
         [SerializeField]
         private float _attackRange;
-        private float _timeBetweenAttacks = 2f;
+        private float _timeBetweenAttacks = 3f;
         private float _stopDistanceToAttack = 1.5f;
         private bool _alreadyAttacked;
         private bool _isPlayerInAttackRange;
@@ -33,7 +33,7 @@ namespace BossFight.Boss
             _bossDamage = GetComponent<DamageDealer>();
         }
 
-         // Update is called once per frame
+        // Update is called once per frame
         private void Update()
         {
             _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackRange, _playerLayer);
@@ -56,15 +56,15 @@ namespace BossFight.Boss
             }
         }
 
-          private void AttackPlayer()
-        {    
+        private void AttackPlayer()
+        {
             if (!_alreadyAttacked)
             {
                 // Attack player, because your are in range (Do damage).
                 _bossDamage.DoDamage(_player, _playerLayer, 1);
                 Debug.Log("Boss does damage to player");
                 _alreadyAttacked = true;
-
+                Invoke("ResetAttack", _timeBetweenAttacks);
             }
 
             else
@@ -73,6 +73,10 @@ namespace BossFight.Boss
                 _agent.SetDestination(_player.transform.position);
             }
             CheckAttackRange();
+        }
+        private void ResetAttack()
+        {
+            _alreadyAttacked = false;
         }
     }
 }
