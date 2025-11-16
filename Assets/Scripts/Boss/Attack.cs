@@ -40,7 +40,7 @@ namespace BossFight.Boss
 
             if (_isPlayerInAttackRange)
             {
-                // AttackPlayer
+                AttackPlayer();
             }
         }
         private void CheckAttackRange()
@@ -54,6 +54,25 @@ namespace BossFight.Boss
                 _agent.SetDestination(transform.position);
                 transform.LookAt(_player.transform);
             }
+        }
+
+          private void AttackPlayer()
+        {    
+            if (!_alreadyAttacked)
+            {
+                // Attack player, because your are in range (Do damage).
+                _bossDamage.DoDamage(_player, _playerLayer, 1);
+                Debug.Log("Boss does damage to player");
+                _alreadyAttacked = true;
+
+            }
+
+            else
+            {
+                // Start moving to player again
+                _agent.SetDestination(_player.transform.position);
+            }
+            CheckAttackRange();
         }
     }
 }
