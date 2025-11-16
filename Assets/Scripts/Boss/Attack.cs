@@ -40,7 +40,19 @@ namespace BossFight.Boss
 
             if (_isPlayerInAttackRange)
             {
-                // attackPlayer;
+                // AttackPlayer
+            }
+        }
+        private void CheckAttackRange()
+        {
+            // Check if in attack range
+            float distance = Vector3.Distance(transform.position, _player.transform.position);
+
+            if (distance <= _stopDistanceToAttack)
+            {
+                // Stop moving and LookAt Player
+                _agent.SetDestination(transform.position);
+                transform.LookAt(_player.transform);
             }
         }
     }
