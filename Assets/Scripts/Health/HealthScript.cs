@@ -12,6 +12,8 @@ namespace BossFight.Health
         private bool _isDeath;
         public Action OnDeath;
         public Action OnDamage;
+        [SerializeField]
+        private float _secBeforeDestroy;
 
         // Awake is called before everything else.
         private void Awake()
@@ -35,7 +37,7 @@ namespace BossFight.Health
 
             _isDeath = true;
             OnDeath?.Invoke();
-            Destroy(gameObject, 4.5f);
+            Destroy(gameObject, _secBeforeDestroy);
         }
     }
 }
