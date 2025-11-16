@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System;
 
 namespace BossFight.Health
 {
@@ -10,19 +11,20 @@ namespace BossFight.Health
         public int MaxHP { get; private set; }
         public int CurrentHP { get; private set; }
         private bool _isDeath;
-        public UnityEvent OnDeath;
-        public UnityEvent OnDamage;
+        public Action OnDeath;
+        public Action OnDamage;
 
         // Awake is called before everything else.
         private void Awake()
         {
+            MaxHP = _maxHP;
             CurrentHP = _maxHP;
         }
 
         public void TakeDamage(int amount)
         {
             // Mathf.Clamp uses (value , min, max)
-            CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, 10);
+            CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, MaxHP);
             Debug.Log("GameObject gets damage:");
             OnDamage?.Invoke();
 
