@@ -33,5 +33,15 @@ namespace BossFight.Boss
             _bossDamage = GetComponent<DamageDealer>();
         }
 
+         // Update is called once per frame
+        private void Update()
+        {
+            _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackRange, _playerLayer);
+
+            if (_isPlayerInAttackRange)
+            {
+                // attackPlayer;
+            }
+        }
     }
 }
