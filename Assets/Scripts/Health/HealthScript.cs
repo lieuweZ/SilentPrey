@@ -31,6 +31,7 @@ namespace BossFight.Health
             if (CurrentHP <= 0)
                 Die();
         }
+        
         private void Die()
         {
             if (_isDeath) return;
