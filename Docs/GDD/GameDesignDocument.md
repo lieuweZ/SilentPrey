@@ -12,7 +12,38 @@ Voor onze game willen we een donkere/horror stijl hebben.
 
 ![Moodboard](./Images/Moodboard.jpg)
 
-## Core mechanics
+## Mechanics
+
+* Stealth
+  * Sluipen
+  * Geluid & zichtlijn systeem
+  * Afleiden
+  * Verstoppen
+* Bewegen
+  * Sluipen
+  * Lopen
+  * Rennen
+    * Vluchten
+  * Stamina
+* Aanvallen
+  * Wapen gebruiken
+  * Monster evolueert
+    * Verandering in gedragspatroon
+      * Omkijken
+      * Vallen plaatsen
+* Omgevingsinteractie
+  * Verzamelen
+    * Wapens
+    * Blikjes
+    * Stenen
+  * Vallen
+    * Touw val
+    * Beren val
+  * Vallen uitschakelen
+
+**Core en secundaire mechanics van de speler:**
+
+![Core en secundaire mechanics image](./Images/PlayerMechanics.png)
 
 ## Feedback loops
 
