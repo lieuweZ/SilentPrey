@@ -1,4 +1,5 @@
 using UnityEngine;
+using BossFight.Health;
 
 namespace BossFight.Player.Combat
 {
@@ -12,6 +13,9 @@ namespace BossFight.Player.Combat
         
         [SerializeField]
         private Transform _attackPoint;
+        
+        [SerializeField]
+        private int _meleeDamage = 1;
 
         private bool _isUsed;
         
@@ -19,19 +23,31 @@ namespace BossFight.Player.Combat
         {
             if (_isUsed)
                 return;
-    
+
             Collider[] hits = Physics.OverlapSphere(
                 _attackPoint.position, 
                 _attackRange, 
                 _bossLayer
             );
-    
+
             if (hits.Length > 0)
             {
-                //health script 
+                Debug.Log("Hit"); //temp
+                
+                HealthScript health = hits[0].GetComponent<HealthScript>();
+        
+                if (health != null)
+                {
+                    health.TakeDamage(_meleeDamage);
+                    Debug.Log($"Dealt {_meleeDamage} damage"); //temp
+                }
         
                 _isUsed = true;
                 DestroyWeapon();
+            }
+            else
+            {
+                Debug.Log("Miss"); //temp
             }
         }
         
