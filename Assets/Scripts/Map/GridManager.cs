@@ -18,7 +18,6 @@ namespace MapSystem
             Empty,
             Wall,
             Table,
-            Weapon
         }
 
         private void Start()
