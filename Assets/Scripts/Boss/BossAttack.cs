@@ -19,9 +19,7 @@ namespace BossFight.Boss
         [Tooltip("AttackRange when te boss will notice the player and start Attacking")]
         [SerializeField]
         private float _attackRange;
-
         private NavMeshAgent _agent;
-        private float _stopDistanceToAttack = 1.5f;
         private bool _isPlayerInAttackRange;
 
 
@@ -42,25 +40,11 @@ namespace BossFight.Boss
             }
         }
 
-        private void CheckAttackRange()
-        {
-            // Check if in attack range
-            float distance = Vector3.Distance(transform.position, _player.transform.position);
-
-            if (distance <= _stopDistanceToAttack)
-            {
-                // Stop moving and LookAt Player
-                _agent.SetDestination(transform.position);
-                transform.LookAt(_player.transform);
-            }
-        }
-
         private void AttackPlayer()
         {
             // Attack player, because your are in range (Do damage).
             DamageDealer.DoDamage(_player, 1);
             Debug.Log("Boss does damage to player");
-            CheckAttackRange();
         }
     }
 }

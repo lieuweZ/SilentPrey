@@ -46,6 +46,7 @@ namespace BossFight.Boss
 
         private void Chase()
         {
+            if(_player != null)
             _navMeshAgent.SetDestination(_player.transform.position);
         }
     }
