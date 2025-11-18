@@ -3,7 +3,7 @@ using BossFight.InputParser;
 
 namespace BossFight.Player
 {
-    [RequireComponent(typeof(Rigidbody), typeof(PlayerInputParser))]
+    [RequireComponent(typeof(Rigidbody), typeof(PlayerInputParser), typeof(PlayerStamina))]
     public class PlayerMovement : MonoBehaviour
     {
         [SerializeField] 
@@ -20,12 +20,14 @@ namespace BossFight.Player
         
         private Rigidbody _rigidbody;
         private PlayerInputParser _input;
+        private PlayerStamina _playerStamina;
         
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _input = GetComponent<PlayerInputParser>();
+            _playerStamina = GetComponent<PlayerStamina>();
         }
 
         private void FixedUpdate()
@@ -38,8 +40,8 @@ namespace BossFight.Player
             float speed = _walkSpeed;
             
             if (_input.IsCrouching) 
-                speed *= _crouchMultiplier;
-            else if (_input.IsSprinting) 
+                return speed *= _crouchMultiplier;
+            if (_input.IsSprinting && _playerStamina.CanSprint) 
                 speed *= _sprintMultiplier;
             
             return speed;
