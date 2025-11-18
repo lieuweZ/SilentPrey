@@ -2,18 +2,22 @@ using UnityEngine;
 using UnityEngine.Events;
 using System;
 
-namespace BossFight.Health
+namespace BossFight.HealthMap
 {
-    public class HealthScript : MonoBehaviour
+    public class Health : MonoBehaviour
     {
-        [SerializeField]
-        private int _maxHP;
-        public int CurrentHP { get; private set; }
-        private bool _isDeath;
         public Action OnDeath;
         public Action OnDamage;
+
         [SerializeField]
-        private float _secBeforeDestroy;
+        private int _maxHP;
+
+        [SerializeField]
+        private float _destroyDelayInSeconds;
+
+        public int CurrentHP { get; private set; }
+
+        private bool _isDead;
 
         // Awake is called before everything else.
         private void Awake()
@@ -31,14 +35,15 @@ namespace BossFight.Health
             if (CurrentHP <= 0)
                 Die();
         }
-        
+
         private void Die()
         {
-            if (_isDeath) return;
+            if (_isDead)
+                return;
 
-            _isDeath = true;
+            _isDead = true;
             OnDeath?.Invoke();
-            Destroy(gameObject, _secBeforeDestroy);
+            Destroy(gameObject, _destroyDelayInSeconds);
         }
     }
 }

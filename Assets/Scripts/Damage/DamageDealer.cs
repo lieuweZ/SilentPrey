@@ -1,17 +1,17 @@
-using BossFight.Health;
+using BossFight.HealthMap;
 using UnityEngine;
 
-public class DamageDealer : MonoBehaviour
+namespace BossFight.Damage
 {
-    private HealthScript _health;
-    public int damage;
-
-    public void DoDamage(GameObject _targetGameObject, LayerMask layer, int amount)
+    public static class DamageDealer
     {
-        if (_targetGameObject == null) return;
-        
-        _health = _targetGameObject.GetComponent<HealthScript>();
-        if (_health != null)
-            _health.TakeDamage(amount);
+        public static void DoDamage(GameObject targetGameObject, int amount)
+        {
+            if (targetGameObject == null) return;
+
+            var health = targetGameObject.GetComponent<Health>();
+            if (health != null)
+                health.TakeDamage(amount);
+        }
     }
 }
