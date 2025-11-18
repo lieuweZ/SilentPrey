@@ -5,7 +5,7 @@ using UnityEngine.AI;
 namespace BossFight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(DamageDealer))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector))]
     public class BossAttack : MonoBehaviour
     {
         [Header("Player Detection")]
@@ -21,9 +21,7 @@ namespace BossFight.Boss
         private float _attackRange;
 
         private NavMeshAgent _agent;
-        private float _timeBetweenAttacks = 3f;
         private float _stopDistanceToAttack = 1.5f;
-        private bool _alreadyAttacked;
         private bool _isPlayerInAttackRange;
 
 
@@ -59,26 +57,10 @@ namespace BossFight.Boss
 
         private void AttackPlayer()
         {
-            if (!_alreadyAttacked)
-            {
-                // Attack player, because your are in range (Do damage).
-                DamageDealer.DoDamage(_player, 1);
-                Debug.Log("Boss does damage to player");
-                _alreadyAttacked = true;
-                Invoke("ResetAttack", _timeBetweenAttacks);
-            }
-            else
-            {
-                // Start moving to player again
-                _agent.SetDestination(_player.transform.position);
-            }
-
+            // Attack player, because your are in range (Do damage).
+            DamageDealer.DoDamage(_player, 1);
+            Debug.Log("Boss does damage to player");
             CheckAttackRange();
-        }
-
-        private void ResetAttack()
-        {
-            _alreadyAttacked = false;
         }
     }
 }
