@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 73984960}
   - component: {fileID: 73984959}
   - component: {fileID: 73984958}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 112257346}
   - component: {fileID: 112257345}
   - component: {fileID: 112257344}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -517,7 +517,7 @@ GameObject:
   - component: {fileID: 436914876}
   - component: {fileID: 436914875}
   - component: {fileID: 436914874}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -677,7 +677,7 @@ GameObject:
   - component: {fileID: 631984335}
   - component: {fileID: 631984334}
   - component: {fileID: 631984333}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -785,7 +785,7 @@ GameObject:
   - component: {fileID: 676127212}
   - component: {fileID: 676127211}
   - component: {fileID: 676127210}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -893,7 +893,7 @@ GameObject:
   - component: {fileID: 717090369}
   - component: {fileID: 717090368}
   - component: {fileID: 717090367}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1001,7 +1001,7 @@ GameObject:
   - component: {fileID: 826017900}
   - component: {fileID: 826017899}
   - component: {fileID: 826017898}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1109,7 +1109,7 @@ GameObject:
   - component: {fileID: 925543028}
   - component: {fileID: 925543027}
   - component: {fileID: 925543026}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1217,7 +1217,7 @@ GameObject:
   - component: {fileID: 982002434}
   - component: {fileID: 982002433}
   - component: {fileID: 982002432}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1325,7 +1325,7 @@ GameObject:
   - component: {fileID: 1018783496}
   - component: {fileID: 1018783495}
   - component: {fileID: 1018783494}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1580,7 +1580,7 @@ GameObject:
   - component: {fileID: 1248698136}
   - component: {fileID: 1248698135}
   - component: {fileID: 1248698134}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1809,7 +1809,7 @@ GameObject:
   - component: {fileID: 1420026661}
   - component: {fileID: 1420026660}
   - component: {fileID: 1420026659}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1917,7 +1917,7 @@ GameObject:
   - component: {fileID: 1422828963}
   - component: {fileID: 1422828962}
   - component: {fileID: 1422828961}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2078,6 +2078,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+--- !u!4 &1434911404 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  m_PrefabInstance: {fileID: 1434911403}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1439896371
 GameObject:
   m_ObjectHideFlags: 0
@@ -2090,7 +2095,7 @@ GameObject:
   - component: {fileID: 1439896375}
   - component: {fileID: 1439896374}
   - component: {fileID: 1439896373}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2198,7 +2203,7 @@ GameObject:
   - component: {fileID: 1546196317}
   - component: {fileID: 1546196316}
   - component: {fileID: 1546196315}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2306,7 +2311,7 @@ GameObject:
   - component: {fileID: 1825622638}
   - component: {fileID: 1825622637}
   - component: {fileID: 1825622636}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2414,7 +2419,7 @@ GameObject:
   - component: {fileID: 1899942569}
   - component: {fileID: 1899942568}
   - component: {fileID: 1899942567}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LongWalls (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2522,7 +2527,7 @@ GameObject:
   - component: {fileID: 1912169743}
   - component: {fileID: 1912169742}
   - component: {fileID: 1912169741}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2630,7 +2635,7 @@ GameObject:
   - component: {fileID: 2041623053}
   - component: {fileID: 2041623052}
   - component: {fileID: 2041623051}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2798,6 +2803,26 @@ PrefabInstance:
       propertyPath: damage
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _player
+      value: 
+      objectReference: {fileID: 1434911404}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _angleFOV
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _viewDist
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _lookFromEye.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _obstacleMask.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
     - target: {fileID: 7246001820508448521, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
       value: 
@@ -2819,7 +2844,7 @@ GameObject:
   - component: {fileID: 2115828889}
   - component: {fileID: 2115828888}
   - component: {fileID: 2115828887}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Block (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2927,7 +2952,7 @@ GameObject:
   - component: {fileID: 2119850591}
   - component: {fileID: 2119850590}
   - component: {fileID: 2119850589}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundTestWalls (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
