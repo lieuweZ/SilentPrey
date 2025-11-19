@@ -29,7 +29,7 @@ namespace BossFight.HealthMap
         {
             // Mathf.Clamp uses (value , min, max)
             CurrentHP = Mathf.Clamp(CurrentHP - amount, 0, _maxHP);
-
+            Debug.Log("GameObject gets damage:" + gameObject.name);
             OnDamage?.Invoke();
 
             if (CurrentHP <= 0)
@@ -44,7 +44,7 @@ namespace BossFight.HealthMap
             _isDead = true;
             OnDeath?.Invoke();
             Destroy(gameObject, _destroyDelayInSeconds);
-            Debug.Log("GameObject gets damage:");
+            Debug.Log("GameObject dies:" + gameObject.name);
         }
     }
 }

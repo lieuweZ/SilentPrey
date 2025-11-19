@@ -613,6 +613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _maxHP: 1
+  _destroyDelayInSeconds: 0
 --- !u!1 &8435002549187828899
 GameObject:
   m_ObjectHideFlags: 0

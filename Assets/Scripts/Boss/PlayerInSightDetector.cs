@@ -25,6 +25,8 @@ namespace BossFight.Boss
 
         public bool IsPlayerInSight()
         {
+            if (_player == null)
+                return false;
             // Distance = (point B, point A);
             float dist = Vector3.Distance(_player.transform.position, transform.position);
 

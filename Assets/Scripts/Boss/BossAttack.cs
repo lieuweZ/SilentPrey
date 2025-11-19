@@ -5,7 +5,7 @@ using UnityEngine.AI;
 namespace BossFight.Boss
 {
     // This makes sure the GameObject has automatically a NavMeshAgent component added when this script is added.
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector))]
+    [RequireComponent(typeof(PlayerInSightDetector))]
     public class BossAttack : MonoBehaviour
     {
         [Header("Player Detection")]
@@ -19,24 +19,27 @@ namespace BossFight.Boss
         [Tooltip("AttackRange when te boss will notice the player and start Attacking")]
         [SerializeField]
         private float _attackRange;
-        private NavMeshAgent _agent;
         private bool _isPlayerInAttackRange;
-
+        private PlayerInSightDetector _playerInSightDetector;
 
         // Awake is called when the script instance is being loaded
         private void Awake()
         {
-            _agent = GetComponent<NavMeshAgent>();
+            _playerInSightDetector = GetComponent<PlayerInSightDetector>();
         }
 
         // Update is called once per frame
         private void Update()
         {
+            if (_player == null)
+                return;
+
             _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackRange, _playerLayer);
 
-            if (_isPlayerInAttackRange)
+            if (_isPlayerInAttackRange && _playerInSightDetector.IsPlayerInSight())
             {
-                AttackPlayer();
+                if (_player != null)
+                    AttackPlayer();
             }
         }
 
