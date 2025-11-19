@@ -1,13 +1,14 @@
 using BossFight.StateMachine;
 using System.Collections;
-using BossFight.Health;
+using BossFight.HealthMap;
+using BossFight.Boss.Traps;
 using UnityEngine;
 using UnityEngine.AI;
 
 
 namespace BossFight.Boss
 {
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(HealthScript))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(Health))]
     public class PatrolState : BaseState
     {
         [Header("Patrolling")]
@@ -42,7 +43,7 @@ namespace BossFight.Boss
 
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
-        private HealthScript _bossHealth;
+        private Health _bossHealth;
         private Vector3 _walkPoint;
         private bool _isWalkPointSet;
         private float _nextTurnAroundInterval;
@@ -56,7 +57,7 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
-            _bossHealth = GetComponent<HealthScript>();
+            _bossHealth = GetComponent<Health>();
 
             CalculateNewTurnAroundInterval();
             CalculateNewTrapPlacementInterval();
