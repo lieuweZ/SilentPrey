@@ -16,8 +16,6 @@ namespace MapSystem
         public enum TileType
         {
             Empty,
-            Wall,
-            Table,
         }
 
         private void Start()
