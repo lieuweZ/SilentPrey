@@ -31,10 +31,10 @@ namespace BossFight.Boss
         
         [Header("Trap placement interval settings")]
         [SerializeField]
-        private float _minTrapPlacementInterval = 25f;
+        private float _minTrapPlacementInterval = 20f;
         
         [SerializeField]
-        private float _maxTrapPlacementInterval = 35f;
+        private float _maxTrapPlacementInterval = 20f;
         
         [Header("Phase 3")]
         [Tooltip("HP threshold to activate trap placement")]

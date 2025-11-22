@@ -26,15 +26,23 @@ namespace BossFight.Boss.Traps
         private IEnumerator StunPlayer(PlayerMovement player)
         {
             _isTriggered = true;
+            
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+    
             player.enabled = false;
-            
-            Debug.Log("Player trapped"); //temp
-            
+    
+            Debug.Log("Player trapped");
+    
             yield return new WaitForSeconds(_stunDuration);
-            
+    
             player.enabled = true;
-            
-            Debug.Log("Player released"); //temp 
+    
+            Debug.Log("Player released");
             Destroy(gameObject);
         }
     }

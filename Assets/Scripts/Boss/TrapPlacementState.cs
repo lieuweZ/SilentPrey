@@ -10,7 +10,7 @@ namespace BossFight.Boss
         private GameObject _bearTrapPrefab;
         
         [SerializeField]
-        private float _trapPlacementRadius = 5f;
+        private float _trapPlacementRadius = 2f;
         
         [SerializeField]
         private float _placementDuration = 2f;
