@@ -39,10 +39,21 @@ namespace BossFight.Player.Combat
         public void EquipWeapon(GameObject weaponPrefab)
         {
             if (_currentWeapon != null)
+            {
                 Destroy(_currentWeapon.gameObject);
+                _currentWeapon = null;
+            }
 
             GameObject weaponObject = Instantiate(weaponPrefab, _weaponHolder);
             _currentWeapon = weaponObject.GetComponent<MeleeWeapon>();
+            
+            Collider weaponCollider = weaponObject.GetComponent<Collider>();
+            if (weaponCollider != null)
+            {
+                weaponCollider.enabled = false;
+                Debug.Log("Weapon collider disabled");
+            }
+            Debug.Log("Weapon equipped");
         }
         public bool HasWeapon => _currentWeapon  != null;
     }
