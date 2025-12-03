@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using BossFight.Player;
-using DG.Tweening;
 
 namespace BossFight.Boss.Traps
 {
@@ -9,6 +8,9 @@ namespace BossFight.Boss.Traps
     {
         [SerializeField]
         private float _stunDuration = 3f;
+        
+        [SerializeField]
+        private Animator _animator;
         
         private bool _isTriggered;
         
@@ -28,8 +30,10 @@ namespace BossFight.Boss.Traps
         {
             _isTriggered = true;
             
-            Transform mesh = transform.GetChild(0);
-            mesh.DOLocalRotate(new Vector3(0f, 0f, 0f), 0.1f);
+            if (_animator != null)
+            {
+                _animator.SetTrigger("Snap");
+            }
             
             Rigidbody rb = player.GetComponent<Rigidbody>();
             if (rb != null)
