@@ -1,5 +1,5 @@
 using UnityEngine;
-using BossFight.Health;
+using BossFight.HealthMap;
 
 namespace BossFight.Player.Combat
 {
