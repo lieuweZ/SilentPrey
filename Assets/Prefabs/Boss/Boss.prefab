@@ -234,6 +234,7 @@ GameObject:
   - component: {fileID: 6418072487167031182}
   - component: {fileID: 7246001820508448521}
   - component: {fileID: 168215116482633961}
+  - component: {fileID: 6252853515439248694}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
@@ -352,3 +353,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _turnDuration: 1
   _turnAroundAnimationTime: 1
+--- !u!114 &6252853515439248694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9666d45cc32146db9f0c42880932b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHP: 5
+  _destroyDelayInSeconds: 0
