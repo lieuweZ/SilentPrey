@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2776436061196244424}
   - component: {fileID: 2860258593747134670}
+  - component: {fileID: 5692792449322860746}
   m_Layer: 0
   m_Name: BearTrap
   m_TagString: Untagged
@@ -46,6 +47,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _stunDuration: 3
+  _animator: {fileID: 2136744308476360831}
+--- !u!65 &5692792449322860746
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7421422696506918065}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.5, z: 0.5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &3488012825852980600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -101,10 +124,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e2da3cb6d9cd45e2a608e6136899dc9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2136744308476360831}
   m_SourcePrefab: {fileID: 100100000, guid: 2e2da3cb6d9cd45e2a608e6136899dc9, type: 3}
 --- !u!4 &4029965555460229779 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2e2da3cb6d9cd45e2a608e6136899dc9, type: 3}
   m_PrefabInstance: {fileID: 3488012825852980600}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4370322319855587369 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e2da3cb6d9cd45e2a608e6136899dc9, type: 3}
+  m_PrefabInstance: {fileID: 3488012825852980600}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2136744308476360831
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4370322319855587369}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 697fd5d9d070c4b0fa27cd1f6ece57cf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
