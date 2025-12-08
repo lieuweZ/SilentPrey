@@ -234,6 +234,8 @@ GameObject:
   - component: {fileID: 6418072487167031182}
   - component: {fileID: 7246001820508448521}
   - component: {fileID: 168215116482633961}
+  - component: {fileID: 5979707820552759849}
+  - component: {fileID: 535200156271375890}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
@@ -291,10 +293,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06ee5fdbf37c45345afaa746b06642e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sightRange: 20
+  _player: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  _viewDist: 8
+  _lookFromEye: {x: 0, y: 1.5, z: 0}
+  _angleFOV: 60
   _playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &1695855257083723094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,7 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fe71cee16bb7294da70680b385d8b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 0}
+  _player: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
 --- !u!114 &168215116482633961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,3 +360,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _turnDuration: 1
   _turnAroundAnimationTime: 1
+--- !u!114 &5979707820552759849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHP: 3
+  _destroyDelayInSeconds: 0
+--- !u!114 &535200156271375890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183e3a4a1bb88be4aa2bc853ed5cb458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _player: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _bossLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _attackRange: 3
