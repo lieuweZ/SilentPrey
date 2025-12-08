@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Wall
   - Table
+  - Ground
   layers:
   - Default
   - TransparentFX
