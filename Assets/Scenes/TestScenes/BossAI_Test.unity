@@ -2993,7 +2993,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.2
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 961ab616d4aafa3499ab22e26db1e9af, type: 2}
   m_BuildHeightMesh: 0
@@ -3710,10 +3710,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 535200156271375890, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
-      propertyPath: _player
-      value: 
-      objectReference: {fileID: 180240595}
     - target: {fileID: 3113008560630528639, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: m_Name
       value: Boss
@@ -3762,10 +3758,6 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 180240605}
-    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
-      propertyPath: _obstacleMask.m_Bits
-      value: 256
-      objectReference: {fileID: 0}
     - target: {fileID: 7246001820508448521, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
       value: 

@@ -34,7 +34,7 @@ namespace BossFight.Player.Combat
             {
                 Debug.Log("Hit"); //temp
                 
-                HealthScript health = hits[0].GetComponent<HealthScript>();
+                Health health = hits[0].GetComponent<Health>();
         
                 if (health != null)
                 {

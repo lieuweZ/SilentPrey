@@ -234,6 +234,7 @@ GameObject:
   - component: {fileID: 6418072487167031182}
   - component: {fileID: 7246001820508448521}
   - component: {fileID: 168215116482633961}
+  - component: {fileID: 1366222739078887239}
   m_Layer: 8
   m_Name: Boss
   m_TagString: Untagged
@@ -291,10 +292,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06ee5fdbf37c45345afaa746b06642e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sightRange: 20
+  _player: {fileID: 0}
+  _viewDist: 0
+  _lookFromEye: {x: 0, y: 1.7, z: 0}
+  _angleFOV: 60
   _playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &1695855257083723094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,3 +359,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _turnDuration: 1
   _turnAroundAnimationTime: 1
+--- !u!114 &1366222739078887239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHP: 5
+  _destroyDelayInSeconds: 0
