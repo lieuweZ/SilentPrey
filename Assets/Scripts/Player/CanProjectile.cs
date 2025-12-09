@@ -15,9 +15,12 @@ namespace BossFight.Player
         [SerializeField]
         private float _angularDrag = 0.5f;
 
-        [Header("Lifetime Settings")]
+        [Header("Pickup Settings")]
         [SerializeField]
-        private float _lifetime = 10f;
+        private float _pickupRadius = 1f;
+
+        [SerializeField]
+        private LayerMask _playerLayer;
 
         [Header("Audio")]
         [SerializeField]
@@ -28,7 +31,6 @@ namespace BossFight.Player
 
         private Rigidbody _rigidbody;
         private AudioSource _audioSource;
-        private float _spawnTime;
         private bool _hasCollided;
 
         private void Awake()
@@ -44,25 +46,38 @@ namespace BossFight.Player
 
         private void OnEnable()
         {
-            _spawnTime = Time.time;
             _hasCollided = false;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            // Destroy after lifetime expires
-            if (Time.time - _spawnTime >= _lifetime)
-            {
-                Destroy(gameObject);
-            }
+            CheckForPlayerPickup();
         }
 
         public void Launch(Vector3 velocity)
         {
             _rigidbody.linearVelocity = velocity;
-            
+
             // Add some random spin for realism
             _rigidbody.angularVelocity = Random.insideUnitSphere * 5f;
+        }
+
+        private void CheckForPlayerPickup()
+        {
+            // Use OverlapSphere to detect nearby players
+            Collider[] hits = Physics.OverlapSphere(transform.position, _pickupRadius, _playerLayer);
+            
+            foreach (var hit in hits)
+            {
+                CanInventory inventory = hit.GetComponent<CanInventory>();
+                if (inventory != null)
+                {
+                    inventory.AddCan();
+                    Destroy(gameObject);
+                    Debug.Log("Can picked up via OverlapSphere");
+                    return;
+                }
+            }
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -71,24 +86,17 @@ namespace BossFight.Player
             if (!_hasCollided && _rigidbody.linearVelocity.magnitude >= _minImpactVelocity)
             {
                 _hasCollided = true;
-                
+
                 if (_impactSound != null && _audioSource != null)
                 {
                     _audioSource.PlayOneShot(_impactSound);
                 }
             }
 
-            // Apply bounce based on surface
-            float bounce = _bounciness;
-            if (collision.gameObject.CompareTag("Ground"))
-            {
-                bounce *= 0.7f; // Less bouncy on ground
-            }
-
-            // Apply custom bounce physics
             Vector3 velocity = _rigidbody.linearVelocity;
             Vector3 normal = collision.contacts[0].normal;
-            _rigidbody.linearVelocity = Vector3.Reflect(velocity, normal) * bounce;
+            _rigidbody.linearVelocity = Vector3.Reflect(velocity, normal) * _bounciness;
         }
+
     }
 }

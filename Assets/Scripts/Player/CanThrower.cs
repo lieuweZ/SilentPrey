@@ -1,10 +1,12 @@
 using UnityEngine;
 using BossFight.InputParser;
+
 using UnityCamera = UnityEngine.Camera;
 
 namespace BossFight.Player
 {
     [RequireComponent(typeof(PlayerInputParser))]
+    [RequireComponent(typeof(CanInventory))]
     public class CanThrower : MonoBehaviour
     {
         [SerializeField]
@@ -27,6 +29,7 @@ namespace BossFight.Player
         private float _maxChargeTime = 2f;
 
         private PlayerInputParser _input;
+        private CanInventory _canInventory;
         private float _chargeStartTime;
         private bool _isAiming;
         private float _currentCharge;
@@ -34,18 +37,15 @@ namespace BossFight.Player
         private void Awake()
         {
             _input = GetComponent<PlayerInputParser>();
+            _canInventory = GetComponent<CanInventory>();
 
             // Auto-assign camera if not set
             if (_playerCamera == null)
-            {
                 _playerCamera = UnityCamera.main;
-            }
 
             // Setup throw point if not assigned
             if (_throwPoint == null)
-            {
                 _throwPoint = _playerCamera.transform;
-            }
         }
 
         private void OnEnable()
@@ -63,16 +63,17 @@ namespace BossFight.Player
         private void Update()
         {
             if (_isAiming)
-            {
                 UpdateCharge();
-            }
         }
 
         private void StartAiming()
         {
-
-            _isAiming = true;
-            _chargeStartTime = Time.time;
+            // Can only aim if we have cans in inventory
+            if (_canInventory.CanCount > 0)
+            {
+                _isAiming = true;
+                _chargeStartTime = Time.time;
+            }
         }
 
         private void UpdateCharge()
@@ -90,19 +91,17 @@ namespace BossFight.Player
 
         private void ThrowCan()
         {
-            if (!_isAiming)
-            {
+            if (!_isAiming || _canInventory.CanCount <= 0)
                 return;
-            }
 
             _isAiming = false;
-
+            _canInventory.RemoveCan();
 
             // Spawn and throw the can
             Vector3 spawnPosition = _throwPoint.position + _playerCamera.transform.forward * 0.5f;
             GameObject canObject = Instantiate(_canPrefab, spawnPosition, Quaternion.identity);
-
             CanProjectile canProjectile = canObject.GetComponent<CanProjectile>();
+
             if (canProjectile != null)
             {
                 Vector3 throwVelocity = CalculateThrowVelocity();
@@ -111,6 +110,5 @@ namespace BossFight.Player
 
             _currentCharge = 0f;
         }
-
     }
 }
