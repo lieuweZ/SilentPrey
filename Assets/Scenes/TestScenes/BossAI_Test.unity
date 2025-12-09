@@ -747,6 +747,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHP: 3
   _destroyDelayInSeconds: 0
+--- !u!114 &180240607 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5321438497307043725, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  m_PrefabInstance: {fileID: 2073554103}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180240595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b6d88688ab5d4748a4d4d3870d5534a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &225799259
 GameObject:
   m_ObjectHideFlags: 0
@@ -1412,7 +1423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1847,7 +1858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3116,6 +3127,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1533406125}
   - component: {fileID: 1533406126}
+  - component: {fileID: 1533406127}
   m_Layer: 5
   m_Name: PlayerStaminaSlider
   m_TagString: Untagged
@@ -3195,6 +3207,25 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1533406127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533406124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a9eabe0c38724ca3881bae7c768898a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stamina: {fileID: 180240607}
+  _slider: {fileID: 1533406126}
+  _fillImage: {fileID: 1913837359}
+  _highStamina: {r: 0, g: 0.9280672, b: 1, a: 1}
+  _lowStamina: {r: 0.008944447, g: 0.58808976, b: 0.6320754, a: 1}
+  _pulseOnLowStamina: 1
+  _lowStaminaThreshold: 0.3
 --- !u!1 &1550782645
 GameObject:
   m_ObjectHideFlags: 0
@@ -3245,7 +3276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4168,8 +4199,8 @@ MonoBehaviour:
   _health: {fileID: 180240606}
   _slider: {fileID: 1954449040}
   _fillImage: {fileID: 895059268}
-  _highHealth: {r: 0.8, g: 0, b: 0, a: 1}
-  _lowHealth: {r: 0.4, g: 0, b: 0, a: 1}
+  _highHealth: {r: 0.17676401, g: 1, b: 0, a: 1}
+  _lowHealth: {r: 0.10721413, g: 0.5943396, b: 0, a: 1}
   _pulseOnLowHealth: 1
   _lowHealthThreshold: 0.3
   _flashOnDamage: 1
