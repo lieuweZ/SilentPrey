@@ -30,6 +30,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5316023423650771896}
+  - {fileID: 4332088615038921516}
   m_Father: {fileID: 2300283999336520088}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4495736826064459179
@@ -181,7 +182,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2300283999336520088}
+  m_Father: {fileID: 6484976101832546841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8289855303847041070
 MonoBehaviour:
@@ -346,7 +347,6 @@ Transform:
   m_Children:
   - {fileID: 6484976101832546841}
   - {fileID: 940151594771836183}
-  - {fileID: 4332088615038921516}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5725971314204657506
