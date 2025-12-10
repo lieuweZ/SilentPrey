@@ -34,12 +34,12 @@ namespace BossFight.Boss
         private float _minTrapPlacementInterval = 20f;
         
         [SerializeField]
-        private float _maxTrapPlacementInterval = 20f;
+        private float _maxTrapPlacementInterval = 30f;
         
         [Header("Phase 3")]
         [Tooltip("HP threshold to activate trap placement")]
         [SerializeField]
-        private int _phase3HPThreshold = 1;
+        private int _phase3HPThreshold = 3;
 
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
@@ -61,11 +61,6 @@ namespace BossFight.Boss
 
             CalculateNewTurnAroundInterval();
             CalculateNewTrapPlacementInterval();
-        }
-
-        public override void RegisterState()
-        {
-            p_stateMachine.RegisterState(this, true);
         }
 
         public override IEnumerator OnStateExit()
