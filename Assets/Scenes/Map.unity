@@ -906,6 +906,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6418072487167031182, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _canLayer.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550024273054601695, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _detectionRange
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550024273054601695, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _canLayer.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _sightRange
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7246001820508448521, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
       value: 
@@ -3853,9 +3869,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 923799029}
-    - targetCorrespondingSourceObject: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 923799030}
   m_SourcePrefab: {fileID: 100100000, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
 --- !u!1001 &524412162
 PrefabInstance:
@@ -6528,26 +6541,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f6208940fd172b41bf2e08f72f45b5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &923799030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 923799009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b21681917d54c944bcd627f3bf386c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _camera: {fileID: 961739752}
-  _reticleTransform: {fileID: 0}
-  _uiCrosshair: {fileID: 0}
-  _simulationTime: 3
-  _simulationSteps: 30
-  _gravity: 9.81
-  _groundHeight: 0
-  _visible: 0
 --- !u!1 &961739749
 GameObject:
   m_ObjectHideFlags: 0
@@ -10381,9 +10374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f23d4b4709fa3f0428a247344bd7706b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rotationSpeed: 70
-  _bobSpeed: 2
-  _bobHeight: 0.1
 --- !u!136 &1503163309
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -11263,6 +11253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: tin2
       objectReference: {fileID: 0}
+    - target: {fileID: 245237971484711736, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalScale.x
       value: 10
@@ -11281,7 +11275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2389
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13516,6 +13510,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: tin2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 245237971484711736, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalScale.x
       value: 10
@@ -13534,7 +13532,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.356
+      value: 1.188
       objectReference: {fileID: 0}
     - target: {fileID: 589006240734560642, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
       propertyPath: m_LocalPosition.z

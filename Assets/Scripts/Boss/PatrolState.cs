@@ -1,3 +1,5 @@
+using BossFight.InputParser;
+using BossFight.Player;
 using BossFight.StateMachine;
 using System.Collections;
 using UnityEngine;
@@ -5,7 +7,7 @@ using UnityEngine.AI;
 
 namespace BossFight.Boss
 {
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(CanLandingDetector))]
     public class PatrolState : BaseState
     {
         [Header("Patrolling")]
@@ -28,6 +30,7 @@ namespace BossFight.Boss
 
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
+        private CanLandingDetector _canLandingDetector;
         private Vector3 _walkPoint;
         private bool _isWalkPointSet;
         private float _nextTurnAroundInterval;
@@ -39,6 +42,7 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _canLandingDetector = GetComponent<CanLandingDetector>();
 
             CalculateNewTurnAroundInterval();
         }
@@ -65,26 +69,35 @@ namespace BossFight.Boss
 
         private void CheckStateTransitions()
         {
-            if(!_playerInSightDetector.IsPlayerInSight())
+            // Check for player in sight first
+            if (_playerInSightDetector.IsPlayerInSight())
+            {
+                p_stateMachine.GoToState<ChaseState>();
                 return;
+            }
 
-            p_stateMachine.GoToState<ChaseState>();
+            // Check for landed cans
+            if (_canLandingDetector.TryDetectLandedCan(out Vector3 landingPosition))
+            {
+                p_stateMachine.GoToState<ChaseState>();
+                return;
+            }
         }
 
         private void Patrolling()
         {
             // If there is no walk point, search for one
-            if(!_isWalkPointSet)
+            if (!_isWalkPointSet)
             {
                 SearchWalkPoint();
             }
             // If there is a walk point, go to it
-            if(_isWalkPointSet)
+            if (_isWalkPointSet)
             {
                 _navMeshAgent.SetDestination(_walkPoint);
             }
             // Distance to walk point
-            if(Vector3.Distance(transform.position, _walkPoint) < 1f)
+            if (Vector3.Distance(transform.position, _walkPoint) < 1f)
             {
                 _isWalkPointSet = false;
             }
@@ -100,7 +113,7 @@ namespace BossFight.Boss
             _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
 
             // Check if walk point is on the ground
-            if(Physics.Raycast(_walkPoint, Vector3.down, _groundLayer))
+            if (Physics.Raycast(_walkPoint, Vector3.down, _groundLayer))
             {
                 _isWalkPointSet = true;
             }
@@ -110,7 +123,7 @@ namespace BossFight.Boss
         {
             _turnAroundIntervalTime += Time.deltaTime;
 
-            if(_turnAroundIntervalTime < _nextTurnAroundInterval)
+            if (_turnAroundIntervalTime < _nextTurnAroundInterval)
                 return;
 
             p_stateMachine.GoToState<TurnAroundState>();
@@ -123,5 +136,6 @@ namespace BossFight.Boss
             _nextTurnAroundInterval = Random.Range(_minTurnAroundInterval, _maxTurnAroundInterval);
             _turnAroundIntervalTime = 0f;
         }
+
     }
 }

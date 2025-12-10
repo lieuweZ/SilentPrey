@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace BossFight.Player
@@ -32,6 +33,16 @@ namespace BossFight.Player
         private Rigidbody _rigidbody;
         private AudioSource _audioSource;
         private bool _hasCollided;
+        private Vector3 _landingPosition;
+
+        public bool HasLanded => _hasCollided;
+        public Vector3 LandingPosition => _landingPosition;
+
+        public bool TryGetLandingPosition(out Vector3 position)
+        {
+            position = _landingPosition;
+            return _hasCollided;
+        }
 
         private void Awake()
         {
@@ -47,6 +58,7 @@ namespace BossFight.Player
         private void OnEnable()
         {
             _hasCollided = false;
+            _landingPosition = Vector3.zero;
         }
 
         private void FixedUpdate()
@@ -59,14 +71,14 @@ namespace BossFight.Player
             _rigidbody.linearVelocity = velocity;
 
             // Add some random spin for realism
-            _rigidbody.angularVelocity = Random.insideUnitSphere * 5f;
+            _rigidbody.angularVelocity = UnityEngine.Random.insideUnitSphere * 5f;
         }
 
         private void CheckForPlayerPickup()
         {
             // Use OverlapSphere to detect nearby players
             Collider[] hits = Physics.OverlapSphere(transform.position, _pickupRadius, _playerLayer);
-            
+
             foreach (var hit in hits)
             {
                 CanInventory inventory = hit.GetComponent<CanInventory>();
@@ -80,12 +92,15 @@ namespace BossFight.Player
             }
         }
 
+
         private void OnCollisionEnter(Collision collision)
         {
             // Play impact sound on first collision if velocity is high enough
             if (!_hasCollided && _rigidbody.linearVelocity.magnitude >= _minImpactVelocity)
             {
                 _hasCollided = true;
+                _landingPosition = collision.contacts[0].point;
+                Debug.Log($"CanProjectile: Impact sound played on collision. Landing position: {_landingPosition}");
 
                 if (_impactSound != null && _audioSource != null)
                 {
@@ -97,6 +112,5 @@ namespace BossFight.Player
             Vector3 normal = collision.contacts[0].normal;
             _rigidbody.linearVelocity = Vector3.Reflect(velocity, normal) * _bounciness;
         }
-
     }
 }
