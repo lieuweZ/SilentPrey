@@ -1,0 +1,93 @@
+using UnityEngine;
+
+public class UIManager : MonoBehaviour
+{
+    [Header("Panels")]
+    public GameObject gameOverPanel;
+    public GameObject pausePanel;
+    public GameObject winPanel;
+
+    //Bool to check if the game is paused already
+    private bool _isPaused = false;
+
+    public static UIManager Instance;
+
+    void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
+    void Start()
+    {
+        // Set every panel to false beforehand
+        gameOverPanel.SetActive(false);
+        winPanel.SetActive(false);
+        pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (!_isPaused)
+            {
+                PauseGame();
+            }
+            else
+            {
+                ResumeGame();
+            }
+        }
+    }
+
+    public void PauseGame()
+    {
+        _isPaused = true;
+        pausePanel.SetActive(true);
+        Time.timeScale = 0f;
+        Debug.Log("The game is Paused");
+    }
+
+    public void ResumeGame()
+    {
+        _isPaused = false;
+        pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+        Debug.Log("The game is running");
+    }
+
+    public void ShowWin()
+    {
+        winPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void ShowGameOver()
+    {
+        gameOverPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void RestartGame()
+    {
+        _isPaused = false;
+        Time.timeScale = 1f;
+        GameManager.Instance.LoadScene("ScreenTesting");
+        Debug.Log("Restart game");
+    }
+    public void GoToMenu()
+    {
+        _isPaused = false;
+        Time.timeScale = 1f;
+        GameManager.Instance.LoadScene("MainMenu");
+        Debug.Log("go to menu");
+    }
+}
