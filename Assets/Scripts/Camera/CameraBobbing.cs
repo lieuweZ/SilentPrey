@@ -55,7 +55,8 @@ namespace BossFight.Camera
 
         void ApplyCameraBobbing()
         {
-            if (_cinemachineCamera == null) return;
+            if (_cinemachineCamera == null)
+                return;
 
             float speed = new Vector3(_rigidbody.linearVelocity.x, 0, _rigidbody.linearVelocity.z).magnitude;
             bool isMoving = speed > 0.1f;
