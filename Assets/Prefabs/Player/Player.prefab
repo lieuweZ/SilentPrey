@@ -612,7 +612,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHP: 1
+  _maxHP: 3
   _destroyDelayInSeconds: 0
 --- !u!1 &8435002549187828899
 GameObject:
