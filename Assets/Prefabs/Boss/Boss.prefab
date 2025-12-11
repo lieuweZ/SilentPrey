@@ -335,8 +335,8 @@ MonoBehaviour:
   _minTurnAroundInterval: 15
   _maxTurnAroundInterval: 30
   _minTrapPlacementInterval: 20
-  _maxTrapPlacementInterval: 20
-  _phase3HPThreshold: 1
+  _maxTrapPlacementInterval: 30
+  _phase3HPThreshold: 3
 --- !u!114 &7246001820508448521
 MonoBehaviour:
   m_ObjectHideFlags: 0
