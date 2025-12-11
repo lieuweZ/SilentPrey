@@ -1,11 +1,14 @@
 using BossFight.StateMachine;
 using System.Collections;
+using BossFight.HealthMap;
+using BossFight.Boss.Traps;
 using UnityEngine;
 using UnityEngine.AI;
 
+
 namespace BossFight.Boss
 {
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(Health))]
     public class PatrolState : BaseState
     {
         [Header("Patrolling")]
@@ -25,13 +28,28 @@ namespace BossFight.Boss
 
         [SerializeField]
         private float _maxTurnAroundInterval = 30f;
+        
+        [Header("Trap placement interval settings")]
+        [SerializeField]
+        private float _minTrapPlacementInterval = 20f;
+        
+        [SerializeField]
+        private float _maxTrapPlacementInterval = 30f;
+        
+        [Header("Phase 3")]
+        [Tooltip("HP threshold to activate trap placement")]
+        [SerializeField]
+        private int _phase3HPThreshold = 3;
 
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
+        private Health _bossHealth;
         private Vector3 _walkPoint;
         private bool _isWalkPointSet;
         private float _nextTurnAroundInterval;
         private float _turnAroundIntervalTime;
+        private float _nextTrapPlacementInterval;
+        private float _trapPlacementIntervalTime;
 
         private protected override void Awake()
         {
@@ -39,13 +57,10 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _bossHealth = GetComponent<Health>();
 
             CalculateNewTurnAroundInterval();
-        }
-
-        public override void RegisterState()
-        {
-            p_stateMachine.RegisterState(this, true);
+            CalculateNewTrapPlacementInterval();
         }
 
         public override IEnumerator OnStateExit()
@@ -61,6 +76,7 @@ namespace BossFight.Boss
             CheckStateTransitions();
             Patrolling();
             CheckTurnAround();
+            CheckTrapPlacement();
         }
 
         private void CheckStateTransitions()
@@ -122,6 +138,27 @@ namespace BossFight.Boss
         {
             _nextTurnAroundInterval = Random.Range(_minTurnAroundInterval, _maxTurnAroundInterval);
             _turnAroundIntervalTime = 0f;
+        }
+        
+        private void CheckTrapPlacement()
+        {
+            if (_bossHealth.CurrentHP > _phase3HPThreshold)
+                return;
+            
+            _trapPlacementIntervalTime += Time.deltaTime;
+
+            if (_trapPlacementIntervalTime < _nextTrapPlacementInterval)
+                return;
+
+            p_stateMachine.GoToState<TrapPlacementState>();
+
+            CalculateNewTrapPlacementInterval();
+        }
+        
+        private void CalculateNewTrapPlacementInterval()
+        {
+            _nextTrapPlacementInterval = Random.Range(_minTrapPlacementInterval, _maxTrapPlacementInterval);
+            _trapPlacementIntervalTime = 0f;
         }
     }
 }
