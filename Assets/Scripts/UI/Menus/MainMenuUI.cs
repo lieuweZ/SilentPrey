@@ -5,7 +5,7 @@ public class MainMenuUI : MonoBehaviour
 {
     public void StartGame()
     {
-        GameManager.Instance.LoadScene("ScreenTesting");
+        GameManager.Instance.LoadScene("FOVBossAI");
         Debug.Log("Play game");
     }
 

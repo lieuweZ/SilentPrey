@@ -80,7 +80,7 @@ public class UIManager : MonoBehaviour
     {
         _isPaused = false;
         Time.timeScale = 1f;
-        GameManager.Instance.LoadScene("ScreenTesting");
+        GameManager.Instance.LoadScene("FOVBossAI");
         Debug.Log("Restart game");
     }
     public void GoToMenu()
