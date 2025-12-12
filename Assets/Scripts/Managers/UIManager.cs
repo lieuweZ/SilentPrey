@@ -1,70 +1,72 @@
 using UnityEngine;
 
-public class UIManager : MonoBehaviour
+namespace BossFight.Managers
 {
-    [Header("Panels")]
-    public GameObject gameOverPanel;
-    public GameObject pausePanel;
-    public GameObject winPanel;
-
-    //Bool to check if the game is paused already
-    private bool _isPaused = false;
-
-    public static UIManager Instance;
-
-    void Awake()
+    public class UIManager : MonoBehaviour
     {
-        if (Instance != null)
+        [Header("Panels")]
+        public GameObject gameOverPanel;
+        public GameObject pausePanel;
+        public GameObject winPanel;
+
+        //Bool to check if the game is paused already
+        private bool _isPaused = false;
+
+        public static UIManager Instance;
+
+        void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
         }
 
-        Instance = this;
-    }
-
-    void Start()
-    {
-        // Set every panel to false beforehand
-        gameOverPanel.SetActive(false);
-        winPanel.SetActive(false);
-        pausePanel.SetActive(false);
-        Time.timeScale = 1f;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        void Start()
         {
-            CanTogglePause();
-        }
-    }
-
-    public void PauseGame()
-    {
-        _isPaused = true;
-        pausePanel.SetActive(true);
-        Time.timeScale = 0f;
-        Debug.Log("The game is Paused");
-    }
-
-    public void ResumeGame()
-    {
-        _isPaused = false;
-        pausePanel.SetActive(false);
-        Time.timeScale = 1f;
-        Debug.Log("The game is running");
-    }
-
-    public void CanTogglePause()
-    {
-        if (winPanel.activeSelf == true || gameOverPanel.activeSelf == true )
-        {
-            return;
+            // Set every panel to false beforehand
+            gameOverPanel.SetActive(false);
+            winPanel.SetActive(false);
+            pausePanel.SetActive(false);
+            Time.timeScale = 1f;
         }
 
-        if (!_isPaused)
+        // Update is called once per frame
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                CanTogglePause();
+            }
+        }
+
+        public void PauseGame()
+        {
+            _isPaused = true;
+            pausePanel.SetActive(true);
+            Time.timeScale = 0f;
+            Debug.Log("The game is Paused");
+        }
+
+        public void ResumeGame()
+        {
+            _isPaused = false;
+            pausePanel.SetActive(false);
+            Time.timeScale = 1f;
+            Debug.Log("The game is running");
+        }
+
+        public void CanTogglePause()
+        {
+            if (winPanel.activeSelf == true || gameOverPanel.activeSelf == true)
+            {
+                return;
+            }
+
+            if (!_isPaused)
             {
                 PauseGame();
             }
@@ -72,34 +74,35 @@ public class UIManager : MonoBehaviour
             {
                 ResumeGame();
             }
-    }
+        }
 
-    public void ShowWin()
-    {
-        pausePanel.SetActive(false);
-        winPanel.SetActive(true);
-        Time.timeScale = 0f;
-    }
+        public void ShowWin()
+        {
+            pausePanel.SetActive(false);
+            winPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
 
-    public void ShowGameOver()
-    {
-        pausePanel.SetActive(false);
-        gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;
-    }
+        public void ShowGameOver()
+        {
+            pausePanel.SetActive(false);
+            gameOverPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
 
-    public void RestartGame()
-    {
-        _isPaused = false;
-        Time.timeScale = 1f;
-        GameManager.Instance.LoadScene("FOVBossAI");
-        Debug.Log("Restart game");
-    }
-    public void GoToMenu()
-    {
-        _isPaused = false;
-        Time.timeScale = 1f;
-        GameManager.Instance.LoadScene("MainMenu");
-        Debug.Log("go to menu");
+        public void RestartGame()
+        {
+            _isPaused = false;
+            Time.timeScale = 1f;
+            GameManager.Instance.LoadScene("FOVBossAI");
+            Debug.Log("Restart game");
+        }
+        public void GoToMenu()
+        {
+            _isPaused = false;
+            Time.timeScale = 1f;
+            GameManager.Instance.LoadScene("MainMenu");
+            Debug.Log("go to menu");
+        }
     }
 }
