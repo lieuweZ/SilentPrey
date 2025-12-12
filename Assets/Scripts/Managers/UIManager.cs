@@ -64,19 +64,17 @@ namespace BossFight.Managers
 
         public void CanTogglePause()
         {
-            if (winPanel.activeSelf == true || gameOverPanel.activeSelf == true)
-            {
+            // prevent pausing when the game has ended
+            if (winPanel.activeSelf || gameOverPanel.activeSelf)
                 return;
-            }
 
+            // Toggle check for pause status
             if (!_isPaused)
-            {
                 PauseGame();
-            }
+
             else
-            {
                 ResumeGame();
-            }
+
         }
 
         public void ShowWin()
