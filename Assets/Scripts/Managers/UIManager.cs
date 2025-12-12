@@ -37,14 +37,7 @@ public class UIManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (!_isPaused)
-            {
-                PauseGame();
-            }
-            else
-            {
-                ResumeGame();
-            }
+            CanTogglePause();
         }
     }
 
@@ -64,14 +57,33 @@ public class UIManager : MonoBehaviour
         Debug.Log("The game is running");
     }
 
+    public void CanTogglePause()
+    {
+        if (winPanel.activeSelf == true || gameOverPanel.activeSelf == true )
+        {
+            return;
+        }
+
+        if (!_isPaused)
+            {
+                PauseGame();
+            }
+            else
+            {
+                ResumeGame();
+            }
+    }
+
     public void ShowWin()
     {
+        pausePanel.SetActive(false);
         winPanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
     public void ShowGameOver()
     {
+        pausePanel.SetActive(false);
         gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
     }

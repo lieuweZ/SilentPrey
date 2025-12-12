@@ -6,8 +6,8 @@ namespace BossFight.HealthMap
 {
     public class Health : MonoBehaviour
     {
-        public Action OnDeath;
-        public Action OnDamage;
+        public UnityEvent OnDeath;
+        public UnityEvent OnDamage;
 
         [SerializeField]
         private int _maxHP;
