@@ -467,6 +467,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainMenuCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 6721218741226421206, guid: c776f129deacf2443988d5defd8dd799, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8422513111920194863, guid: c776f129deacf2443988d5defd8dd799, type: 3}
       propertyPath: m_Pivot.x
       value: 0
