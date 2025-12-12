@@ -527,7 +527,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2679d17dcf174466d939b5cf4ada96d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-<<<<<<< Assets/Prefabs/Player/Player.prefab
   m_Material: {fileID: 0}
   m_Color: {r: 0.3773585, g: 0.3773585, b: 0.3773585, a: 1}
   m_RaycastTarget: 1
