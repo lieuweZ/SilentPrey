@@ -8,7 +8,7 @@ namespace BossFight.Menus
     {
         public void StartGame()
         {
-            GameManager.Instance.LoadScene("Map");
+            GameManager.Instance.LoadScene("FOVBossAI");
             Debug.Log("Play game");
         }
 
