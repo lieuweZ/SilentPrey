@@ -1,4 +1,5 @@
 using UnityEngine;
+using BossFight.Managers;
 using UnityEngine.SceneManagement;
 
 public class MainMenuUI : MonoBehaviour
