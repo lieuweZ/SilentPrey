@@ -43,9 +43,6 @@ namespace BossFight.Player
             if (_playerCamera == null)
                 _playerCamera = UnityCamera.main;
 
-            // Setup throw point if not assigned
-            if (_throwPoint == null)
-                _throwPoint = _playerCamera.transform;
         }
 
         private void OnEnable()

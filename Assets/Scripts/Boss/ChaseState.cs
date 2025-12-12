@@ -38,7 +38,7 @@ namespace BossFight.Boss
 
         private void CheckStateTransitions()
         {
-            if(_playerInSightDetector.IsPlayerInSight())
+            if (_playerInSightDetector.IsPlayerInSight())
                 return;
 
             p_stateMachine.GoToState<PatrolState>();

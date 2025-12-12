@@ -28,7 +28,7 @@ namespace BossFight.Player
         private AudioClip _impactSound;
 
         [SerializeField]
-        private float _minImpactVelocity = 2f;
+        private float _minImpactVelocity = 1f;
 
         private Rigidbody _rigidbody;
         private AudioSource _audioSource;
@@ -72,6 +72,12 @@ namespace BossFight.Player
 
             // Add some random spin for realism
             _rigidbody.angularVelocity = UnityEngine.Random.insideUnitSphere * 5f;
+        }
+
+        public void ClearLandedState()
+        {
+            _hasCollided = false;
+            _landingPosition = Vector3.zero;
         }
 
         private void CheckForPlayerPickup()

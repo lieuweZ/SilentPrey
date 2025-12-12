@@ -79,7 +79,8 @@ namespace BossFight.Boss
             // Check for landed cans
             if (_canLandingDetector.TryDetectLandedCan(out Vector3 landingPosition))
             {
-                p_stateMachine.GoToState<ChaseState>();
+                Debug.Log($"PatrolState: Detected landed can at {landingPosition}. Switching to CanState.");
+                p_stateMachine.GoToState<InvestigateCanState>();
                 return;
             }
         }
