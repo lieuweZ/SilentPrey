@@ -100,7 +100,7 @@ namespace BossFight.Managers
             _isPaused = false;
             Time.timeScale = 1f;
             cursorLocker.SetCursorSwitch(false);
-            GameManager.Instance.LoadScene("FOVBossAI");
+            GameManager.Instance.LoadScene("Map");
             Debug.Log("Restart game");
         }
         public void GoToMenu()
