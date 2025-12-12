@@ -1,3 +1,4 @@
+using BossFight.Camera;
 using UnityEngine;
 
 namespace BossFight.Managers
@@ -11,7 +12,7 @@ namespace BossFight.Managers
 
         //Bool to check if the game is paused already
         private bool _isPaused = false;
-
+        public CursorLocker cursorLocker;
         public static UIManager Instance;
 
         void Awake()
@@ -48,6 +49,7 @@ namespace BossFight.Managers
             _isPaused = true;
             pausePanel.SetActive(true);
             Time.timeScale = 0f;
+            cursorLocker.SetCursorSwitch(true);
             Debug.Log("The game is Paused");
         }
 
@@ -56,6 +58,7 @@ namespace BossFight.Managers
             _isPaused = false;
             pausePanel.SetActive(false);
             Time.timeScale = 1f;
+            cursorLocker.SetCursorSwitch(false);
             Debug.Log("The game is running");
         }
 
@@ -81,6 +84,7 @@ namespace BossFight.Managers
             pausePanel.SetActive(false);
             winPanel.SetActive(true);
             Time.timeScale = 0f;
+            cursorLocker.SetCursorSwitch(true);
         }
 
         public void ShowGameOver()
@@ -88,12 +92,14 @@ namespace BossFight.Managers
             pausePanel.SetActive(false);
             gameOverPanel.SetActive(true);
             Time.timeScale = 0f;
+            cursorLocker.SetCursorSwitch(true);
         }
 
         public void RestartGame()
         {
             _isPaused = false;
             Time.timeScale = 1f;
+            cursorLocker.SetCursorSwitch(false);
             GameManager.Instance.LoadScene("FOVBossAI");
             Debug.Log("Restart game");
         }
@@ -101,6 +107,7 @@ namespace BossFight.Managers
         {
             _isPaused = false;
             Time.timeScale = 1f;
+            cursorLocker.SetCursorSwitch(false);
             GameManager.Instance.LoadScene("MainMenu");
             Debug.Log("go to menu");
         }
