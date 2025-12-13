@@ -79,7 +79,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _viewDist: 12
-  _lookFromEye: {x: 0, y: 1.5, z: 1}
+  _lookFromEye: {x: 0, y: 1.5, z: 0.5}
   _angleFOV: 90
   _playerLayer:
     serializedVersion: 2
