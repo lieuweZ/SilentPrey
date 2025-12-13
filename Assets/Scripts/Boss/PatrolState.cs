@@ -42,6 +42,7 @@ namespace BossFight.Boss
         private int _phase3HPThreshold = 3;
 
         private NavMeshAgent _navMeshAgent;
+        private Animator _animator;
         private PlayerInSightDetector _playerInSightDetector;
         private Health _bossHealth;
         private Vector3 _walkPoint;
@@ -58,6 +59,7 @@ namespace BossFight.Boss
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
             _bossHealth = GetComponent<Health>();
+            _animator = GetComponent<Animator>();
 
             CalculateNewTurnAroundInterval();
             CalculateNewTrapPlacementInterval();
@@ -83,6 +85,8 @@ namespace BossFight.Boss
         {
             if(!_playerInSightDetector.IsPlayerInSight())
                 return;
+            
+            _animator.SetBool("InSight", true);
 
             p_stateMachine.GoToState<ChaseState>();
         }

@@ -14,6 +14,7 @@ namespace BossFight.Boss
 
         private NavMeshAgent _navMeshAgent;
         private PlayerInSightDetector _playerInSightDetector;
+        private Animator _animator;
 
         private protected override void Awake()
         {
@@ -21,6 +22,7 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _animator = GetComponent<Animator>();
         }
 
         public override IEnumerator OnStateExit()
@@ -40,6 +42,8 @@ namespace BossFight.Boss
         {
             if (_playerInSightDetector.IsPlayerInSight())
                 return;
+            
+            _animator.SetBool("InSight", false);
 
             p_stateMachine.GoToState<PatrolState>();
         }
