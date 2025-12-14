@@ -42,6 +42,7 @@ namespace BossFight.HealthMap
                 return;
 
             _isDead = true;
+            Debug.Log($"Die called for {gameObject.name}");
             OnDeath?.Invoke();
             Destroy(gameObject, _destroyDelayInSeconds);
             Debug.Log("GameObject dies:" + gameObject.name);

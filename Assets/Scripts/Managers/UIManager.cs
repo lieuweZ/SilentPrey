@@ -1,5 +1,6 @@
 using BossFight.Camera;
 using UnityEngine;
+using BossFight.HealthMap;
 
 namespace BossFight.Managers
 {
@@ -10,9 +11,17 @@ namespace BossFight.Managers
         public GameObject pausePanel;
         public GameObject winPanel;
 
-        //Bool to check if the game is paused already
-        private bool _isPaused = false;
+        [Header("Health references")]
+        [SerializeField]
+        private Health _playerHealth;
+        [SerializeField]
+        private Health _bossHealth;
+        [Header("Cursor")]
         public CursorLocker cursorLocker;
+
+        // Bool to check if the game is paused already
+        private bool _isPaused = false;
+
         public static UIManager Instance;
 
         void Awake()
@@ -33,9 +42,49 @@ namespace BossFight.Managers
             winPanel.SetActive(false);
             pausePanel.SetActive(false);
             Time.timeScale = 1f;
+
+            // Find player and boss health components
+            GameObject playerObj = GameObject.Find("Player");
+            if (playerObj != null)
+            {
+                _playerHealth = playerObj.GetComponent<Health>();
+            }
+
+            GameObject bossObj = GameObject.Find("Boss");
+            if (bossObj != null)
+            {
+                _bossHealth = bossObj.GetComponent<Health>();
+            }
+
+            // Subscribe to death events
+            if (_playerHealth != null)
+                _playerHealth.OnDeath += OnPlayerDeath;
+
+            if (_bossHealth != null)
+                _bossHealth.OnDeath += OnBossDeath;
         }
 
-        // Update is called once per frame
+        private void OnDestroy()
+        {
+            if (_playerHealth != null)
+                _playerHealth.OnDeath -= OnPlayerDeath;
+
+            if (_bossHealth != null)
+                _bossHealth.OnDeath -= OnBossDeath;
+        }
+
+        private void OnPlayerDeath()
+        {
+            ShowGameOver();
+            Debug.Log("Player died!");
+        }
+
+        private void OnBossDeath()
+        {
+            ShowWin();
+            Debug.Log("Boss died!");
+        }
+
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -64,17 +113,15 @@ namespace BossFight.Managers
 
         public void CanTogglePause()
         {
-            // prevent pausing when the game has ended
+            // Prevent pausing when the game has ended
             if (winPanel.activeSelf || gameOverPanel.activeSelf)
                 return;
 
             // Toggle check for pause status
             if (!_isPaused)
                 PauseGame();
-
             else
                 ResumeGame();
-
         }
 
         public void ShowWin()
@@ -101,13 +148,14 @@ namespace BossFight.Managers
             GameManager.Instance.LoadScene("Map");
             Debug.Log("Restart game");
         }
+
         public void GoToMenu()
         {
             _isPaused = false;
             Time.timeScale = 1f;
             cursorLocker.SetCursorSwitch(false);
             GameManager.Instance.LoadScene("MainMenu");
-            Debug.Log("go to menu");
+            Debug.Log("Go to menu");
         }
     }
 }
