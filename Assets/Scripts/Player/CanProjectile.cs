@@ -11,10 +11,10 @@ namespace BossFight.Player
         private float _bounciness = 0.3f;
 
         [SerializeField]
-        private float _drag = 0.5f;
+        private float _drag = 0.1f;
 
         [SerializeField]
-        private float _angularDrag = 0.5f;
+        private float _angularDrag = 0.05f;
 
         [Header("Pickup Settings")]
         [SerializeField]
@@ -51,6 +51,8 @@ namespace BossFight.Player
             _audioSource = GetComponent<AudioSource>();
 
             // Configure rigidbody
+            _rigidbody.useGravity = true;
+            _rigidbody.mass = 0.5f;
             _rigidbody.linearDamping = _drag;
             _rigidbody.angularDamping = _angularDrag;
             _rigidbody.collisionDetectionMode = CollisionDetectionMode.Continuous;
