@@ -47,6 +47,10 @@ namespace BossFight.Player.Combat
             GameObject weaponObject = Instantiate(weaponPrefab, _weaponHolder);
             _currentWeapon = weaponObject.GetComponent<MeleeWeapon>();
             
+            weaponObject.transform.localPosition = Vector3.zero;
+            weaponObject.transform.localRotation = Quaternion.identity;
+            weaponObject.transform.localRotation = Quaternion.Euler(0f, -20f, 90f);
+            
             Collider weaponCollider = weaponObject.GetComponent<Collider>();
             if (weaponCollider != null)
             {
