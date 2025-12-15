@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fa6a42817d0ba274f883d43124d27ec2, type: 3}
       propertyPath: m_LocalScale.z
-      value: 10
+      value: 14.65751
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fa6a42817d0ba274f883d43124d27ec2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -148,6 +148,9 @@ MonoBehaviour:
   _bounciness: 0.3
   _drag: 0.5
   _angularDrag: 0.5
-  _lifetime: 10
+  _pickupRadius: 1
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
   _impactSound: {fileID: 0}
   _minImpactVelocity: 2
