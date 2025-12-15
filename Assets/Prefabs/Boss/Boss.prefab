@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5675258123097031707}
   - component: {fileID: 5611693505443011065}
   - component: {fileID: 494639875104781572}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Visor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 5661620002345660927}
   - component: {fileID: 6832662088741029688}
   - component: {fileID: 2528583028782602634}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -234,8 +234,10 @@ GameObject:
   - component: {fileID: 6418072487167031182}
   - component: {fileID: 7246001820508448521}
   - component: {fileID: 168215116482633961}
-  - component: {fileID: 1366222739078887239}
-  m_Layer: 3
+  - component: {fileID: 5979707820552759849}
+  - component: {fileID: 535200156271375890}
+  - component: {fileID: 5129698541086512158}
+  m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,8 +295,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
-  _viewDist: 0
-  _lookFromEye: {x: 0, y: 1.7, z: 0}
+  _viewDist: 8
+  _lookFromEye: {x: 0, y: 1.5, z: 0}
   _angleFOV: 60
   _playerLayer:
     serializedVersion: 2
@@ -332,6 +334,9 @@ MonoBehaviour:
     m_Bits: 64
   _minTurnAroundInterval: 15
   _maxTurnAroundInterval: 30
+  _minTrapPlacementInterval: 20
+  _maxTrapPlacementInterval: 30
+  _phase3HPThreshold: 3
 --- !u!114 &7246001820508448521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,7 +364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _turnDuration: 1
   _turnAroundAnimationTime: 1
---- !u!114 &1366222739078887239
+--- !u!114 &5979707820552759849
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -373,3 +378,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHP: 5
   _destroyDelayInSeconds: 0
+--- !u!114 &535200156271375890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183e3a4a1bb88be4aa2bc853ed5cb458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _player: {fileID: 0}
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _bossLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _attackRange: 3
+--- !u!114 &5129698541086512158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 398adc32077e74e4782eae2e744599bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bearTrapPrefab: {fileID: 7421422696506918065, guid: 98dfe067bd3a846e4a0557b1336723da, type: 3}
+  _trapPlacementRadius: 2
+  _placementDuration: 2
