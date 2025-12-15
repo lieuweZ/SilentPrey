@@ -28,20 +28,21 @@ namespace BossFight.Player
         private AudioClip _impactSound;
 
         [SerializeField]
-        private float _minImpactVelocity = 1f;
+        private float _minImpactVelocity = 2f;
 
         private Rigidbody _rigidbody;
         private AudioSource _audioSource;
         private bool _hasCollided;
         private Vector3 _landingPosition;
+        private bool _hasBeenInvestigated;
 
-        public bool HasLanded => _hasCollided;
+        public bool HasLanded => _hasCollided && !_hasBeenInvestigated;
         public Vector3 LandingPosition => _landingPosition;
 
         public bool TryGetLandingPosition(out Vector3 position)
         {
             position = _landingPosition;
-            return _hasCollided;
+            return _hasCollided && !_hasBeenInvestigated;
         }
 
         private void Awake()
@@ -59,6 +60,7 @@ namespace BossFight.Player
         {
             _hasCollided = false;
             _landingPosition = Vector3.zero;
+            _hasBeenInvestigated = false;
         }
 
         private void FixedUpdate()
@@ -72,12 +74,26 @@ namespace BossFight.Player
 
             // Add some random spin for realism
             _rigidbody.angularVelocity = UnityEngine.Random.insideUnitSphere * 5f;
+            
+            // Reset all flags when can is thrown 
+            _hasBeenInvestigated = false;
+            _hasCollided = false;
+            _landingPosition = Vector3.zero;
+            
+            Debug.Log("CanProjectile: Launched - all flags reset");
         }
 
         public void ClearLandedState()
         {
             _hasCollided = false;
             _landingPosition = Vector3.zero;
+            _hasBeenInvestigated = false;
+        }
+
+        public void MarkAsInvestigated()
+        {
+            _hasBeenInvestigated = true;
+            Debug.Log("CanProjectile: Marked as investigated");
         }
 
         private void CheckForPlayerPickup()

@@ -28,7 +28,7 @@ namespace BossFight.Boss
             foreach (var hit in hits)
             {
                 CanProjectile canProjectile = hit.GetComponent<CanProjectile>();
-                if (canProjectile != null && canProjectile.TryGetLandingPosition(out Vector3 canLandingPos))
+                if (canProjectile != null && canProjectile.HasLanded && canProjectile.TryGetLandingPosition(out Vector3 canLandingPos))
                 {
                     _lastDetectedCanPosition = canLandingPos;
                     _hasDetectedCan = true;

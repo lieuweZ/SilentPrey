@@ -5500,7 +5500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3113008560630528639, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3425875679846730956, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5556,7 +5556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _sightRange
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7246001820508448521, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
@@ -5569,7 +5569,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3113008560630528639, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1474410845}
   m_SourcePrefab: {fileID: 100100000, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
 --- !u!1001 &765518858
 PrefabInstance:
@@ -10753,6 +10756,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3160617980359807604, guid: aae27e377b37ff042a44a1fc46fba111, type: 3}
   m_PrefabInstance: {fileID: 1451150635}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1474410836 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3113008560630528639, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+  m_PrefabInstance: {fileID: 738837128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1474410845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474410836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47a2bee2f929b144e8c79f154ba67ea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1476358924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12518,7 +12538,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.577168
+      value: 6.11
       objectReference: {fileID: 0}
     - target: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: m_LocalPosition.y

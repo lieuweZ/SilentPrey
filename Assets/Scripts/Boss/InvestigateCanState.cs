@@ -37,9 +37,10 @@ namespace BossFight.Boss
 
         private void CheckStateTransitions()
         {
-            // Check for player in sight first - higher priority
+            // Check for player in sight 
             if (_playerInSightDetector.IsPlayerInSight())
             {
+                Debug.Log("InvestigateCanState: Player detected, switching to ChaseState");
                 p_stateMachine.GoToState<ChaseState>();
                 return;
             }
@@ -52,11 +53,11 @@ namespace BossFight.Boss
                 // Check if reached the can
                 if (Vector3.Distance(transform.position, _canLandingPos) <= 2f)
                 {
-                    // Clear the can's landed state so it won't be detected again
-                    ClearCanAtPosition(_canLandingPos);
+                    // Mark the can as investigated so it won't be detected again
+                    MarkCanAsInvestigated(_canLandingPos);
                     _canLandingDetector.ClearDetection();
 
-                    Debug.Log("InvestigateCanState: Reached can, returning to patrol");
+                    Debug.Log("InvestigateCanState: Reached can, marked as investigated, returning to patrol");
                     p_stateMachine.GoToState<PatrolState>();
                     return;
                 }
@@ -64,7 +65,6 @@ namespace BossFight.Boss
                 return;
             }
 
-            // No can detected anymore, return to patrol
             p_stateMachine.GoToState<PatrolState>();
         }
 
@@ -73,16 +73,16 @@ namespace BossFight.Boss
             _navMeshAgent.SetDestination(_canLandingPos);
         }
 
-        private void ClearCanAtPosition(Vector3 position)
+        private void MarkCanAsInvestigated(Vector3 position)
         {
             Collider[] hits = Physics.OverlapSphere(position, 3f);
             foreach (var hit in hits)
             {
                 Player.CanProjectile canProjectile = hit.GetComponent<Player.CanProjectile>();
-                if (canProjectile != null && canProjectile.HasLanded)
+                if (canProjectile != null)
                 {
-                    canProjectile.ClearLandedState();
-                    Debug.Log("InvestigateCanState: Cleared landed state of can");
+                    canProjectile.MarkAsInvestigated();
+                    Debug.Log("InvestigateCanState: Marked can as investigated");
                     break;
                 }
             }
