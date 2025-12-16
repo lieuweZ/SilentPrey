@@ -124,19 +124,26 @@ namespace BossFight.Boss
 
         private void SearchWalkPoint()
         {
-            // Calculate random point in range
-            float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
-            float randomX = Random.Range(-_walkPointRange, _walkPointRange);
-
-            // Set walk point to random point
-            _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-
-            // Check if walk point is on the ground
-            if (Physics.Raycast(_walkPoint, Vector3.down, _groundLayer))
+            for (int i = 0; i < 10; i++)
             {
-                _isWalkPointSet = true;
+                // Calculate random point in range
+                float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
+                float randomX = Random.Range(-_walkPointRange, _walkPointRange);
+
+                // Set walk point to random point
+                _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+
+                // Check if walk point is on the navMesh
+                NavMeshHit hit;
+                if (NavMesh.SamplePosition(_walkPoint, out hit, _walkPointRange, NavMesh.AllAreas))
+                {
+                    _walkPoint = hit.position;
+                    _isWalkPointSet = true;
+                    return;
+                }
             }
         }
+
 
         private void CheckTurnAround()
         {

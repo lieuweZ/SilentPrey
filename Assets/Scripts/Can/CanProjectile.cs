@@ -6,6 +6,9 @@ namespace BossFight.Player
     [RequireComponent(typeof(Rigidbody))]
     public class CanProjectile : MonoBehaviour
     {
+        // Static event that fires when a can lands with sufficient velocity
+        public static event Action<Vector3, CanProjectile> OnCanLanded;
+
         [Header("Physics Settings")]
         [SerializeField]
         private float _bounciness = 0.3f;
@@ -134,7 +137,6 @@ namespace BossFight.Player
             }
         }
 
-
         private void OnCollisionEnter(Collision collision)
         {
             // Play impact sound on first collision if velocity is high enough
@@ -148,6 +150,10 @@ namespace BossFight.Player
                 {
                     _audioSource.PlayOneShot(_impactSound);
                 }
+
+                // Fire the static event to notify any listeners (like the boss) that a can has landed
+                OnCanLanded?.Invoke(_landingPosition, this);
+                Debug.Log($"CanProjectile: OnCanLanded event fired for position {_landingPosition}");
             }
 
             Vector3 velocity = _rigidbody.linearVelocity;
