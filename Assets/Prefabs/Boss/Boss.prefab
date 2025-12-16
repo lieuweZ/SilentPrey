@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5675258123097031707}
   - component: {fileID: 5611693505443011065}
   - component: {fileID: 494639875104781572}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Visor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 5661620002345660927}
   - component: {fileID: 6832662088741029688}
   - component: {fileID: 2528583028782602634}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +237,7 @@ GameObject:
   - component: {fileID: 5979707820552759849}
   - component: {fileID: 535200156271375890}
   - component: {fileID: 5129698541086512158}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
