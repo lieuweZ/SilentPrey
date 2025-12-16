@@ -12,6 +12,7 @@ namespace BossFight.Boss
         private PlayerInSightDetector _playerInSightDetector;
         private CanLandingDetector _canLandingDetector;
         private Vector3 _canLandingPos;
+        private Player.CanProjectile _targetCan;
 
         private protected override void Awake()
         {
@@ -22,9 +23,29 @@ namespace BossFight.Boss
             _canLandingDetector = GetComponent<CanLandingDetector>();
         }
 
+        public override IEnumerator OnStateEnter()
+        {
+            // Try to find and mark the can immediately when entering the state
+            if (_canLandingDetector.TryDetectLandedCan(out Vector3 landingPosition))
+            {
+                _canLandingPos = landingPosition;
+                _targetCan = FindCanAtPosition(_canLandingPos);
+                
+                // Mark it immediately to prevent re-detection while investigating
+                if (_targetCan != null)
+                {
+                    _targetCan.MarkAsInvestigated();
+                    Debug.Log("InvestigateCanState: Marked can as investigated on state enter");
+                }
+            }
+
+            return base.OnStateEnter();
+        }
+
         public override IEnumerator OnStateExit()
         {
             _navMeshAgent.ResetPath();
+            _targetCan = null;
 
             return base.OnStateExit();
         }
@@ -42,34 +63,21 @@ namespace BossFight.Boss
             {
                 Debug.Log("InvestigateCanState: Player detected, switching to ChaseState");
 
-                MarkCanAsInvestigated(_canLandingPos);
                 _canLandingDetector.ClearDetection();
 
                 p_stateMachine.GoToState<ChaseState>();
                 return;
             }
 
-            // Check if still detecting a can
-            if (_canLandingDetector.TryDetectLandedCan(out Vector3 landingPosition))
+            // Check if reached the can
+            if (Vector3.Distance(transform.position, _canLandingPos) <= 3f)
             {
-                _canLandingPos = landingPosition;
+                _canLandingDetector.ClearDetection();
 
-                // Check if reached the can
-                if (Vector3.Distance(transform.position, _canLandingPos) <= 3f)
-                {
-                    // Mark the can as investigated so it won't be detected again
-                    MarkCanAsInvestigated(_canLandingPos);
-                    _canLandingDetector.ClearDetection();
-
-                    Debug.Log("InvestigateCanState: Reached can, marked as investigated, returning to patrol");
-                    p_stateMachine.GoToState<PatrolState>();
-                    return;
-                }
-
+                Debug.Log("InvestigateCanState: Reached can, returning to patrol");
+                p_stateMachine.GoToState<PatrolState>();
                 return;
             }
-
-            p_stateMachine.GoToState<PatrolState>();
         }
 
         private void InvestigateCan()
@@ -77,7 +85,7 @@ namespace BossFight.Boss
             _navMeshAgent.SetDestination(_canLandingPos);
         }
 
-        private void MarkCanAsInvestigated(Vector3 position)
+        private Player.CanProjectile FindCanAtPosition(Vector3 position)
         {
             Collider[] hits = Physics.OverlapSphere(position, 3f);
             foreach (var hit in hits)
@@ -85,11 +93,10 @@ namespace BossFight.Boss
                 Player.CanProjectile canProjectile = hit.GetComponent<Player.CanProjectile>();
                 if (canProjectile != null)
                 {
-                    canProjectile.MarkAsInvestigated();
-                    Debug.Log("InvestigateCanState: Marked can as investigated");
-                    break;
+                    return canProjectile;
                 }
             }
+            return null;
         }
     }
 }
