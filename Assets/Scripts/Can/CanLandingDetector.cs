@@ -32,7 +32,6 @@ namespace BossFight.Boss
         private void OnCanLanded(Vector3 landingPosition, CanProjectile canProjectile)
         {
             // Store the landing position and mark that we've detected a can
-            // The boss will investigate regardless of distance
             _lastDetectedCanPosition = landingPosition;
             _lastDetectedCan = canProjectile;
             _hasDetectedCan = true;
