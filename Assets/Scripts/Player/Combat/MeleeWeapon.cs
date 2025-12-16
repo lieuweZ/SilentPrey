@@ -42,7 +42,7 @@ namespace BossFight.Player.Combat
             _attackSequence?.Kill();
     
             transform.localRotation = _originalLocalRotation;
-            Quaternion targetRotation = _originalLocalRotation * Quaternion.Euler(45f, 0f, 0f);
+            Quaternion targetRotation = _originalLocalRotation * Quaternion.Euler(10f, 0f, 0f);
     
             _attackSequence = DOTween.Sequence()
                 .Append(transform.DOLocalRotateQuaternion(targetRotation, _slashDuration).SetEase(Ease.OutQuad))
