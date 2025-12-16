@@ -991,6 +991,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5129698541086512158, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
+      propertyPath: _trapPlacementRadius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
       value: 
