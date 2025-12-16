@@ -188,7 +188,7 @@ MonoBehaviour:
   _attackRange: 2.5
   _bossLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 8
   _attackPoint: {fileID: 482257573296794216}
   _meleeDamage: 1
   _slashDuration: 0.2
