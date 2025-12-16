@@ -411,5 +411,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bearTrapPrefab: {fileID: 7421422696506918065, guid: 98dfe067bd3a846e4a0557b1336723da, type: 3}
-  _trapPlacementRadius: 2
+  _trapPlacementRadius: 1
   _placementDuration: 2
