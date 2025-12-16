@@ -124,6 +124,7 @@ namespace BossFight.Boss
                 {
                     _walkPoint = hit.position;
                     _isWalkPointSet = true;
+                    return;
                 }
             }
         }
