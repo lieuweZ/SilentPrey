@@ -95,7 +95,7 @@ namespace BossFight.Player
             _canInventory.RemoveCan();
 
             // Spawn and throw the can
-            Vector3 spawnPosition = _throwPoint.position + _playerCamera.transform.forward * 0.5f;
+            Vector3 spawnPosition = _throwPoint.position + _playerCamera.transform.forward * 1f;
             GameObject canObject = Instantiate(_canPrefab, spawnPosition, Quaternion.identity);
             CanProjectile canProjectile = canObject.GetComponent<CanProjectile>();
 
