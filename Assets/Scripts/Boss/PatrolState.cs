@@ -89,6 +89,7 @@ namespace BossFight.Boss
             // Check for player in sight first
             if (_playerInSightDetector.IsPlayerInSight())
             {
+                Debug.Log($"IsPlayerInSight: Detected playerSwitching to ChaseState.");
                 p_stateMachine.GoToState<ChaseState>();
                 return;
             }

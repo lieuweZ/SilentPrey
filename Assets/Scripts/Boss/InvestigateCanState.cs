@@ -41,6 +41,10 @@ namespace BossFight.Boss
             if (_playerInSightDetector.IsPlayerInSight())
             {
                 Debug.Log("InvestigateCanState: Player detected, switching to ChaseState");
+
+                MarkCanAsInvestigated(_canLandingPos);
+                _canLandingDetector.ClearDetection();
+
                 p_stateMachine.GoToState<ChaseState>();
                 return;
             }
@@ -51,7 +55,7 @@ namespace BossFight.Boss
                 _canLandingPos = landingPosition;
 
                 // Check if reached the can
-                if (Vector3.Distance(transform.position, _canLandingPos) <= 2f)
+                if (Vector3.Distance(transform.position, _canLandingPos) <= 3f)
                 {
                     // Mark the can as investigated so it won't be detected again
                     MarkCanAsInvestigated(_canLandingPos);
