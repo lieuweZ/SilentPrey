@@ -1,10 +1,77 @@
 # Game Design Document
 
+**Titel van de game: Silent Prey**
+
+**Teamnaam:** Sneaky Goblins
+
+**Teamleden/Rollen:** Lieuwe, Lucas, Julius en Milo
+
+
 ## Concept
 
-In het spel probeer je een monster te verslaan die naar je op zoek is. Het monster zal je achterna rennen wanneer hij je ziet of hoort. Als je gezien bent moet je eerst ontsnappen, zodat je ongezien naar het monster kan sluipen om aan te vallen. Het monster zal zich na elke aanval anders gedragen, zoals omkijken en vallen plaatsen. 
+In het spel probeer je een monster te verslaan die naar je op zoek is. Het monster zal je achterna rennen wanneer hij je ziet of hoort. Als je gezien bent moet je eerst ontsnappen, zodat je ongezien naar het monster kan sluipen om aan te vallen. Het monster zal zich na elke aanval anders gedragen, zoals omkijken en vallen plaatsen.
 
 Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het monster af te leiden of vallen uit te schakelen. Je kunt winnen door het monster 3 keer aan te vallen, maar als het monster jou 1 keer pakt heb je verloren.
+
+## Core gameplay:
+
+**Dit zijn de musts voor sprint 5:**
+
+* 1st person i.p.v., 3rd person
+* UI elements naar voren, niet meer boven de player
+* Geluiden die de boss kan oppakken
+* Traps
+* Voetstappen
+
+**UI:**
+
+* Main Menu
+* Monster animatie op de achtergrond
+* Win/Lose screen
+* Pause screen
+* Donker thema
+
+**Map:**
+
+* 4x zo groot
+* Hoge muren zodat je er niet overheen kan kijken
+* Fog / Low light zodat je beperkte vision hebt
+* Bredere gangen (verhouding map moet goed zijn)
+
+**Health:**
+
+* Boss 5 levens
+* Player 3 levens, zodat je niet gelijk doodgaat
+
+**Models:**
+
+* Boss
+* Knife
+* Items voor afleiding:
+* Rusty tin can
+
+**Animations:**
+
+* Player
+* Stabbing
+* Die
+* Boss
+* Attack
+* Walk
+
+**Audio:**
+
+* Traps
+* Stabbing
+* Running
+* Die
+* Background music (wind, cracks etc)
+* Boss scream als hij je ziet (Reaper van Subnautica)
+
+**Camera:**
+
+* Bounced bij sprinten?
+* Bounced bij low stamina / exhaust
 
 ## Moodboard
 
@@ -68,11 +135,11 @@ Het doel van de game is om de boss 3 keer in de rug aan te vallen zonder gepakt 
 - De Speler heeft beperkte stamina zodat hij niet kan blijven rennen.
 - Als de speler wordt gepakt is de game voorbij.
 ### Conflict
-De spanning in de game ontstaat door de combinatie van het risico en voorzichtigheid. Snelle bewegingen & interacties veroorzaken geluid waardoor de boss naar jouw locatie toe komt. De boss is slim, onvoorspelbaar en verandert per fase. 
+De spanning in de game ontstaat door de combinatie van het risico en voorzichtigheid. Snelle bewegingen & interacties veroorzaken geluid waardoor de boss naar jouw locatie toe komt. De boss is slim, onvoorspelbaar en verandert per fase.
 ### Resources
 - Stamina (beperkt)
 - Items (blikjes, schaar)
-- Levens (1 leven voor de speler, 3 voor de boss) 
+- Levens (1 leven voor de speler, 3 voor de boss)
 ### Outcome
 De speler wint door 3 succesvolle aanvallen te doen op de boss. De speler verliest als hij gepakt wordt door de boss.
 ### Boundaries
@@ -82,7 +149,7 @@ De game speelt zich af in een afgesloten 3D ruimte. Map is opgesteld door gangen
 ### Challenge
 De speler moet tactisch en geduldig zijn. Elk geluid kan de boss triggeren. De moeilijkheid groeit met elke fase van de boss wat zorgt voor een constante spanningsboog.
 ### Play
-Binnen de regels en boundaries is de speler vrij om zijn eigen strategie te gebruiken. Sluipen, rennen, vluchten, afleiden. Alles is mogelijk. 
+Binnen de regels en boundaries is de speler vrij om zijn eigen strategie te gebruiken. Sluipen, rennen, vluchten, afleiden. Alles is mogelijk.
 ### Character
 De speler is een klein slim wezen die speelt tegen een sterkere vijand (boss). De boss is het centrale karakter: dreigend, slim & onvoorspelbaar.
 ### Premise
@@ -198,4 +265,3 @@ Voor de spelende speler kan de game een ontspannen moment zijn om je te verlieze
 - [Link naar HVA gamedesign info over 8 types of fun](https://tkdev.dss.cloud/gamedesign/)
 
 Dit document is een basis van het *8 kinds of fun* model, eventueel moeten we het in verbinding brengen met onze TMC-cyclus. Zo kunnen we nog het narrative aspect eraan toevoegen en eventuele feedback vragen.
-
