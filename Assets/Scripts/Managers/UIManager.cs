@@ -66,6 +66,7 @@ namespace BossFight.Managers
 
         private void OnDestroy()
         {
+            // Unsubscribe
             if (_playerHealth != null)
                 _playerHealth.OnDeath -= OnPlayerDeath;
 
@@ -93,6 +94,19 @@ namespace BossFight.Managers
             }
         }
 
+         public void CanTogglePause()
+        {
+            // Prevent pausing when the game has ended
+            if (winPanel.activeSelf || gameOverPanel.activeSelf)
+                return;
+
+            // Toggle check for pause status
+            if (!_isPaused)
+                PauseGame();
+            else
+                ResumeGame();
+        }
+
         public void PauseGame()
         {
             _isPaused = true;
@@ -109,19 +123,6 @@ namespace BossFight.Managers
             Time.timeScale = 1f;
             cursorLocker.SetCursorSwitch(false);
             Debug.Log("The game is running");
-        }
-
-        public void CanTogglePause()
-        {
-            // Prevent pausing when the game has ended
-            if (winPanel.activeSelf || gameOverPanel.activeSelf)
-                return;
-
-            // Toggle check for pause status
-            if (!_isPaused)
-                PauseGame();
-            else
-                ResumeGame();
         }
 
         public void ShowWin()
