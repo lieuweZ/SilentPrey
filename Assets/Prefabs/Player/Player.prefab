@@ -177,7 +177,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5747958454708788449}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.055037864, y: 0.15243906, z: 0.008502644, w: 0.98674256}
+  m_LocalRotation: {x: -0.03881567, y: -0.02068585, z: -0.0008037131, w: 0.99903196}
   m_LocalPosition: {x: 0, y: 1.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -242,7 +242,7 @@ MonoBehaviour:
   ReferenceFrame: 0
   RecenterTarget: 0
   PanAxis:
-    Value: 17.564074
+    Value: -2.3723817
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -252,7 +252,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   TiltAxis:
-    Value: -6.384995
+    Value: -4.45002
     Center: 0
     Range: {x: -70, y: 70}
     Wrap: 0
@@ -473,7 +473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerModel: {fileID: 5316023423650771896}
   _pivot: {fileID: 6484976101832546841}
-  _crouchY: 0.3
+  _crouchY: 0.5
   _lerpSpeed: 5
 --- !u!114 &5911891353110908604
 MonoBehaviour:
@@ -579,7 +579,7 @@ Transform:
   m_GameObject: {fileID: 7893281838133555518}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.66, y: 1.207, z: 1.287}
+  m_LocalPosition: {x: -0.66, y: 1.207, z: 0.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
