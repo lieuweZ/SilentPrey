@@ -23,6 +23,9 @@ namespace BossFight.Player
         [SerializeField]
         private LayerMask _playerLayer;
 
+        [SerializeField]
+        private float _pickupDelay = 0.5f;
+
         [Header("Audio")]
         [SerializeField]
         private AudioClip _impactSound;
@@ -35,6 +38,8 @@ namespace BossFight.Player
         private bool _hasCollided;
         private Vector3 _landingPosition;
         private bool _hasBeenInvestigated;
+        private float _throwTime;
+        private bool _canBePickedUp;
 
         public bool HasLanded => _hasCollided && !_hasBeenInvestigated;
         public Vector3 LandingPosition => _landingPosition;
@@ -63,11 +68,22 @@ namespace BossFight.Player
             _hasCollided = false;
             _landingPosition = Vector3.zero;
             _hasBeenInvestigated = false;
+            _canBePickedUp = false;
         }
 
         private void FixedUpdate()
         {
-            CheckForPlayerPickup();
+            // Enable pickup after delay
+            if (!_canBePickedUp && Time.time >= _throwTime + _pickupDelay)
+            {
+                _canBePickedUp = true;
+            }
+
+            // Only check for pickup after delay has passed
+            if (_canBePickedUp)
+            {
+                CheckForPlayerPickup();
+            }
         }
 
         public void Launch(Vector3 velocity)
@@ -81,8 +97,10 @@ namespace BossFight.Player
             _hasBeenInvestigated = false;
             _hasCollided = false;
             _landingPosition = Vector3.zero;
+            _throwTime = Time.time;
+            _canBePickedUp = false;
             
-            Debug.Log("CanProjectile: Launched - all flags reset");
+            Debug.Log("CanProjectile: Launched - all flags reset, pickup disabled for " + _pickupDelay + " seconds");
         }
 
         public void ClearLandedState()
