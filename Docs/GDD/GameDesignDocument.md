@@ -28,14 +28,6 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Traps
 * Voetstappen
 
-## UI:
-
-* Main Menu
-* Monster animatie op de achtergrond
-* Win/Lose screen
-* Pause screen
-* Donker thema
-
 ## GamePlay Systems
 
 ### Health:**
@@ -53,14 +45,34 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 - De boss kan traps plaatsen,
 - De speler kan in traps vastzitten (activeren), aflaten gaan en ontwijken.
 
-**Map:**
+## UI:
 
-* 4x zo groot
+* Main Menu
+* Monster animatie op de achtergrond
+* Win/Lose screen
+* Pause screen
+* Donker thema
+
+## Map Layout/ design
+
+* Grote afgesloten ruimtes
 * Hoge muren zodat je er niet overheen kan kijken
 * Fog / Low light zodat je beperkte vision hebt
 * Bredere gangen (verhouding map moet goed zijn)
 
+## Camera:
 
+* Bounced bij sprinten
+* Bounced bij low stamina / exhaust
+
+## Audio:
+
+* Traps
+* Stabbing
+* Running
+* Die
+* Background music (wind, cracks etc)
+* Boss scream als hij je ziet (Reaper van Subnautica)
 
 **Models:**
 
@@ -78,19 +90,9 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Attack
 * Walk
 
-**Audio:**
 
-* Traps
-* Stabbing
-* Running
-* Die
-* Background music (wind, cracks etc)
-* Boss scream als hij je ziet (Reaper van Subnautica)
 
-**Camera:**
 
-* Bounced bij sprinten?
-* Bounced bij low stamina / exhaust
 
 ## Assets brainstorm:
 
