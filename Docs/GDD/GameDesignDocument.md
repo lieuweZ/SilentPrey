@@ -28,13 +28,30 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Traps
 * Voetstappen
 
-**UI:**
+## UI:
 
 * Main Menu
 * Monster animatie op de achtergrond
 * Win/Lose screen
 * Pause screen
 * Donker thema
+
+## GamePlay Systems
+
+### Health:**
+
+* Boss 5 levens
+* Player 3 levens, zodat je niet gelijk doodgaat
+
+### BossDetection System
+
+- Boss detecteert de speler via zicht en geluid
+- Geluiden ontstaan door lopen, rennen en objecten
+
+### Trap System
+
+- De boss kan traps plaatsen,
+- De speler kan in traps vastzitten (activeren), aflaten gaan en ontwijken.
 
 **Map:**
 
@@ -43,10 +60,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Fog / Low light zodat je beperkte vision hebt
 * Bredere gangen (verhouding map moet goed zijn)
 
-**Health:**
 
-* Boss 5 levens
-* Player 3 levens, zodat je niet gelijk doodgaat
 
 **Models:**
 
@@ -97,9 +111,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
   **Dit het monster dat we als team gekozen hebben om voor onze game te gebruiken.**
 - [Demon](https://assetstore.unity.com/packages/3d/characters/creatures/demon-horror-creature-with-weapon-247792)
 
-**Trap:**
 
-- [TrapModel](https://sketchfab.com/3d-models/old-bloody-bear-traps-open-and-closed-efde9056c78a4fa5979b7e846e8166bb)
 
 **Stone:**
 
