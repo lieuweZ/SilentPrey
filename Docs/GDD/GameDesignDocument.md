@@ -73,6 +73,17 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Bounced bij sprinten?
 * Bounced bij low stamina / exhaust
 
+**Assets brainstorm:**
+
+- [Map-Inspiratie](https://assetstore.unity.com/packages/3d/environments/urban/vintage-office-bip-98884)
+- [Table](https://www.turbosquid.com/3d-models/old-table-2159452)
+- [Map-Inspiratie]https://assetstore.unity.com/packages/3d/environments/vintage-living-room-3d-game-pack-314464 (hele kamer)
+- [Meubel-pack](https://assetstore.unity.com/packages/3d/props/furniture/mix-furniture-pack-316978)
+- [Knife](https://assetstore.unity.com/packages/3d/props/weapons/hq-kitchen-rusty-knife-83994)
+- [Rusty closet](https://assetstore.unity.com/packages/3d/props/furniture/rustic-small-cabinet-246869)
+- [Music, track 1 & 5](https://assetstore.unity.com/packages/audio/ambient/sci-fi/sci-fi-ambiances-234344)
+- [SFX](https://assetstore.unity.com/packages/audio/sound-fx/ethereal-terror-fps-horror-sound-pack-289986)
+
 ## Moodboard
 
 Voor onze game willen we een donkere/horror stijl hebben.
