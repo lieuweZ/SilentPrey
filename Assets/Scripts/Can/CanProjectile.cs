@@ -151,7 +151,7 @@ namespace BossFight.Player
                     _audioSource.PlayOneShot(_impactSound);
                 }
 
-                // Fire the static event to notify any listeners (like the boss) that a can has landed
+                // Fire the static event to notify to the bass that the can has landed
                 OnCanLanded?.Invoke(_landingPosition, this);
                 Debug.Log($"CanProjectile: OnCanLanded event fired for position {_landingPosition}");
             }
