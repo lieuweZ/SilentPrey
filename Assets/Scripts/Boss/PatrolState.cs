@@ -4,6 +4,7 @@ using BossFight.HealthMap;
 using BossFight.Boss.Traps;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEditor;
 
 
 namespace BossFight.Boss
@@ -28,14 +29,14 @@ namespace BossFight.Boss
 
         [SerializeField]
         private float _maxTurnAroundInterval = 30f;
-        
+
         [Header("Trap placement interval settings")]
         [SerializeField]
         private float _minTrapPlacementInterval = 20f;
-        
+
         [SerializeField]
         private float _maxTrapPlacementInterval = 30f;
-        
+
         [Header("Phase 3")]
         [Tooltip("HP threshold to activate trap placement")]
         [SerializeField]
@@ -81,7 +82,7 @@ namespace BossFight.Boss
 
         private void CheckStateTransitions()
         {
-            if(!_playerInSightDetector.IsPlayerInSight())
+            if (!_playerInSightDetector.IsPlayerInSight())
                 return;
 
             p_stateMachine.GoToState<ChaseState>();
@@ -90,17 +91,17 @@ namespace BossFight.Boss
         private void Patrolling()
         {
             // If there is no walk point, search for one
-            if(!_isWalkPointSet)
+            if (!_isWalkPointSet)
             {
                 SearchWalkPoint();
             }
             // If there is a walk point, go to it
-            if(_isWalkPointSet)
+            if (_isWalkPointSet)
             {
                 _navMeshAgent.SetDestination(_walkPoint);
             }
             // Distance to walk point
-            if(Vector3.Distance(transform.position, _walkPoint) < 1f)
+            if (Vector3.Distance(transform.position, _walkPoint) < 2f)
             {
                 _isWalkPointSet = false;
             }
@@ -108,17 +109,23 @@ namespace BossFight.Boss
 
         private void SearchWalkPoint()
         {
-            // Calculate random point in range
-            float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
-            float randomX = Random.Range(-_walkPointRange, _walkPointRange);
-
-            // Set walk point to random point
-            _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-
-            // Check if walk point is on the ground
-            if(Physics.Raycast(_walkPoint, Vector3.down, _groundLayer))
+            for (int i = 0; i < 10; i++)
             {
-                _isWalkPointSet = true;
+                // Calculate random point in range
+                float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
+                float randomX = Random.Range(-_walkPointRange, _walkPointRange);
+
+                // Set walk point to random point
+                _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+
+                // Check if walk point is on the navMesh
+                NavMeshHit hit;
+                if (NavMesh.SamplePosition(_walkPoint, out hit, _walkPointRange, NavMesh.AllAreas))
+                {
+                    _walkPoint = hit.position;
+                    _isWalkPointSet = true;
+                    return;
+                }
             }
         }
 
@@ -126,7 +133,7 @@ namespace BossFight.Boss
         {
             _turnAroundIntervalTime += Time.deltaTime;
 
-            if(_turnAroundIntervalTime < _nextTurnAroundInterval)
+            if (_turnAroundIntervalTime < _nextTurnAroundInterval)
                 return;
 
             p_stateMachine.GoToState<TurnAroundState>();
@@ -139,12 +146,12 @@ namespace BossFight.Boss
             _nextTurnAroundInterval = Random.Range(_minTurnAroundInterval, _maxTurnAroundInterval);
             _turnAroundIntervalTime = 0f;
         }
-        
+
         private void CheckTrapPlacement()
         {
             if (_bossHealth.CurrentHP > _phase3HPThreshold)
                 return;
-            
+
             _trapPlacementIntervalTime += Time.deltaTime;
 
             if (_trapPlacementIntervalTime < _nextTrapPlacementInterval)
@@ -154,7 +161,7 @@ namespace BossFight.Boss
 
             CalculateNewTrapPlacementInterval();
         }
-        
+
         private void CalculateNewTrapPlacementInterval()
         {
             _nextTrapPlacementInterval = Random.Range(_minTrapPlacementInterval, _maxTrapPlacementInterval);
