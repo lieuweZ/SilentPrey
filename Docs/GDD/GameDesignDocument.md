@@ -96,11 +96,26 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 
 - [TrapModel]https://sketchfab.com/3d-models/old-bloody-bear-traps-open-and-closed-efde9056c78a4fa5979b7e846e8166bb
 
+**Stone:**
+
+- [Rock-pack](https://assetstore.unity.com/packages/3d/props/exterior/hq-rock-pack-free-83388)
+- [Stone](https://assetstore.unity.com/packages/3d/props/exterior/stones-40329)
+
+**Can:**
+
+- [Rusty-Tin-Can](https://sketchfab.com/3d-models/rusty-tin-can-8b8f267a9f9a48e18a03ecf9166f1cb4)
+- [Rusty-Can](https://sketchfab.com/3d-models/rusty-can-09e994a3203e4c848f2a99c2ce60d674)
+
 ## Moodboard
 
 Voor onze game willen we een donkere/horror stijl hebben.
 
 ![Moodboard](./Images/Moodboard.jpg)
+
+**Inspiratie games:**
+
+- [Alien-Isolation](https://www.youtube.com/watch?v=tCyVO7VJzs8)
+- [Metal Gear Solid: Raven Boss Fight](https://www.youtube.com/watch?v=UtskWSpAjdA&t=196s)
 
 ## Mechanics
 
