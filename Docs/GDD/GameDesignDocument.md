@@ -132,6 +132,33 @@ De boss heeft max 5 levens.
 Uitbreidingen van mechanics zijn additief. De boss behoud dus mechanics die eerder geïntroduceerd zijn en wordt daardoor steeds sterker.
 Hierdoor wordt het voor de speler steeds uitdagender, spannender en leuker!
 
+### Boss-Progression
+
+**Bij 5 levens beschikt het over:**
+
+- Standaard mechanics, waaronder Patrol, Chase en Attack.
+
+**Bij 4 levens beschikt het over:**
+
+- Wanneer de speler in de rug loopt van de boss, zal de boss 30% van de tijd zich omdraaien om de speler te betrappen. (TurnAroundState)
+
+**Bij 3 levens beschikt het over:**
+
+- Net wanneer de boss is aangevallen, gebruikt hij meteen de DisruptTerrainState, daarna zal dit op interval basis gebeuren.
+- Boss draait 35% van de tijd om.
+- BearTrapState wordt geactiveerd.
+
+**Bij 2 levens beschikt het over:**
+
+- Net wanneer de boss is aangevallen, gebruikt hij meteen de DisruptTerrainState, daarna zal dit op interval basis gebeuren.
+- Net wanneer de boss is aangevallen, vallen de lichten uit (LightsOutState). Daarna zal dit op interval basis gebeuren. Het LightsOutState effect duurt 15 seconden.
+- Boss draait 40% van de tijd om.
+
+**Bij 1 leven beschikt het over:**
+
+- HearingExpandingState wordt geactiveerd.
+- Net wanneer de boss is aangevallen, gebruikt hij meteen de DisruptTerrainState, daarna zal dit op interval basis gebeuren.
+- Het LightsOutState effect duurt nu 30 seconden lang.
 
 ## Mechanics
 
