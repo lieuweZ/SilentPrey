@@ -77,7 +77,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 
 - [Map-Inspiratie](https://assetstore.unity.com/packages/3d/environments/urban/vintage-office-bip-98884)
 - [Table](https://www.turbosquid.com/3d-models/old-table-2159452)
-- [Map-Inspiratie]https://assetstore.unity.com/packages/3d/environments/vintage-living-room-3d-game-pack-314464 (hele kamer)
+- [Map-Inspiratie](https://assetstore.unity.com/packages/3d/environments/vintage-living-room-3d-game-pack-314464 (hele kamer))
 - [Meubel-pack](https://assetstore.unity.com/packages/3d/props/furniture/mix-furniture-pack-316978)
 - [Knife](https://assetstore.unity.com/packages/3d/props/weapons/hq-kitchen-rusty-knife-83994)
 - [Rusty closet](https://assetstore.unity.com/packages/3d/props/furniture/rustic-small-cabinet-246869)
