@@ -15,7 +15,12 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 
 ## Core gameplay:
 
-**Dit zijn de musts voor sprint 5:**
+* First-person stealth horror
+* Geluid en zicht zijn de belangrijkste detectiemechanieken
+* Speler is kwetsbaar en moet confrontaties vermijden
+* De boss reageert adaptief op het gedrag van de speler
+* Interactie met de omgeving (afleiding, traps, licht) staat centraal
+
 
 * 1st person i.p.v., 3rd person
 * UI elements naar voren, niet meer boven de player
@@ -73,7 +78,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Bounced bij sprinten?
 * Bounced bij low stamina / exhaust
 
-**Assets brainstorm:**
+## Assets brainstorm:
 
 - [Map-Inspiratie](https://assetstore.unity.com/packages/3d/environments/urban/vintage-office-bip-98884)
 - [Table](https://www.turbosquid.com/3d-models/old-table-2159452)
@@ -94,7 +99,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 
 **Trap:**
 
-- [TrapModel]https://sketchfab.com/3d-models/old-bloody-bear-traps-open-and-closed-efde9056c78a4fa5979b7e846e8166bb
+- [TrapModel](https://sketchfab.com/3d-models/old-bloody-bear-traps-open-and-closed-efde9056c78a4fa5979b7e846e8166bb)
 
 **Stone:**
 
