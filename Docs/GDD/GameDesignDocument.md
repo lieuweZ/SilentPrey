@@ -84,6 +84,14 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 - [Music, track 1 & 5](https://assetstore.unity.com/packages/audio/ambient/sci-fi/sci-fi-ambiances-234344)
 - [SFX](https://assetstore.unity.com/packages/audio/sound-fx/ethereal-terror-fps-horror-sound-pack-289986)
 
+**Monsters:**
+
+- [Mutation-monster](https://assetstore.unity.com/packages/3d/characters/creatures/monster-mutant-7-188552)
+- [Skinless-zombie](https://assetstore.unity.com/packages/3d/characters/humanoids/skinless-zombie-226029)
+- [Creeper-monster](https://assetstore.unity.com/packages/3d/characters/creatures/creep-horror-creature-244853)
+Dit het monster dat we als team gekozen hebben om voor onze game te gebruiken.
+- [Demon](https://assetstore.unity.com/packages/3d/characters/creatures/demon-horror-creature-with-weapon-247792)
+
 ## Moodboard
 
 Voor onze game willen we een donkere/horror stijl hebben.
