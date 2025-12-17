@@ -166,6 +166,29 @@ Hierdoor wordt het voor de speler steeds uitdagender, spannender en leuker!
 - Speler kan dit bereiken door ongehoord en zachtjes te crouchen (sluipen).
 - Na een hit/schade door de speler staat de boss voor 3 sec still (stuned), daarna zal de boss over gaan in de Hunt/Agressive state.
 
+### BossStates explained
+
+**BearTrapState**
+
+Boss plaats random beartraps op basis van de HPThreshold (< 4). Traps worden op willekeurige interval geplaatst door de boss en zijn bedoelt om de speler te blokkeren. De speler zit 3 seconden vast in deze trap.
+
+**DisruptTerrainState**
+
+Boss beïnvloed de ruimte waarin hij zich bevindt. Lampen knipperen, meubels schudden heen en weer. Dit gebeurt op basis van een random interval tussen de 20 en 40 seconden.
+
+**Hunt / AgressiveState**
+
+Na het verliezen van een leven wordt de boss agressiever en onvoorspelbaar. De boss is sneller voor x-aantal seconden en beweegt richting de speler. Hij weet niet de exacte locatie maar wel de area, bij line of sight gaat hij naar ChaseState.
+
+**HearingExpandingState**
+
+De Boss kan bij zo veel levens (aantal levens) verder horen, dus de loop- en rengeluiden van de speler worden sneller opgepakt. De crouch mechanic van de speler blijft nog steeds ongehoord.
+
+**LightsOutState**
+
+Het licht valt uit en de fog wordt dikker. De speler kan aanzienlijk minder zien en zal op gehoor met surround sound moeten bepalen waar de boss zich bevindt. Dit effect speelt voor 15 seconden lang. Het effect wordt met een random interval tussen de 30 en 50 seconden geactiveerd.
+
+
 ## Mechanics
 
 * Stealth
