@@ -123,6 +123,16 @@ Voor onze game willen we een donkere/horror stijl hebben.
 - [Alien-Isolation](https://www.youtube.com/watch?v=tCyVO7VJzs8)
 - [Metal Gear Solid: Raven Boss Fight](https://www.youtube.com/watch?v=UtskWSpAjdA&t=196s)
 
+## Boss Design
+
+### Boss-Overview
+
+In welke state de boss zich bevindt is op basis van het aantal levens wat de boss op dat moment heeft.
+De boss heeft max 5 levens.
+Uitbreidingen van mechanics zijn additief. De boss behoud dus mechanics die eerder geïntroduceerd zijn en wordt daardoor steeds sterker.
+Hierdoor wordt het voor de speler steeds uitdagender, spannender en leuker!
+
+
 ## Mechanics
 
 * Stealth
