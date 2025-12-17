@@ -21,13 +21,6 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * De boss reageert adaptief op het gedrag van de speler
 * Interactie met de omgeving (afleiding, traps, licht) staat centraal
 
-
-* 1st person i.p.v., 3rd person
-* UI elements naar voren, niet meer boven de player
-* Geluiden die de boss kan oppakken
-* Traps
-* Voetstappen
-
 ## GamePlay Systems
 
 ### Health:**
@@ -74,14 +67,14 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Background music (wind, cracks etc)
 * Boss scream als hij je ziet (Reaper van Subnautica)
 
-**Models:**
+## Models:
 
 * Boss
 * Knife
 * Items voor afleiding:
 * Rusty tin can
 
-**Animations:**
+## Animations:
 
 * Player
 * Stabbing
@@ -89,10 +82,6 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 * Boss
 * Attack
 * Walk
-
-
-
-
 
 ## Assets brainstorm:
 
@@ -112,8 +101,6 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 - [Creeper-monster](https://assetstore.unity.com/packages/3d/characters/creatures/creep-horror-creature-244853)
   **Dit het monster dat we als team gekozen hebben om voor onze game te gebruiken.**
 - [Demon](https://assetstore.unity.com/packages/3d/characters/creatures/demon-horror-creature-with-weapon-247792)
-
-
 
 **Stone:**
 
