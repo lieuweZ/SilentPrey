@@ -89,8 +89,12 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 - [Mutation-monster](https://assetstore.unity.com/packages/3d/characters/creatures/monster-mutant-7-188552)
 - [Skinless-zombie](https://assetstore.unity.com/packages/3d/characters/humanoids/skinless-zombie-226029)
 - [Creeper-monster](https://assetstore.unity.com/packages/3d/characters/creatures/creep-horror-creature-244853)
-Dit het monster dat we als team gekozen hebben om voor onze game te gebruiken.
+  **Dit het monster dat we als team gekozen hebben om voor onze game te gebruiken.**
 - [Demon](https://assetstore.unity.com/packages/3d/characters/creatures/demon-horror-creature-with-weapon-247792)
+
+**Trap:**
+
+- [TrapModel]https://sketchfab.com/3d-models/old-bloody-bear-traps-open-and-closed-efde9056c78a4fa5979b7e846e8166bb
 
 ## Moodboard
 
