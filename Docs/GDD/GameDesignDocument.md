@@ -23,7 +23,7 @@ Tijdens het rondlopen zul je wapens vinden om te gebruiken en objecten om het mo
 
 ## GamePlay Systems
 
-### Health:**
+### Health:
 
 * Boss 5 levens
 * Player 3 levens, zodat je niet gelijk doodgaat
@@ -159,6 +159,12 @@ Hierdoor wordt het voor de speler steeds uitdagender, spannender en leuker!
 - HearingExpandingState wordt geactiveerd.
 - Net wanneer de boss is aangevallen, gebruikt hij meteen de DisruptTerrainState, daarna zal dit op interval basis gebeuren.
 - Het LightsOutState effect duurt nu 30 seconden lang.
+
+### Damage Rules
+
+- Boss kan alleen schade krijgen van achteren (de rug).
+- Speler kan dit bereiken door ongehoord en zachtjes te crouchen (sluipen).
+- Na een hit/schade door de speler staat de boss voor 3 sec still (stuned), daarna zal de boss over gaan in de Hunt/Agressive state.
 
 ## Mechanics
 
