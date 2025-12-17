@@ -43,7 +43,7 @@ namespace BossFight.HealthMap
 
             _isDead = true;
             OnDeath?.Invoke();
-            Destroy(gameObject, _destroyDelayInSeconds);
+            Destroy(gameObject);
             Debug.Log("GameObject dies:" + gameObject.name);
         }
     }
