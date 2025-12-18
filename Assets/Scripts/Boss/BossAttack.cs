@@ -21,11 +21,13 @@ namespace BossFight.Boss
         private float _attackRange;
         private bool _isPlayerInAttackRange;
         private PlayerInSightDetector _playerInSightDetector;
+        private Animator _animator;
 
         // Awake is called when the script instance is being loaded
         private void Awake()
         {
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         // Update is called once per frame
@@ -38,6 +40,9 @@ namespace BossFight.Boss
 
             if (_isPlayerInAttackRange && _playerInSightDetector.IsPlayerInSight())
             {
+                if (_animator != null)
+                    _animator.SetBool("IsAttacking", true);
+                
                 if (_player != null)
                     AttackPlayer();
             }
