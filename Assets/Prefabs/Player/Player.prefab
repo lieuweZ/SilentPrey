@@ -325,6 +325,8 @@ GameObject:
   - component: {fileID: 5321438497307043725}
   - component: {fileID: 8066243703132526735}
   - component: {fileID: 1589337668771378734}
+  - component: {fileID: 6373656914531813564}
+  - component: {fileID: 1281523410756555083}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -537,3 +539,33 @@ MonoBehaviour:
   _crouchBobbingSpeed: 10
   _crouchBobbingAmount: 0.03
   _cinemachineCamera: {fileID: 8289855303847041070}
+--- !u!114 &6373656914531813564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802372627743937626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f6208940fd172b41bf2e08f72f45b5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1281523410756555083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802372627743937626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3670c5ed2e12be4d841b878dec6e59c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canPrefab: {fileID: 245237971484711736, guid: 3dabc8b5f1f692a42bf196e9a8cbceef, type: 3}
+  _throwPoint: {fileID: 0}
+  _playerCamera: {fileID: 0}
+  _minThrowForce: 5
+  _maxThrowForce: 20
+  _maxChargeTime: 2

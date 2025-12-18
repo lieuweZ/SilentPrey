@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Wall
+  - Table
+  - Ground
   layers:
   - Default
   - TransparentFX
@@ -14,6 +17,7 @@ TagManager:
   - Navmesh
   - Player
   - Obstacle
+  - Can
   - 
   - 
   - 
