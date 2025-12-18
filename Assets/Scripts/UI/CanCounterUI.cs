@@ -11,6 +11,9 @@ namespace BossFight.UI
         private TextMeshProUGUI _canCountText;
 
         [SerializeField]
+        private CanInventory _canInventory;
+
+        [SerializeField]
         private Image _canIconImage;
 
         [SerializeField]
@@ -19,19 +22,11 @@ namespace BossFight.UI
         [SerializeField]
         private float _scaleAmount = 1.1f;
 
-        private CanInventory _canInventory;
         private float _lastCanCount = -1f;
         private Vector3 _originalScale;
 
         private void Awake()
         {
-            // Automatically find CanInventory in the scene
-            _canInventory = FindObjectOfType<CanInventory>();
-            
-            if (_canInventory == null)
-            {
-                Debug.LogError("CanCounterUI: Could not find CanInventory in the scene!");
-            }
 
             _originalScale = _canCountText.transform.localScale;
         }
