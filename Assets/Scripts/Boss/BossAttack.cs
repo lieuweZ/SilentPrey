@@ -45,6 +45,7 @@ namespace BossFight.Boss
                 
                 if (_player != null)
                     AttackPlayer();
+                _animator.SetBool("IsAttacking", false);
             }
         }
 
