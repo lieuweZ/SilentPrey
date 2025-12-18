@@ -22,7 +22,7 @@ namespace BossFight.Boss
 
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
-            _animator = GetComponent<Animator>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         public override IEnumerator OnStateExit()

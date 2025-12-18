@@ -60,7 +60,7 @@ namespace BossFight.Boss
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
             _bossHealth = GetComponent<Health>();
-            _animator = GetComponent<Animator>();
+            _animator = GetComponentInChildren<Animator>();
 
             CalculateNewTurnAroundInterval();
             CalculateNewTrapPlacementInterval();

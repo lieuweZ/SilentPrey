@@ -10,12 +10,19 @@ namespace BossFight.Boss
         private GameObject _bearTrapPrefab;
         
         [SerializeField]
-        private float _trapPlacementRadius = 2f;
+        private float _trapPlacementRadius = 0.5f;
         
         [SerializeField]
         private float _placementDuration = 2f;
         
         private Coroutine _placementCoroutine;
+        private Animator _animator;
+        
+        private protected override void Awake()
+        {
+            base.Awake();
+            _animator = GetComponentInChildren<Animator>();
+        }
         
         public override void RegisterState()
         {
@@ -26,6 +33,11 @@ namespace BossFight.Boss
         {
             Debug.Log("Boss is placing a trap");
             
+            if (_animator != null)
+            {
+                _animator.SetBool("IsPlacingTrap", true);
+            }
+            
             _placementCoroutine = StartCoroutine(PlaceTrapSequence());
             
             return base.OnStateEnter();
@@ -33,6 +45,11 @@ namespace BossFight.Boss
         
         public override IEnumerator OnStateExit()
         {
+            if (_animator != null)
+            {
+                _animator.SetBool("IsPlacingTrap", false);
+            }
+            
             if (_placementCoroutine != null)
                 StopCoroutine(_placementCoroutine);
             
