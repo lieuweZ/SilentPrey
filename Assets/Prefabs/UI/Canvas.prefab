@@ -660,8 +660,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e31009a3773bb14e9339921a5a2615d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _canInventory: {fileID: 0}
   _canCountText: {fileID: 657550080027576490}
+  _canInventory: {fileID: 0}
   _canIconImage: {fileID: 6569864840586376628}
   _updateAnimationDuration: 0.2
   _scaleAmount: 1.1
