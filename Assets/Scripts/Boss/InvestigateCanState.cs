@@ -1,3 +1,4 @@
+using BossFight.Player;
 using BossFight.StateMachine;
 using System.Collections;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace BossFight.Boss
         private PlayerInSightDetector _playerInSightDetector;
         private CanLandingDetector _canLandingDetector;
         private Vector3 _canLandingPos;
-        private Player.CanProjectile _targetCan;
+        private CanProjectile _targetCan;
 
         private protected override void Awake()
         {
@@ -85,12 +86,12 @@ namespace BossFight.Boss
             _navMeshAgent.SetDestination(_canLandingPos);
         }
 
-        private Player.CanProjectile FindCanAtPosition(Vector3 position)
+        private CanProjectile FindCanAtPosition(Vector3 position)
         {
             Collider[] hits = Physics.OverlapSphere(position, 3f);
             foreach (var hit in hits)
             {
-                Player.CanProjectile canProjectile = hit.GetComponent<Player.CanProjectile>();
+                CanProjectile canProjectile = hit.GetComponent<CanProjectile>();
                 if (canProjectile != null)
                 {
                     return canProjectile;
