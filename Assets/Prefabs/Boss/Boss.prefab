@@ -114,8 +114,8 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  _minTurnAroundInterval: 15
-  _maxTurnAroundInterval: 30
+  _minTurnAroundInterval: 10
+  _maxTurnAroundInterval: 20
   _minTrapPlacementInterval: 20
   _maxTrapPlacementInterval: 30
   _phase3HPThreshold: 3
