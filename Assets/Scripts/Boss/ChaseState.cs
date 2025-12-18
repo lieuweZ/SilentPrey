@@ -51,3 +51,4 @@ namespace BossFight.Boss
         }
     }
 }
+

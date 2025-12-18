@@ -15,11 +15,17 @@ namespace BossFight.InputParser
 
         public Action OnAttack;
 
+        public Action OnThrowStarted;
+
+        public Action OnThrowCanceled;
+
         public Vector2 MoveDirection { get; private set; }
 
         public bool IsCrouching { get; private set; }
 
         public bool IsSprinting { get; private set; }
+
+        public bool IsAiming { get; private set; }
 
         private PlayerInput _playerInput;
 
@@ -36,6 +42,8 @@ namespace BossFight.InputParser
             _playerInput.actions["Attack"].performed += OnAttackPerformed;
             _playerInput.actions["Sprint"].performed += OnSprintPerformed;
             _playerInput.actions["Sprint"].canceled += OnSprintCanceled;
+            _playerInput.actions["Throw"].started += OnThrowStartedPerformed;
+            _playerInput.actions["Throw"].canceled += OnThrowCanceledPerformed;
         }
 
         private void OnDisable()
@@ -46,6 +54,20 @@ namespace BossFight.InputParser
             _playerInput.actions["Attack"].performed -= OnAttackPerformed;
             _playerInput.actions["Sprint"].performed -= OnSprintPerformed;
             _playerInput.actions["Sprint"].canceled -= OnSprintCanceled;
+            _playerInput.actions["Throw"].started -= OnThrowStartedPerformed;
+            _playerInput.actions["Throw"].canceled -= OnThrowCanceledPerformed;
+        }
+
+        private void OnThrowStartedPerformed(InputAction.CallbackContext context)
+        {
+            IsAiming = true;
+            OnThrowStarted?.Invoke();
+        }
+
+        private void OnThrowCanceledPerformed(InputAction.CallbackContext context)
+        {
+            IsAiming = false;
+            OnThrowCanceled?.Invoke();
         }
 
         private void OnSprintCanceled(InputAction.CallbackContext context)
