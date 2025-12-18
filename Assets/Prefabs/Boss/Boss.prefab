@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5675258123097031707}
   - component: {fileID: 5611693505443011065}
   - component: {fileID: 494639875104781572}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Visor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 5661620002345660927}
   - component: {fileID: 6832662088741029688}
   - component: {fileID: 2528583028782602634}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +237,9 @@ GameObject:
   - component: {fileID: 5979707820552759849}
   - component: {fileID: 535200156271375890}
   - component: {fileID: 5129698541086512158}
-  m_Layer: 6
+  - component: {fileID: 6550024273054601695}
+  - component: {fileID: 4368331376688402610}
+  m_Layer: 3
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,15 +297,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
-  _viewDist: 8
+  _viewDist: 13
   _lookFromEye: {x: 0, y: 1.5, z: 0}
-  _angleFOV: 60
-  _playerLayer:
+  _angleFOV: 110
+  _detectionMask:
     serializedVersion: 2
-    m_Bits: 128
-  _obstacleMask:
-    serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 951
 --- !u!114 &1695855257083723094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,7 +396,7 @@ MonoBehaviour:
   _bossLayer:
     serializedVersion: 2
     m_Bits: 64
-  _attackRange: 3
+  _attackRange: 1.25
 --- !u!114 &5129698541086512158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,3 +412,28 @@ MonoBehaviour:
   _bearTrapPrefab: {fileID: 7421422696506918065, guid: 98dfe067bd3a846e4a0557b1336723da, type: 3}
   _trapPlacementRadius: 2
   _placementDuration: 2
+--- !u!114 &6550024273054601695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8983a314422dcfc4b9006cacd92d1777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _minLandingVelocity: 2
+--- !u!114 &4368331376688402610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47a2bee2f929b144e8c79f154ba67ea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

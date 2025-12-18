@@ -6,6 +6,7 @@ using BossFight.HealthMap;
 using BossFight.Boss.Traps;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEditor;
 
 
 namespace BossFight.Boss
@@ -31,14 +32,14 @@ namespace BossFight.Boss
 
         [SerializeField]
         private float _maxTurnAroundInterval = 30f;
-        
+
         [Header("Trap placement interval settings")]
         [SerializeField]
         private float _minTrapPlacementInterval = 20f;
-        
+
         [SerializeField]
         private float _maxTrapPlacementInterval = 30f;
-        
+
         [Header("Phase 3")]
         [Tooltip("HP threshold to activate trap placement")]
         [SerializeField]
@@ -116,7 +117,7 @@ namespace BossFight.Boss
                 _navMeshAgent.SetDestination(_walkPoint);
             }
             // Distance to walk point
-            if (Vector3.Distance(transform.position, _walkPoint) < 1f)
+            if (Vector3.Distance(transform.position, _walkPoint) < 2f)
             {
                 _isWalkPointSet = false;
             }
@@ -162,12 +163,12 @@ namespace BossFight.Boss
             _nextTurnAroundInterval = Random.Range(_minTurnAroundInterval, _maxTurnAroundInterval);
             _turnAroundIntervalTime = 0f;
         }
-        
+
         private void CheckTrapPlacement()
         {
             if (_bossHealth.CurrentHP > _phase3HPThreshold)
                 return;
-            
+
             _trapPlacementIntervalTime += Time.deltaTime;
 
             if (_trapPlacementIntervalTime < _nextTrapPlacementInterval)
@@ -177,7 +178,7 @@ namespace BossFight.Boss
 
             CalculateNewTrapPlacementInterval();
         }
-        
+
         private void CalculateNewTrapPlacementInterval()
         {
             _nextTrapPlacementInterval = Random.Range(_minTrapPlacementInterval, _maxTrapPlacementInterval);

@@ -1,3 +1,4 @@
+using System.Collections;
 using BossFight.Damage;
 using UnityEngine;
 using UnityEngine.AI;
@@ -19,6 +20,9 @@ namespace BossFight.Boss
         [Tooltip("AttackRange when te boss will notice the player and start Attacking")]
         [SerializeField]
         private float _attackRange;
+        [SerializeField]
+        private float _timerBetweenAttacks = 3f;
+        private bool _isOnAttackCooldown;
         private bool _isPlayerInAttackRange;
         private PlayerInSightDetector _playerInSightDetector;
 
@@ -36,18 +40,23 @@ namespace BossFight.Boss
 
             _isPlayerInAttackRange = Physics.CheckSphere(transform.position, _attackRange, _playerLayer);
 
-            if (_isPlayerInAttackRange && _playerInSightDetector.IsPlayerInSight())
+            if (_isPlayerInAttackRange && _playerInSightDetector.IsPlayerInSight() && !_isOnAttackCooldown)
             {
-                if (_player != null)
-                    AttackPlayer();
+                _isOnAttackCooldown = true;
+                StartCoroutine(AttackPlayer());
             }
         }
 
-        private void AttackPlayer()
+        private IEnumerator AttackPlayer()
         {
             // Attack player, because your are in range (Do damage).
             DamageDealer.DoDamage(_player, 1);
             Debug.Log("Boss does damage to player");
+
+            yield return new WaitForSeconds(_timerBetweenAttacks);
+            Debug.Log("Boss next attack is after 3 sec!");
+
+            _isOnAttackCooldown = false;
         }
     }
 }

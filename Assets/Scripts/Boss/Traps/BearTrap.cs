@@ -48,7 +48,7 @@ namespace BossFight.Boss.Traps
             
             Destroy(canProjectile.gameObject);
             
-            Destroy(gameObject, 2f);
+            Destroy(gameObject, _stunDuration);
         }
         
         private IEnumerator StunPlayer(PlayerMovement player)
