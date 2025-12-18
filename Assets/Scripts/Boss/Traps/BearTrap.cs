@@ -19,11 +19,36 @@ namespace BossFight.Boss.Traps
             if (_isTriggered) 
                 return;
             
+            // Check if it's the player
             PlayerMovement player = other.GetComponent<PlayerMovement>();
             if (player != null)
             {
                 StartCoroutine(StunPlayer(player));
+                return;
             }
+            
+            // Check if it's a can projectile
+            CanProjectile canProjectile = other.GetComponent<CanProjectile>();
+            if (canProjectile != null)
+            {
+                TriggerTrapWithCan(canProjectile);
+            }
+        }
+        
+        private void TriggerTrapWithCan(CanProjectile canProjectile)
+        {
+            _isTriggered = true;
+            
+            if (_animator != null)
+            {
+                _animator.SetTrigger("Snap");
+            }
+            
+            Debug.Log("Bear trap triggered by can");
+            
+            Destroy(canProjectile.gameObject);
+            
+            Destroy(gameObject, _stunDuration);
         }
         
         private IEnumerator StunPlayer(PlayerMovement player)
