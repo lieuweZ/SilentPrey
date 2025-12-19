@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 5129698541086512158}
   - component: {fileID: 6550024273054601695}
   - component: {fileID: 4368331376688402610}
+  - component: {fileID: 5391227907412471060}
   m_Layer: 3
   m_Name: Boss
   m_TagString: Untagged
@@ -219,6 +220,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47a2bee2f929b144e8c79f154ba67ea2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!136 &5391227907412471060
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113008560630528639}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.7
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0.2}
 --- !u!1001 &4929265759639797019
 PrefabInstance:
   m_ObjectHideFlags: 0

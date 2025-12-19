@@ -52,6 +52,8 @@ namespace BossFight.Boss
         {
             if (_player != null)
                 _navMeshAgent.SetDestination(_player.transform.position);
+            if (_animator != null)
+                _animator.SetBool("InSight", true);
         }
     }
 }

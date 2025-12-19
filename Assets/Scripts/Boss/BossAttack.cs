@@ -25,11 +25,13 @@ namespace BossFight.Boss
         private bool _isOnAttackCooldown;
         private bool _isPlayerInAttackRange;
         private PlayerInSightDetector _playerInSightDetector;
+        private Animator _animator;
 
         // Awake is called when the script instance is being loaded
         private void Awake()
         {
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         // Update is called once per frame
@@ -49,7 +51,8 @@ namespace BossFight.Boss
 
         private IEnumerator AttackPlayer()
         {
-            // Attack player, because your are in range (Do damage).
+            _animator.SetBool("IsAttacking", true);
+            
             DamageDealer.DoDamage(_player, 1);
             Debug.Log("Boss does damage to player");
 
@@ -57,6 +60,7 @@ namespace BossFight.Boss
             Debug.Log("Boss next attack is after 3 sec!");
 
             _isOnAttackCooldown = false;
+            _animator.SetBool("IsAttacking", false);
         }
     }
 }
