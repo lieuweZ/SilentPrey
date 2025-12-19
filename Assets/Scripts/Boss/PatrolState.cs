@@ -1,3 +1,5 @@
+using BossFight.InputParser;
+using BossFight.Player;
 using BossFight.StateMachine;
 using System.Collections;
 using BossFight.HealthMap;
@@ -9,7 +11,8 @@ using UnityEditor;
 
 namespace BossFight.Boss
 {
-    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(Health))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(PlayerInSightDetector), typeof(CanLandingDetector))]
+    [RequireComponent(typeof(Health))]
     public class PatrolState : BaseState
     {
         [Header("Patrolling")]
@@ -43,9 +46,9 @@ namespace BossFight.Boss
         private int _phase3HPThreshold = 3;
 
         private NavMeshAgent _navMeshAgent;
-        private Animator _animator;
         private PlayerInSightDetector _playerInSightDetector;
         private Health _bossHealth;
+        private CanLandingDetector _canLandingDetector;
         private Vector3 _walkPoint;
         private bool _isWalkPointSet;
         private float _nextTurnAroundInterval;
@@ -60,7 +63,7 @@ namespace BossFight.Boss
             _navMeshAgent = GetComponent<NavMeshAgent>();
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
             _bossHealth = GetComponent<Health>();
-            _animator = GetComponentInChildren<Animator>();
+            _canLandingDetector = GetComponent<CanLandingDetector>();
 
             CalculateNewTurnAroundInterval();
             CalculateNewTrapPlacementInterval();
@@ -84,12 +87,21 @@ namespace BossFight.Boss
 
         private void CheckStateTransitions()
         {
-            if (!_playerInSightDetector.IsPlayerInSight())
+            // Check for player in sight first
+            if (_playerInSightDetector.IsPlayerInSight())
+            {
+                Debug.Log($"IsPlayerInSight: Detected playerSwitching to ChaseState.");
+                p_stateMachine.GoToState<ChaseState>();
                 return;
-            
-            _animator.SetBool("InSight", true);
+            }
 
-            p_stateMachine.GoToState<ChaseState>();
+            // Check for landed cans
+            if (_canLandingDetector.TryDetectLandedCan(out Vector3 landingPosition))
+            {
+                Debug.Log($"PatrolState: Detected landed can at {landingPosition}. Switching to CanState.");
+                p_stateMachine.GoToState<InvestigateCanState>();
+                return;
+            }
         }
 
         private void Patrolling()
@@ -132,6 +144,7 @@ namespace BossFight.Boss
                 }
             }
         }
+
 
         private void CheckTurnAround()
         {
