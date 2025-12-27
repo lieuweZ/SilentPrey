@@ -2,7 +2,7 @@
 
 **Titel van de game: Silent Prey**
 
-**Teamnaam:** Sneaky Goblins
+**Teamnaam:** Sneaky Studios
 
 **Teamleden/Rollen:** Lieuwe, Lucas, Julius en Milo
 
