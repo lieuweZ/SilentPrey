@@ -1,4 +1,13 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Styles/Button.uss?fileID=7433441132597879392&amp;guid=73a337e743b558841b1633d0a3cfc125&amp;type=3#Button" />
-    <ui:VisualElement style="flex-grow: 1;" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; align-items: center; justify-content: center; padding-top: 5%; align-self: auto; padding-bottom: 0; width: auto;">
+        <ui:VisualElement name="HelpElement" style="flex-grow: 0; background-size: 100% 100%; width: 40%; flex-direction: row; height: 20%; -unity-background-scale-mode: scale-to-fit; justify-content: center;">
+            <ui:VisualElement name="KeyboardImage" style="background-image: url(&quot;project://database/Assets/Sprites/Keyboard/WASD_Keys.png?fileID=2800000&amp;guid=636d7654a91273c459ec8394cb53f469&amp;type=3#WASD_Keys&quot;); margin-right: 3%; height: 100%; flex-wrap: wrap-reverse; width: 25%; background-size: 100% 100%; scale: 1 1; -unity-background-scale-mode: scale-to-fit;" />
+            <ui:Label text="Press WASD keys to move" style="justify-content: flex-start; align-items: auto; align-self: center; color: rgb(255, 255, 255); font-size: 25%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="HelpElement" style="flex-grow: 0; background-size: 100% 100%; width: 40%; flex-direction: row; height: 10%; justify-content: center;">
+            <ui:VisualElement name="KeyboardImage" style="background-image: url(&quot;project://database/Assets/Sprites/Keyboard/key-c.png?fileID=2800000&amp;guid=a0ac8af47ebd90b46a2c42abcd8efb22&amp;type=3#key-c&quot;); margin-right: 0; height: 100%; flex-wrap: wrap-reverse; width: 12%; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit;" />
+            <ui:Label text="Press C to crouch" style="justify-content: flex-start; align-items: auto; align-self: center; color: rgb(255, 255, 255); font-size: 25%;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>
