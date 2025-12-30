@@ -42,19 +42,6 @@ namespace BossFight.Managers
             winPanel.SetActive(false);
             pausePanel.SetActive(false);
             Time.timeScale = 1f;
-
-            // Find player and boss health components
-            GameObject playerObj = GameObject.Find("Player");
-            if (playerObj != null)
-            {
-                _playerHealth = playerObj.GetComponent<Health>();
-            }
-
-            GameObject bossObj = GameObject.Find("Boss");
-            if (bossObj != null)
-            {
-                _bossHealth = bossObj.GetComponent<Health>();
-            }
         }
         private void OnEnable()
         {
@@ -129,6 +116,7 @@ namespace BossFight.Managers
         /*Activate win or Loss screen*/
         public void ShowWin()
         {
+            _isPaused = true;
             pausePanel.SetActive(false);
             winPanel.SetActive(true);
             Time.timeScale = 0f;
@@ -137,6 +125,7 @@ namespace BossFight.Managers
 
         public void ShowGameOver()
         {
+            _isPaused = true;
             pausePanel.SetActive(false);
             gameOverPanel.SetActive(true);
             Time.timeScale = 0f;

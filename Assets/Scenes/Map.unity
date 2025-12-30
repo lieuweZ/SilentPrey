@@ -16861,6 +16861,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2388653200229750400, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
+      propertyPath: _bossHealth
+      value: 
+      objectReference: {fileID: 912368570}
+    - target: {fileID: 2388653200229750400, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
+      propertyPath: _playerHealth
+      value: 
+      objectReference: {fileID: 849894510}
     - target: {fileID: 2790739656088179920, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
       propertyPath: m_IsActive
       value: 0

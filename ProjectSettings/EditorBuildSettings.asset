@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ScreenTesting.unity
     guid: 7a612214ad9bde54e8331354dac6eb6c
+  - enabled: 1
+    path: Assets/Scenes/Map.unity
+    guid: a2f130cea37508f49b263e40c34d5ac3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
