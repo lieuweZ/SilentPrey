@@ -55,7 +55,9 @@ namespace BossFight.Managers
             {
                 _bossHealth = bossObj.GetComponent<Health>();
             }
-
+        }
+        private void OnEnable()
+        {
             // Subscribe to death events
             if (_playerHealth != null)
                 _playerHealth.OnDeath += OnPlayerDeath;
@@ -64,7 +66,7 @@ namespace BossFight.Managers
                 _bossHealth.OnDeath += OnBossDeath;
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             // Unsubscribe
             if (_playerHealth != null)
@@ -94,7 +96,7 @@ namespace BossFight.Managers
             }
         }
 
-         public void CanTogglePause()
+        public void CanTogglePause()
         {
             // Prevent pausing when the game has ended
             if (winPanel.activeSelf || gameOverPanel.activeSelf)
@@ -124,7 +126,7 @@ namespace BossFight.Managers
             cursorLocker.SetCursorSwitch(false);
             Debug.Log("The game is running");
         }
-
+        /*Activate win or Loss screen*/
         public void ShowWin()
         {
             pausePanel.SetActive(false);
@@ -140,7 +142,7 @@ namespace BossFight.Managers
             Time.timeScale = 0f;
             cursorLocker.SetCursorSwitch(true);
         }
-
+        /*Buttons for loss- and winscreen*/
         public void RestartGame()
         {
             _isPaused = false;
