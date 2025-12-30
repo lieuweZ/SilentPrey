@@ -21,7 +21,7 @@ namespace BossFight.Boss
         [Tooltip("Range in which te boss will notice the player and start chasing")]
 
         [SerializeField]
-        private LayerMask _playerLayer, _obstacleMask;
+        private LayerMask _detectionMask;
 
         public bool IsPlayerInSight()
         {
@@ -44,7 +44,7 @@ namespace BossFight.Boss
                 return false;
 
             // Check if nothing is between bossview and player (transfrom.position)
-            if (Physics.Raycast(transform.position + _lookFromEye, dirToPlayer, out RaycastHit hitInfo, _viewDist, _obstacleMask))
+            if (Physics.Raycast(transform.position + _lookFromEye, dirToPlayer, out RaycastHit hitInfo, _viewDist, _detectionMask))
             {
                 if (hitInfo.transform != _player)
                     return false;
