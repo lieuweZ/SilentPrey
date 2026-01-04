@@ -7,15 +7,14 @@ namespace BossFight.UI.Menus
     [RequireComponent(typeof(UIDocument))]
     public class BackButton : MonoBehaviour
     {
+        public Action OnBackButtonPressed;
+
         private UIDocument _UIDocument;
         private Button _backButton;
-
-        public Action OnBackButtonPressed;
 
         private void Awake()
         {
             _UIDocument = GetComponent<UIDocument>();
-            
         }
 
         private void OnEnable()
