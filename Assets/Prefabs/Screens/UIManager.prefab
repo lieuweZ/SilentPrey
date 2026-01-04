@@ -753,6 +753,7 @@ MonoBehaviour:
   _bossHealth: {fileID: 0}
   cursorLocker: {fileID: 5911891353110908604, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
   _helpButton: {fileID: 8652712003657039393}
+  _backButtonComponent: {fileID: 2728439186944284115}
 --- !u!1 &3370725150628109750
 GameObject:
   m_ObjectHideFlags: 0
@@ -2536,6 +2537,7 @@ GameObject:
   m_Component:
   - component: {fileID: 53073855193414834}
   - component: {fileID: 7378492176978322589}
+  - component: {fileID: 2728439186944284115}
   m_Layer: 5
   m_Name: HelpMenu
   m_TagString: Untagged
@@ -2577,6 +2579,18 @@ MonoBehaviour:
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
   m_WorldSpaceHeight: 1080
+--- !u!114 &2728439186944284115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010368504396878035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a6d4a22db331d146a601abcaf6ef354, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8284057746710865040
 GameObject:
   m_ObjectHideFlags: 0

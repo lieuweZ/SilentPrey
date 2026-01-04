@@ -1,8 +1,8 @@
 using BossFight.Camera;
 using UnityEngine;
 using BossFight.HealthMap;
+using BossFight.UI.Menus;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 namespace BossFight.Managers
 {
@@ -25,12 +25,13 @@ namespace BossFight.Managers
         public CursorLocker cursorLocker;
 
         [SerializeField]
-        private UnityEngine.UI.Button _helpButton;
+        private Button _helpButton;
+
+        [SerializeField]
+        private BackButton _backButtonComponent;
 
         // Bool to check if the game is paused already
         private bool _isPaused = false;
-
-        private UnityEngine.UIElements.Button _backButton;
 
         public static UIManager Instance;
 
@@ -43,9 +44,6 @@ namespace BossFight.Managers
             }
 
             Instance = this;
-
-            UIDocument helpMenuUIDocument = _helpPanel.GetComponent<UIDocument>();
-            _backButton = helpMenuUIDocument.rootVisualElement.Q<UnityEngine.UIElements.Button>("BackButton");
         }
 
         void Start()
@@ -60,7 +58,7 @@ namespace BossFight.Managers
         private void OnEnable()
         {
             _helpButton.onClick.AddListener(ShowHelpMenu);
-            _backButton.clicked += BackButtonClicked;
+            _backButtonComponent.OnBackButtonPressed += BackButtonClicked;
 
             // Subscribe to death events
             if (_playerHealth != null)
@@ -73,7 +71,7 @@ namespace BossFight.Managers
         private void OnDisable()
         {
             _helpButton.onClick.RemoveListener(ShowHelpMenu);
-            _backButton.clicked -= BackButtonClicked;
+            _backButtonComponent.OnBackButtonPressed -= BackButtonClicked;
 
             // Unsubscribe
             if (_playerHealth != null)

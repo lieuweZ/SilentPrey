@@ -20,7 +20,7 @@
             <ui:VisualElement name="KeyboardImage" style="background-image: url(&quot;project://database/Assets/Sprites/Keyboard/S_MouseLeft.png?fileID=2800000&amp;guid=149da3292aee21f4dbc67265c3c9ebe8&amp;type=3#S_MouseLeft&quot;); margin-right: 0; height: 100%; flex-wrap: wrap-reverse; width: 12%; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit;" />
             <ui:Label text="Press the left mouse button to attack" style="justify-content: flex-start; align-items: auto; align-self: center; color: rgb(255, 255, 255); font-size: 25%;" />
         </ui:VisualElement>
-        <ui:VisualElement name="HelpElement" style="flex-grow: 0; background-size: 100% 100%; width: 40%; flex-direction: row; height: 10%; justify-content: center;">
+        <ui:VisualElement name="HelpElement" style="flex-grow: 0; background-size: 100% 100%; width: 765px; flex-direction: row; height: 10%; justify-content: center;">
             <ui:VisualElement name="KeyboardImage" style="background-image: url(&quot;project://database/Assets/Sprites/Keyboard/S_MouseRight.png?fileID=2800000&amp;guid=f56f96e2c376f954ba8bed0889f7c840&amp;type=3#S_MouseRight&quot;); margin-right: 0; height: 100%; flex-wrap: wrap-reverse; width: 12%; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit;" />
             <ui:Label text="Press the right mouse button to throw a can" style="justify-content: flex-start; align-items: auto; align-self: center; color: rgb(255, 255, 255); font-size: 25%;" />
         </ui:VisualElement>
