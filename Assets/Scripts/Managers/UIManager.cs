@@ -1,6 +1,8 @@
 using BossFight.Camera;
 using UnityEngine;
 using BossFight.HealthMap;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace BossFight.Managers
 {
@@ -11,6 +13,9 @@ namespace BossFight.Managers
         public GameObject pausePanel;
         public GameObject winPanel;
 
+        [SerializeField]
+        private GameObject _helpPanel;
+
         [Header("Health references")]
         [SerializeField]
         private Health _playerHealth;
@@ -19,8 +24,13 @@ namespace BossFight.Managers
         [Header("Cursor")]
         public CursorLocker cursorLocker;
 
+        [SerializeField]
+        private UnityEngine.UI.Button _helpButton;
+
         // Bool to check if the game is paused already
         private bool _isPaused = false;
+
+        private UnityEngine.UIElements.Button _backButton;
 
         public static UIManager Instance;
 
@@ -33,6 +43,9 @@ namespace BossFight.Managers
             }
 
             Instance = this;
+
+            UIDocument helpMenuUIDocument = _helpPanel.GetComponent<UIDocument>();
+            _backButton = helpMenuUIDocument.rootVisualElement.Q<UnityEngine.UIElements.Button>("BackButton");
         }
 
         void Start()
@@ -41,10 +54,14 @@ namespace BossFight.Managers
             gameOverPanel.SetActive(false);
             winPanel.SetActive(false);
             pausePanel.SetActive(false);
+            _helpPanel.SetActive(false);
             Time.timeScale = 1f;
         }
         private void OnEnable()
         {
+            _helpButton.onClick.AddListener(ShowHelpMenu);
+            _backButton.clicked += BackButtonClicked;
+
             // Subscribe to death events
             if (_playerHealth != null)
                 _playerHealth.OnDeath += OnPlayerDeath;
@@ -55,6 +72,9 @@ namespace BossFight.Managers
 
         private void OnDisable()
         {
+            _helpButton.onClick.RemoveListener(ShowHelpMenu);
+            _backButton.clicked -= BackButtonClicked;
+
             // Unsubscribe
             if (_playerHealth != null)
                 _playerHealth.OnDeath -= OnPlayerDeath;
@@ -108,11 +128,25 @@ namespace BossFight.Managers
         public void ResumeGame()
         {
             _isPaused = false;
+            _helpPanel.SetActive(false);
             pausePanel.SetActive(false);
             Time.timeScale = 1f;
             cursorLocker.SetCursorSwitch(false);
             Debug.Log("The game is running");
         }
+
+        private void ShowHelpMenu()
+        {
+            pausePanel.SetActive(false);
+            _helpPanel.SetActive(true);
+        }
+
+        private void BackButtonClicked()
+        {
+            _helpPanel.SetActive(false);
+            pausePanel.SetActive(true);
+        }
+
         /*Activate win or Loss screen*/
         public void ShowWin()
         {

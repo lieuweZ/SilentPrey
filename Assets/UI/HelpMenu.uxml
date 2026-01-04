@@ -24,6 +24,6 @@
             <ui:VisualElement name="KeyboardImage" style="background-image: url(&quot;project://database/Assets/Sprites/Keyboard/S_MouseRight.png?fileID=2800000&amp;guid=f56f96e2c376f954ba8bed0889f7c840&amp;type=3#S_MouseRight&quot;); margin-right: 0; height: 100%; flex-wrap: wrap-reverse; width: 12%; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit;" />
             <ui:Label text="Press the right mouse button to throw a can" style="justify-content: flex-start; align-items: auto; align-self: center; color: rgb(255, 255, 255); font-size: 25%;" />
         </ui:VisualElement>
-        <ui:Button text="Back" name="BackButton" style="width: 14%; height: 7%; margin-top: 32px;" />
+        <ui:Button text="Back" name="BackButton" style="width: 14%; height: 7%; margin-top: 32px; background-color: rgb(64, 64, 64); color: rgb(255, 255, 255); font-size: 22px;" />
     </ui:VisualElement>
 </ui:UXML>
