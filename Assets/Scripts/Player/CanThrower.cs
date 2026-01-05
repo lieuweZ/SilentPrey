@@ -7,6 +7,7 @@ namespace BossFight.Player
 {
     [RequireComponent(typeof(PlayerInputParser))]
     [RequireComponent(typeof(CanInventory))]
+    [RequireComponent(typeof(ThrowTrajectoryVisualizer))]
     public class CanThrower : MonoBehaviour
     {
         [SerializeField]
@@ -58,6 +59,7 @@ namespace BossFight.Player
             if (_playerCamera == null)
                 _playerCamera = UnityCamera.main;
 
+            // Will always find it because [RequireComponent] ensures it exists
             if (_trajectoryVisualizer == null)
                 _trajectoryVisualizer = GetComponent<ThrowTrajectoryVisualizer>();
         }
