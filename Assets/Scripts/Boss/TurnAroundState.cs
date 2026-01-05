@@ -11,20 +11,25 @@ namespace BossFight.Boss
         private float _turnDuration = 1f;
 
         [SerializeField]
-        private float _turnAroundAnimationTime = 1f;
+        private float _turnAroundAnimationTime = 3f;
 
         private PlayerInSightDetector _playerInSightDetector;
         private Coroutine _turnAroundCoroutine;
+        private Animator _animator;
 
         private protected override void Awake()
         {
             base.Awake();
 
             _playerInSightDetector = GetComponent<PlayerInSightDetector>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         public override IEnumerator OnStateEnter()
         {
+            if (_animator != null)
+                _animator.SetBool("IsTurnAround", true);
+            
             _turnAroundCoroutine = StartCoroutine(FullTurnAround());
 
             return base.OnStateEnter();
@@ -32,6 +37,9 @@ namespace BossFight.Boss
 
         public override IEnumerator OnStateExit()
         {
+            if (_animator != null)
+                _animator.SetBool("IsTurnAround", false);
+            
             StopCoroutine(_turnAroundCoroutine);
 
             return base.OnStateExit();
