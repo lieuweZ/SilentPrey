@@ -28,11 +28,22 @@ namespace BossFight.Player
         [SerializeField]
         private float _maxChargeTime = 2f;
 
+        [Header("Trajectory Visualization")]
+        [SerializeField]
+        private ThrowTrajectoryVisualizer _trajectoryVisualizer;
+
+        [SerializeField]
+        private Vector3 _trajectoryOffset = new Vector3(0.5f, -0.2f, 0f);
+
         private PlayerInputParser _input;
         private CanInventory _canInventory;
         private float _chargeStartTime;
         private bool _isAiming;
         private float _currentCharge;
+
+        public bool IsAiming => _isAiming;
+        public float CurrentCharge => _currentCharge;
+        public float CurrentThrowForce => Mathf.Lerp(_minThrowForce, _maxThrowForce, _currentCharge);
 
         private void Awake()
         {
@@ -43,6 +54,9 @@ namespace BossFight.Player
             if (_playerCamera == null)
                 _playerCamera = UnityCamera.main;
 
+            // Auto-find trajectory visualizer if not assigned
+            if (_trajectoryVisualizer == null)
+                _trajectoryVisualizer = GetComponent<ThrowTrajectoryVisualizer>();
         }
 
         private void OnEnable()
@@ -60,7 +74,10 @@ namespace BossFight.Player
         private void Update()
         {
             if (_isAiming)
+            {
                 UpdateCharge();
+                UpdateTrajectoryVisualization();
+            }
         }
 
         private void StartAiming()
@@ -70,6 +87,10 @@ namespace BossFight.Player
             {
                 _isAiming = true;
                 _chargeStartTime = Time.time;
+
+                // Show trajectory
+                if (_trajectoryVisualizer != null)
+                    _trajectoryVisualizer.ShowTrajectory();
             }
         }
 
@@ -77,6 +98,21 @@ namespace BossFight.Player
         {
             float chargeTime = Time.time - _chargeStartTime;
             _currentCharge = Mathf.Clamp01(chargeTime / _maxChargeTime);
+        }
+
+        private void UpdateTrajectoryVisualization()
+        {
+            if (_trajectoryVisualizer != null)
+            {
+                // Calculate start position with right offset
+                Vector3 rightOffset = _playerCamera.transform.right * _trajectoryOffset.x;
+                Vector3 upOffset = _playerCamera.transform.up * _trajectoryOffset.y;
+                Vector3 forwardOffset = _playerCamera.transform.forward * _trajectoryOffset.z;
+
+                Vector3 startPosition = _throwPoint.position + rightOffset + upOffset + forwardOffset + _playerCamera.transform.forward * 1f;
+                Vector3 throwVelocity = CalculateThrowVelocity();
+                _trajectoryVisualizer.UpdateTrajectory(startPosition, throwVelocity);
+            }
         }
 
         private Vector3 CalculateThrowVelocity()
@@ -93,6 +129,10 @@ namespace BossFight.Player
 
             _isAiming = false;
             _canInventory.RemoveCan();
+
+            // Hide trajectory
+            if (_trajectoryVisualizer != null)
+                _trajectoryVisualizer.HideTrajectory();
 
             // Spawn and throw the can
             Vector3 spawnPosition = _throwPoint.position + _playerCamera.transform.forward * 1f;
