@@ -5253,6 +5253,34 @@ PrefabInstance:
       propertyPath: _canInventory
       value: 
       objectReference: {fileID: 849894513}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.76862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.76862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.76862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4291085508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1502115025552316621, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
+      propertyPath: _canInventory
+      value: 
+      objectReference: {fileID: 849894513}
     - target: {fileID: 3743420360418130513, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: m_Name
       value: Canvas

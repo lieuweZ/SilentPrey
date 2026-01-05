@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace BossFight.Player
@@ -43,6 +44,11 @@ namespace BossFight.Player
         private bool _hasBeenInvestigated;
         private float _throwTime;
         private bool _canBePickedUp;
+
+        private bool _isAiming;
+        private Vector3 _lastPredictedLandingPoint;
+        private bool _hasValidLandingPoint;
+        private int _maxDots = 10;
 
         public bool HasLanded => _hasCollided && !_hasBeenInvestigated;
         public Vector3 LandingPosition => _landingPosition;
@@ -95,7 +101,7 @@ namespace BossFight.Player
 
             // Add some random spin for realism
             _rigidbody.angularVelocity = UnityEngine.Random.insideUnitSphere * 5f;
-            
+
             // Reset all flags when can is thrown 
             _hasBeenInvestigated = false;
             _hasCollided = false;
