@@ -1024,7 +1024,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 535200156271375890, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
-      value: 
+      value:
       objectReference: {fileID: 849894498}
     - target: {fileID: 3113008560630528639, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: m_Name
@@ -1072,11 +1072,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6611792477739560606, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
-      value: 
+      value:
       objectReference: {fileID: 849894508}
     - target: {fileID: 7246001820508448521, guid: 184c3ef8a787bc344a5b9ef370a2800a, type: 3}
       propertyPath: _player
-      value: 
+      value:
       objectReference: {fileID: 849894498}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5275,7 +5275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1502115025552316621, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: _canInventory
-      value: 
+      value:
       objectReference: {fileID: 849894513}
     - target: {fileID: 3743420360418130513, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: m_Name
@@ -5291,15 +5291,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5622492926253760275, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: _health
-      value: 
+      value:
       objectReference: {fileID: 849894510}
     - target: {fileID: 5777375954015977676, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: _health
-      value: 
+      value:
       objectReference: {fileID: 912368570}
     - target: {fileID: 5848385669209640340, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: _stamina
-      value: 
+      value:
       objectReference: {fileID: 849894511}
     - target: {fileID: 7275429352014148321, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7271,8 +7271,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
@@ -7650,8 +7650,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   ShowDebugText: 0
   ShowCameraFrustum: 1
   IgnoreTimeScale: 0
@@ -7682,8 +7682,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -10663,13 +10663,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -1951576620398532564, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
-      propertyPath: _playerAudio
-      value: 
-      objectReference: {fileID: 849894514}
     - target: {fileID: 1589337668771378734, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: _cinemachineCamera
-      value: 
+      value:
       objectReference: {fileID: 1204340685}
     - target: {fileID: 2300283999336520088, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10711,6 +10707,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _canThrower
+      value:
+      objectReference: {fileID: 849894516}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _trajectoryDotPrefab
+      value:
+      objectReference: {fileID: 3147828266833278038, guid: 4d2090b4dae6e424088eed66f7a6473d, type: 3}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _collisionMask.m_Bits
+      value: 3839
+      objectReference: {fileID: 0}
     - target: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -10742,8 +10750,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &849894511 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5321438497307043725, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
@@ -10753,8 +10761,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b6d88688ab5d4748a4d4d3870d5534a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &849894513 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6373656914531813564, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
@@ -10764,105 +10772,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f6208940fd172b41bf2e08f72f45b5e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!82 &849894514
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &849894516 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1281523410756555083, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  m_PrefabInstance: {fileID: 849894497}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 849894498}
   m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3670c5ed2e12be4d841b878dec6e59c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1001 &851181027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11512,8 +11434,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6777903185cdac14aa984d7e4f3e1b2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1001 &929740806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11844,8 +11766,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_SerializedVersion: 0
   m_AgentTypeID: 0
   m_CollectObjects: 0
@@ -14886,8 +14808,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1001 &1209027536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19450,11 +19372,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2388653200229750400, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
       propertyPath: _bossHealth
-      value: 
+      value:
       objectReference: {fileID: 912368570}
     - target: {fileID: 2388653200229750400, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
       propertyPath: _playerHealth
-      value: 
+      value:
       objectReference: {fileID: 849894510}
     - target: {fileID: 2880104027287756532, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
       propertyPath: m_Name
