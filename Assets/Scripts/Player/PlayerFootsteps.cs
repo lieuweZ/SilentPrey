@@ -67,11 +67,11 @@ namespace BossFight.Player
             _playerAudio.clip = _walkClip;
             _playerAudio.pitch = UnityEngine.Random.Range(0.90f, 1.20f);
             _playerAudio.volume = UnityEngine.Random.Range(1f, 1.5f);
+            // Audio sound will start at 0.2 sec.
             _playerAudio.time = 0.2f;
             _playerAudio.Play();
-            Debug.Log("Playing walk clip: " + _walkClip);
             OnPlayerFootstepNoise?.Invoke(transform.position, _walkingSoundRange);
-            Debug.Log($"Walk sound Range: {_walkingSoundRange}");
+
         }
 
         private void PlayRunningSound()
@@ -81,12 +81,10 @@ namespace BossFight.Player
             _playerAudio.clip = _runClip;
             _playerAudio.pitch = UnityEngine.Random.Range(0.5f, 0.8f);
             _playerAudio.volume = UnityEngine.Random.Range(0.35f, 0.5f);
+            // Audio sound will start at 0.7 sec.
             _playerAudio.time = 0.7f;
             _playerAudio.Play();
-            Debug.Log("Playing walk clip: " + _runClip);
             OnPlayerFootstepNoise?.Invoke(transform.position, _runningSoundRange);
-            Debug.Log($" run sound Range: {_runningSoundRange}");
         }
     }
 }
-
