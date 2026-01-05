@@ -40,9 +40,7 @@ namespace BossFight.Player
         private Vector3 _lastPredictedLandingPoint;
         private bool _hasValidLandingPoint;
 
-        // Physics simulation parameters (should match CanProjectile)
         private const float GRAVITY = -9.81f;
-        private const float CAN_MASS = 0.5f;
         private const float CAN_DRAG = 0.1f;
 
         public bool IsAiming
@@ -55,9 +53,7 @@ namespace BossFight.Player
             }
         }
 
-        /// <summary>
-        /// Gets the predicted landing point of the trajectory. Returns true if a valid landing point exists.
-        /// </summary>
+
         public bool TryGetPredictedLandingPoint(out Vector3 landingPoint)
         {
             landingPoint = _lastPredictedLandingPoint;
