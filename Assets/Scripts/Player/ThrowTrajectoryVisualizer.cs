@@ -62,7 +62,6 @@ namespace BossFight.Player
 
         private void Awake()
         {
-            // Auto-find CanThrower if not assigned
             if (_canThrower == null)
                 _canThrower = GetComponent<CanThrower>();
 
@@ -123,13 +122,11 @@ namespace BossFight.Player
 
             Vector3[] points = CalculateTrajectoryPoints(startPosition, initialVelocity, out Vector3 landingPoint, out bool didHit);
 
-            // Sample points with spacing for dotted effect
             List<Vector3> dottedPoints = SamplePointsWithSpacing(points);
 
             // Update dot positions
             UpdateDotPositions(dottedPoints);
 
-            // Store landing point for public API
             _lastPredictedLandingPoint = landingPoint;
             _hasValidLandingPoint = didHit;
         }
@@ -144,7 +141,7 @@ namespace BossFight.Player
             float distanceTraveled = 0f;
             float nextDotDistance = 0f;
 
-            sampledPoints.Add(points[0]); // Always add first point
+            sampledPoints.Add(points[0]);
 
             for (int i = 1; i < points.Length; i++)
             {
@@ -212,7 +209,7 @@ namespace BossFight.Player
 
                 if (distance > 0.001f)
                 {
-                    // Raycast to check for obstacles (including walls on Weapons layer)
+                    // Raycast to check for obstacles
                     if (Physics.Raycast(currentPosition, direction.normalized, out RaycastHit hit, distance, _collisionMask))
                     {
                         // Hit something! Stop trajectory here
@@ -228,7 +225,6 @@ namespace BossFight.Player
                 points.Add(currentPosition);
                 timeElapsed += _timeStep;
 
-                // Safety check: don't create infinite loops
                 if (points.Count > 500)
                     break;
             }

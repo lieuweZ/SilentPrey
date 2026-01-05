@@ -55,11 +55,9 @@ namespace BossFight.Player
             _input = GetComponent<PlayerInputParser>();
             _canInventory = GetComponent<CanInventory>();
 
-            // Auto-assign camera if not set
             if (_playerCamera == null)
                 _playerCamera = UnityCamera.main;
 
-            // Auto-find trajectory visualizer if not assigned
             if (_trajectoryVisualizer == null)
                 _trajectoryVisualizer = GetComponent<ThrowTrajectoryVisualizer>();
         }
@@ -117,18 +115,16 @@ namespace BossFight.Player
 
         /// <summary>
         /// Calculates a safe spawn position for the can.
-        /// Uses right-side offset when clear, falls back to center if wall detected.
         /// Uses CAMERA position as base so it automatically updates when crouching.
         /// </summary>
         private Vector3 CalculateSafeSpawnPosition()
         {
-            // Use camera position as base - this updates automatically when crouching!
+            // Use camera position this updates when crouching
             Vector3 cameraPos = _playerCamera.transform.position;
             
-            // Calculate center fallback position (from camera)
             Vector3 centerPosition = cameraPos + _playerCamera.transform.forward * 1f;
 
-            // Calculate desired offset position (to the right) from camera
+            // Calculate  offset position (to the right) from camera
             Vector3 rightOffset = _playerCamera.transform.right * _trajectoryOffset.x;
             Vector3 upOffset = _playerCamera.transform.up * _trajectoryOffset.y;
             Vector3 forwardOffset = _playerCamera.transform.forward * _trajectoryOffset.z;
@@ -138,18 +134,15 @@ namespace BossFight.Player
             Vector3 checkDirection = offsetPosition - cameraPos;
             float checkDistance = checkDirection.magnitude;
 
-            // If offset is very small, just use it
             if (checkDistance < 0.01f)
                 return offsetPosition;
 
             // Raycast to detect walls
             if (Physics.Raycast(cameraPos, checkDirection.normalized, out RaycastHit hit, checkDistance, _wallCheckMask))
             {
-                // Wall detected! Use safe center position to prevent glitching
                 return centerPosition;
             }
 
-            // No wall, safe to use offset position (shoots from right side)
             return offsetPosition;
         }
 
@@ -172,7 +165,6 @@ namespace BossFight.Player
             if (_trajectoryVisualizer != null)
                 _trajectoryVisualizer.HideTrajectory();
 
-            // Spawn and throw the can using the same safe position
             Vector3 spawnPosition = CalculateSafeSpawnPosition();
             GameObject canObject = Instantiate(_canPrefab, spawnPosition, Quaternion.identity);
             CanProjectile canProjectile = canObject.GetComponent<CanProjectile>();
