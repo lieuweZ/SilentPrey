@@ -199,12 +199,10 @@ namespace BossFight.Player
 
             float timeElapsed = 0f;
 
-            // Add starting point
             points.Add(currentPosition);
 
             while (timeElapsed < _maxTrajectoryTime)
             {
-                // Simulate physics step
                 currentVelocity = SimulateVelocityStep(currentVelocity, _timeStep);
                 Vector3 nextPosition = currentPosition + currentVelocity * _timeStep;
 
@@ -240,11 +238,9 @@ namespace BossFight.Player
 
         private Vector3 SimulateVelocityStep(Vector3 velocity, float deltaTime)
         {
-            // Apply gravity
             Vector3 gravityForce = Vector3.up * GRAVITY;
             velocity += gravityForce * deltaTime;
 
-            // Apply drag (simplified air resistance)
             velocity *= (1f - CAN_DRAG * deltaTime);
 
             return velocity;
@@ -262,3 +258,4 @@ namespace BossFight.Player
         }
     }
 }
+    
