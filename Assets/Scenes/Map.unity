@@ -5249,10 +5249,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1502115025552316621, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
-      propertyPath: _canInventory
-      value: 
-      objectReference: {fileID: 849894513}
     - target: {fileID: 657550080027576490, guid: def72528fda0e45bbb41a5ead0d5145e, type: 3}
       propertyPath: m_fontSize
       value: 24
@@ -10711,6 +10707,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _canThrower
+      value: 
+      objectReference: {fileID: 849894516}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _trajectoryDotPrefab
+      value: 
+      objectReference: {fileID: 3147828266833278038, guid: 4d2090b4dae6e424088eed66f7a6473d, type: 3}
+    - target: {fileID: 3799534153891859718, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+      propertyPath: _collisionMask.m_Bits
+      value: 3839
+      objectReference: {fileID: 0}
     - target: {fileID: 6802372627743937626, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -10761,6 +10769,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f6208940fd172b41bf2e08f72f45b5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &849894516 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1281523410756555083, guid: 72944ff88321ca64d8da71dbf1a92a4c, type: 3}
+  m_PrefabInstance: {fileID: 849894497}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849894498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3670c5ed2e12be4d841b878dec6e59c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &851181027

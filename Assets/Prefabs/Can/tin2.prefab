@@ -152,5 +152,6 @@ MonoBehaviour:
   _playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  _impactSound: {fileID: 0}
+  _pickupDelay: 0.5
+  _impactSound: {fileID: 8300000, guid: de04e74f6cb77d9448382465486e9b5d, type: 3}
   _minImpactVelocity: 2
