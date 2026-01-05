@@ -11,6 +11,7 @@ namespace BossFight.Player
 
         [Header("Trajectory Settings")]
         [SerializeField]
+        [Tooltip("Number of dots to display along the trajectory")]
         private int _maxDots = 25;
 
         [SerializeField]
@@ -21,13 +22,12 @@ namespace BossFight.Player
 
         [Header("Visual Settings - Dotted Line")]
         [SerializeField]
-        private float _dotSize = 0.1f;
+        [Tooltip("Prefab for trajectory dots (REQUIRED - assign a sphere with material)")]
+        private GameObject _trajectoryDotPrefab;
 
         [SerializeField]
+        [Tooltip("Distance between dots")]
         private float _dotSpacing = 0.3f;
-
-        [SerializeField]
-        private Color _dotColor = Color.white;
 
         [Header("Collision Detection")]
         [SerializeField]
@@ -53,7 +53,6 @@ namespace BossFight.Player
             }
         }
 
-
         public bool TryGetPredictedLandingPoint(out Vector3 landingPoint)
         {
             landingPoint = _lastPredictedLandingPoint;
@@ -64,6 +63,14 @@ namespace BossFight.Player
         {
             if (_canThrower == null)
                 _canThrower = GetComponent<CanThrower>();
+
+            // Validate prefab is assigned
+            if (_trajectoryDotPrefab == null)
+            {
+                Debug.LogError("ThrowTrajectoryVisualizer: Trajectory Dot Prefab is not assigned! Please assign a prefab in the Inspector.");
+                enabled = false;
+                return;
+            }
 
             // Create container for dots
             CreateDotsContainer();
@@ -84,21 +91,15 @@ namespace BossFight.Player
         {
             for (int i = 0; i < _maxDots; i++)
             {
-                GameObject dot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                dot.transform.localScale = Vector3.one * _dotSize;
-                dot.transform.SetParent(_dotsContainer.transform);
+                // Instantiate the prefab
+                GameObject dot = Instantiate(_trajectoryDotPrefab, _dotsContainer.transform);
+                dot.name = $"TrajectoryDot_{i}";
 
-                // Remove collider from dots
-                Collider collider = dot.GetComponent<Collider>();
-                if (collider != null)
-                    Destroy(collider);
-
-                // Set white color
-                Renderer renderer = dot.GetComponent<Renderer>();
-                if (renderer != null)
+                // Remove any colliders (we don't want dots to collide with anything)
+                Collider[] colliders = dot.GetComponents<Collider>();
+                foreach (Collider collider in colliders)
                 {
-                    renderer.material = new Material(Shader.Find("Unlit/Color"));
-                    renderer.material.color = _dotColor;
+                    Destroy(collider);
                 }
 
                 dot.SetActive(false);
@@ -254,4 +255,3 @@ namespace BossFight.Player
         }
     }
 }
-    
