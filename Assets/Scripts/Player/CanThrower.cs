@@ -118,20 +118,24 @@ namespace BossFight.Player
         /// <summary>
         /// Calculates a safe spawn position for the can.
         /// Uses right-side offset when clear, falls back to center if wall detected.
+        /// Uses CAMERA position as base so it automatically updates when crouching.
         /// </summary>
         private Vector3 CalculateSafeSpawnPosition()
         {
-            // Calculate center fallback position
-            Vector3 centerPosition = _throwPoint.position + _playerCamera.transform.forward * 1f;
+            // Use camera position as base - this updates automatically when crouching!
+            Vector3 cameraPos = _playerCamera.transform.position;
+            
+            // Calculate center fallback position (from camera)
+            Vector3 centerPosition = cameraPos + _playerCamera.transform.forward * 1f;
 
-            // Calculate desired offset position (to the right)
+            // Calculate desired offset position (to the right) from camera
             Vector3 rightOffset = _playerCamera.transform.right * _trajectoryOffset.x;
             Vector3 upOffset = _playerCamera.transform.up * _trajectoryOffset.y;
             Vector3 forwardOffset = _playerCamera.transform.forward * _trajectoryOffset.z;
-            Vector3 offsetPosition = _throwPoint.position + rightOffset + upOffset + forwardOffset;
+            Vector3 offsetPosition = cameraPos + rightOffset + upOffset + forwardOffset;
 
-            // Check if there's a wall between throw point and offset position
-            Vector3 checkDirection = offsetPosition - _throwPoint.position;
+            // Check if there's a wall between camera and offset position
+            Vector3 checkDirection = offsetPosition - cameraPos;
             float checkDistance = checkDirection.magnitude;
 
             // If offset is very small, just use it
@@ -139,7 +143,7 @@ namespace BossFight.Player
                 return offsetPosition;
 
             // Raycast to detect walls
-            if (Physics.Raycast(_throwPoint.position, checkDirection.normalized, out RaycastHit hit, checkDistance, _wallCheckMask))
+            if (Physics.Raycast(cameraPos, checkDirection.normalized, out RaycastHit hit, checkDistance, _wallCheckMask))
             {
                 // Wall detected! Use safe center position to prevent glitching
                 return centerPosition;
