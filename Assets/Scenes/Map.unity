@@ -19328,10 +19328,6 @@ PrefabInstance:
       propertyPath: _playerHealth
       value: 
       objectReference: {fileID: 849894510}
-    - target: {fileID: 2790739656088179920, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2880104027287756532, guid: d12c8dc1f5fe2994aa117c5487ae5878, type: 3}
       propertyPath: m_Name
       value: UIManager
