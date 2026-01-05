@@ -1,6 +1,6 @@
-using UnityEngine;
 using BossFight.InputParser;
-
+using BossFight.Player;
+using UnityEngine;
 using UnityCamera = UnityEngine.Camera;
 
 namespace BossFight.Player
@@ -33,7 +33,12 @@ namespace BossFight.Player
         private ThrowTrajectoryVisualizer _trajectoryVisualizer;
 
         [SerializeField]
-        private Vector3 _trajectoryOffset = new Vector3(0.5f, -0.2f, 0f);
+        [Tooltip("Offset for trajectory start from camera (Right, Up, Forward)")]
+        private Vector3 _trajectoryOffset = new Vector3(0.5f, -0.2f, 1f);
+
+        [SerializeField]
+        [Tooltip("Layers to check for walls (e.g., Default, Weapons)")]
+        private LayerMask _wallCheckMask = ~0;
 
         private PlayerInputParser _input;
         private CanInventory _canInventory;
@@ -104,15 +109,44 @@ namespace BossFight.Player
         {
             if (_trajectoryVisualizer != null)
             {
-                // Calculate start position with right offset
-                Vector3 rightOffset = _playerCamera.transform.right * _trajectoryOffset.x;
-                Vector3 upOffset = _playerCamera.transform.up * _trajectoryOffset.y;
-                Vector3 forwardOffset = _playerCamera.transform.forward * _trajectoryOffset.z;
-
-                Vector3 startPosition = _throwPoint.position + rightOffset + upOffset + forwardOffset + _playerCamera.transform.forward * 1f;
+                Vector3 startPosition = CalculateSafeSpawnPosition();
                 Vector3 throwVelocity = CalculateThrowVelocity();
                 _trajectoryVisualizer.UpdateTrajectory(startPosition, throwVelocity);
             }
+        }
+
+        /// <summary>
+        /// Calculates a safe spawn position for the can.
+        /// Uses right-side offset when clear, falls back to center if wall detected.
+        /// </summary>
+        private Vector3 CalculateSafeSpawnPosition()
+        {
+            // Calculate center fallback position
+            Vector3 centerPosition = _throwPoint.position + _playerCamera.transform.forward * 1f;
+
+            // Calculate desired offset position (to the right)
+            Vector3 rightOffset = _playerCamera.transform.right * _trajectoryOffset.x;
+            Vector3 upOffset = _playerCamera.transform.up * _trajectoryOffset.y;
+            Vector3 forwardOffset = _playerCamera.transform.forward * _trajectoryOffset.z;
+            Vector3 offsetPosition = _throwPoint.position + rightOffset + upOffset + forwardOffset;
+
+            // Check if there's a wall between throw point and offset position
+            Vector3 checkDirection = offsetPosition - _throwPoint.position;
+            float checkDistance = checkDirection.magnitude;
+
+            // If offset is very small, just use it
+            if (checkDistance < 0.01f)
+                return offsetPosition;
+
+            // Raycast to detect walls
+            if (Physics.Raycast(_throwPoint.position, checkDirection.normalized, out RaycastHit hit, checkDistance, _wallCheckMask))
+            {
+                // Wall detected! Use safe center position to prevent glitching
+                return centerPosition;
+            }
+
+            // No wall, safe to use offset position (shoots from right side)
+            return offsetPosition;
         }
 
         private Vector3 CalculateThrowVelocity()
@@ -134,8 +168,8 @@ namespace BossFight.Player
             if (_trajectoryVisualizer != null)
                 _trajectoryVisualizer.HideTrajectory();
 
-            // Spawn and throw the can
-            Vector3 spawnPosition = _throwPoint.position + _playerCamera.transform.forward * 1f;
+            // Spawn and throw the can using the same safe position
+            Vector3 spawnPosition = CalculateSafeSpawnPosition();
             GameObject canObject = Instantiate(_canPrefab, spawnPosition, Quaternion.identity);
             CanProjectile canProjectile = canObject.GetComponent<CanProjectile>();
 
